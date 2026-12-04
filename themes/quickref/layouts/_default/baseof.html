@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="{{ "css/ek-tokens.css" | relURL }}?v=shared-tokens-2">
   <link rel="stylesheet" href="{{ "css/ek-theme.css" | relURL }}?v=shared-theme-2">
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/ek-header.css" | relURL }}?v=shared-header-3">
+  <link rel="stylesheet" href="{{ "css/ek-header.css" | relURL }}?v=shared-header-4">
   {{ $feed := .OutputFormats.Get "RSS" | default (.Site.Home.OutputFormats.Get "RSS") }}
   {{ with $feed }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">{{ end }}
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"https://*.eknath.dev/*"},"eagerness":"moderate"},{"where":{"href_matches":"https://eknath.dev/*"},"eagerness":"moderate"}]}</script>
