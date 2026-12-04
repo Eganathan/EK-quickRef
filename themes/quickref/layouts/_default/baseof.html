@@ -9,17 +9,25 @@
   <meta name="author" content="{{ .Site.Params.author }}">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="{{ .Permalink }}">
-  <script src="{{ "js/ek-theme-preference.js" | relURL }}?v=shared-theme-1"></script>
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}?v=4">
+  <link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}?v=4">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}?v=4">
+  <meta name="theme-color" content="#0d1422" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+  <script src="{{ "js/ek-theme-preference.js" | relURL }}?v=shared-theme-2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ "css/ek-tokens.css" | relURL }}">
   <link rel="stylesheet" href="{{ "css/ek-theme.css" | relURL }}?v=shared-theme-2">
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/ek-header.css" | relURL }}?v=shared-header-1">
+  <link rel="stylesheet" href="{{ "css/ek-header.css" | relURL }}?v=shared-header-2">
   {{ $feed := .OutputFormats.Get "RSS" | default (.Site.Home.OutputFormats.Get "RSS") }}
   {{ with $feed }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">{{ end }}
-  <script src="{{ "js/ek-theme.js" | relURL }}?v=shared-theme-1" defer></script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"https://*.eknath.dev/*"},"eagerness":"moderate"},{"where":{"href_matches":"https://eknath.dev/*"},"eagerness":"moderate"}]}</script>
+  <script src="{{ "js/ek-theme.js" | relURL }}?v=shared-theme-2" defer></script>
   <script src="{{ "js/app.js" | relURL }}" defer></script>
 </head>
 <body>
