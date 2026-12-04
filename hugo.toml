@@ -5,6 +5,7 @@ title = "QuickRef"
 theme = "quickref"
 
 [params]
+  supportWidget = true # Buy Me a Coffee floating widget (blog and QuickRef only)
   description = "A personal collection of developer cheatsheets, commands, and useful references."
   author = "Eganathan R (Eknath)"
   siteid = "quickref"
