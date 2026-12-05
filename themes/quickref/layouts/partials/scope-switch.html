@@ -1,0 +1,15 @@
+{{- /* QuickRef's two areas. References are looked up, Skills are run. Presentation: shared ek-area-switch.html. */ -}}
+{{- $inSkills := eq .Section "skills" -}}
+{{- $items := slice
+  (dict "key" "references" "title" "References" "href" ("/" | relURL) "count" (len (where .Site.RegularPages "Section" "ne" "skills")) "current" (not $inSkills))
+  (dict "key" "skills" "title" "Skills" "href" ("/skills/" | relURL) "count" (len (where .Site.RegularPages "Section" "eq" "skills")) "current" $inSkills) -}}
+{{- $params := dict "label" "QuickRef areas" "items" $items -}}
+{{- /* A round back button before the switch, except on the two landing pages (home and /skills/). */ -}}
+{{- if not (or .IsHome (and .IsSection $inSkills)) -}}
+  {{- if $inSkills -}}
+    {{- $params = merge $params (dict "back" (dict "href" ("/skills/" | relURL) "label" "All skills")) -}}
+  {{- else -}}
+    {{- $params = merge $params (dict "back" (dict "href" ("/" | relURL) "label" "All references")) -}}
+  {{- end -}}
+{{- end -}}
+{{ partial "ek-area-switch.html" $params }}

@@ -1,7 +1,19 @@
 {{ define "main" }}
-<a href="{{ "/" | relURL }}" class="back-link">← All references</a>
+{{ $isSkill := eq .Section "skills" }}
+{{ $name := .Params.name | default .File.ContentBaseName }}
+{{ partial "scope-switch.html" . }}
 <article>
-  <header class="article-header panel"><p class="eyebrow">{{ .Section | title }} / Reference</p><h1>{{ .Title }}</h1><p class="description">{{ .Description }}</p><div class="tag-list">{{ range .Params.tags }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div></header>
+  <header class="article-header panel">
+    {{- /* Every article is also a skill file: same page, served from this site (stable, one hop) and from GitHub raw. */ -}}
+    {{ with .OutputFormats.Get "skill" }}
+    <div class="article-actions" role="group" aria-label="Use this page as a skill" data-article-actions data-path="{{ .RelPermalink }}">
+      <button type="button" class="article-action" data-copy-link title="Copy the link to this page as a skill file">Copy link</button>
+      <a class="article-action" href="{{ .RelPermalink }}" download="{{ $name }}.md" title="Download as a skill file; save it as .claude/skills/{{ $name }}/SKILL.md">Download</a>
+      <a class="article-action" href="https://raw.githubusercontent.com/Eganathan/{{ $.Site.Params.repository }}/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
+    </div>
+    {{ end }}
+    <p class="eyebrow">{{ if $isSkill }}Skill{{ else }}{{ .Section | title }} / Reference{{ end }}</p><h1>{{ .Title }}</h1><p class="description">{{ .Description }}</p><div class="tag-list">{{ range .Params.tags }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div>
+  </header>
   <div class="article-layout"><div class="article-body panel prose">{{ .Content }}</div>{{ if gt (len .Fragments.Headings) 0 }}<details class="toc" open><summary>On this page</summary>{{ .TableOfContents }}</details>{{ end }}</div>
 </article>
 {{ end }}

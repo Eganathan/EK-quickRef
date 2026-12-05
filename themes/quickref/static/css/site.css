@@ -215,3 +215,27 @@
 .reference-card { border-radius:10px; }
 .reference-card-heading h3 { font-weight:700; }
 .rail-note a { font-size:11px; }
+
+/* Every article can be copied or downloaded as a skill file: actions sit top right of the header */
+.article-header { position:relative; }
+.article-actions { position:absolute; top:22px; right:24px; display:flex; flex-wrap:wrap; gap:8px; }
+.article-action { display:inline-flex; align-items:center; height:34px; padding:0 14px; border:1px solid var(--border); border-radius:999px; background:var(--panel); color:var(--text); font:inherit; font-size:13px; font-weight:600; text-decoration:none; cursor:pointer; transition:border-color .15s ease, background-color .15s ease; }
+.article-action:hover { border-color:var(--accent); background:var(--soft); }
+.article-action:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (max-width:720px) { .article-actions { position:static; margin:0 0 18px; } }
+/* Moving between References and Skills: keep the header and the area switch still, cross-fade only the content */
+@view-transition { navigation: auto; }
+.ek-site-header { view-transition-name: ek-header; }
+.ek-areas { view-transition-name: ek-areas; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; } }
+
+/* One rhythm under the area bar on every page: collection heroes match the home hero, articles get a gap */
+.ek-areabar + .list-hero { padding-top: 64px; }
+.ek-areabar + article { margin-top: 28px; }
+
+/* Switching areas on the landing page: a quick fade, no navigation */
+@media (prefers-reduced-motion: no-preference) {
+  [data-area-panel].entered { animation: area-in .2s ease both; }
+  @keyframes area-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}

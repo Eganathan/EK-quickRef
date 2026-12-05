@@ -1,0 +1,46 @@
+{{- /* The one landing page: References and Skills are two panels of the same page. The switch flips them in place (app.js);
+       / and /skills/ are the same page with a different panel open, so links and no-JS visits still work.
+       Parameters: page (the current page), active ("references" or "skills"). */ -}}
+{{ $page := .page }}
+{{ $active := .active }}
+{{ $refPages := where $page.Site.RegularPages "Section" "ne" "skills" }}
+{{ $refSections := where $page.Site.Sections "Section" "ne" "skills" }}
+{{ $skillPages := where $page.Site.RegularPages "Section" "eq" "skills" }}
+{{ $names := dict "ai" "AI & agents" "programming" "Languages" "tools" "Developer tools" "math" "Mathematics" "links" "Useful links" }}
+{{ $symbols := dict "tools" "&gt;_" "programming" "{ }" "math" "∑" "ai" "✳" }}
+{{ $repo := printf "https://github.com/Eganathan/%s/tree/master/content" $page.Site.Params.repository }}
+
+{{ $rail := slice (dict "title" "All references" "href" ("/" | relURL) "symbol" "⌘" "count" (len $refPages) "current" true) }}
+{{ $groups := slice }}
+{{ range $refSections.ByTitle }}
+  {{ $title := index $names .Section | default .Title }}
+  {{ $rail = $rail | append (dict "title" $title "href" .RelPermalink "symbol" (index $symbols .Section | default "↗") "count" (len .RegularPages) "current" false) }}
+  {{ $groups = $groups | append (dict "id" .Section "title" $title "pages" .RegularPages) }}
+{{ end }}
+
+<div data-area-panel="references" data-title="{{ $page.Site.Params.homeTitle }}"{{ if ne $active "references" }} hidden{{ end }}>
+{{ partial "library.html" (dict
+  "eyebrow" "The developer's reference shelf"
+  "headline" "Less searching.<br><span class=\"gradient-text\">More building.</span>"
+  "description" "The commands, syntax, and ideas worth keeping close. A personal collection of cheatsheets for the work in front of you."
+  "meta" (slice (printf "%d references" (len $refPages)) (printf "%d collections" (len $refSections)) "Always a quick lookup away")
+  "noun" "references" "nounOne" "reference" "total" (len $refPages)
+  "placeholder" "Search titles, topics, or tags…"
+  "railLabel" "Collections" "railItems" $rail
+  "railNote" (dict "title" "A little less to remember." "text" "Pick a collection or search for exactly what you need." "link" "Suggest an improvement ↗" "href" $repo)
+  "groups" $groups) }}
+</div>
+
+<div data-area-panel="skills" data-title="Skills · {{ $page.Site.Title }} · Eknath"{{ if ne $active "skills" }} hidden{{ end }}>
+{{ partial "library.html" (dict
+  "eyebrow" "The developer's skill shelf"
+  "headline" "Run the steps.<br><span class=\"gradient-text\">Skip nothing.</span>"
+  "description" "Procedures you run, not facts you look up. Each skill is a short sequence of steps with an output and a guard at every step, and each one is a file your agent can use."
+  "meta" (slice (printf "%d %s" (len $skillPages) (cond (eq (len $skillPages) 1) "skill" "skills")) "Steps, outputs and guards" "Copy the link into your agent")
+  "noun" "skills" "nounOne" "skill" "total" (len $skillPages)
+  "placeholder" "Search skills, topics, or tags…"
+  "railLabel" "Skills"
+  "railItems" (slice (dict "title" "All skills" "href" ("/skills/" | relURL) "symbol" "⇢" "count" (len $skillPages) "current" true))
+  "railNote" (dict "title" "Read it, run it." "text" "Open a skill and follow its steps in order, or copy its link into your agent." "link" "Suggest a skill ↗" "href" (printf "%s/skills" $repo))
+  "groups" (slice (dict "id" "skills" "title" "Skills" "pages" $skillPages))) }}
+</div>
