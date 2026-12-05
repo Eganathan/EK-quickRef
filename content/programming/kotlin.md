@@ -1,15 +1,17 @@
 ---
 title: "Kotlin"
-date: 2023-01-01T00:00:00Z
+date: 2026-12-05T00:00:00Z
 draft: false
-description: "Kotlin programming language reference covering syntax, null safety, coroutines, and Android development."
+description: "Kotlin reference: syntax, null safety, coroutines, Android and Multiplatform, plus what is new in Kotlin 2.3 to 2.5 and key libraries."
 categories: ["programming"]
-tags: ["kotlin", "programming", "android", "jvm", "multiplatform"]
+tags: ["kotlin", "programming", "android", "jvm", "multiplatform", "coroutines"]
 ---
 
 ## Overview
 
 Kotlin is a statically typed programming language that runs on the JVM, Android, and can be compiled to JavaScript or native code. Developed by JetBrains, it's designed to be concise, safe, and fully interoperable with Java.
+
+**Latest stable: Kotlin 2.5.0** (2026-12-02). Language releases (2.x.0) come about every six months, tooling releases (2.x.20) about three months later, then bug fix releases (2.x.yz). Next planned: 2.5.20 in March 2027 and 2.6.0 in June 2027 ([release process](https://kotlinlang.org/docs/releases.html)).
 
 ## Installation
 
@@ -29,6 +31,16 @@ kotlin -version
 kotlinc -version
 ```
 
+### Kotlin in a Build
+```kotlin
+// build.gradle.kts: pick the plugin for your target, set the version once
+plugins {
+    kotlin("jvm") version "2.5.0"             // JVM or server
+    // kotlin("multiplatform") version "2.5.0"  // Kotlin Multiplatform
+}
+```
+The Kotlin plugin is bundled in IntelliJ IDEA and Android Studio, so upgrading is only a version change in the build script.
+
 ### IDE Setup
 ```bash
 # IntelliJ IDEA (recommended)
@@ -38,8 +50,112 @@ kotlinc -version
 # Built-in Kotlin support
 
 # VS Code
-# Install Kotlin extension
+# Kotlin Language Server and extension: https://github.com/Kotlin/kotlin-lsp
 ```
+
+## What's New (Kotlin 2.3 to 2.5)
+
+| Release | Date | Highlights |
+|---|---|---|
+| 2.5.0 | 2026-12-02 | Kotlin/Wasm Stable, name-based destructuring (new syntax), unused return value checker on by default, improved compile-time constants, `@IntroducedAt`, Java 28, Swift export Beta, new KMP publication format |
+| 2.4.0 | 2026-07-14 | Context parameters Stable (except explicit context arguments and callable references), explicit backing fields Stable, new annotation use-site target rules, UUID API Stable, Java 26, Swift package import, WebAssembly Component Model |
+| 2.3.0 | 2025-12-16 | Nested type aliases Stable, unused return value checker (experimental), data-flow exhaustiveness checks in `when`, Java 25, Gradle 9 |
+
+Full notes: [2.5](https://kotlinlang.org/docs/whatsnew25.html), [2.4](https://kotlinlang.org/docs/whatsnew24.html), [2.3](https://kotlinlang.org/docs/whatsnew23.html). Experimental features need an opt-in compiler option; a feature's design lives in its [KEEP](https://github.com/Kotlin/KEEP).
+
+### Context Parameters (Stable in 2.4)
+The 2.4 stabilization covers everything here except explicit context arguments and callable references.
+
+```kotlin
+interface UserService { fun log(message: String) }
+
+// The caller must have a UserService in scope; no parameter is passed explicitly
+context(users: UserService)
+fun outputMessage(message: String) {
+    users.log("Log: $message")
+}
+
+fun main() {
+    val users = object : UserService { override fun log(message: String) = println(message) }
+    context(users) {
+        outputMessage("Looking up the first user")
+    }
+}
+
+// Not needed by name? Use _ and read it with contextOf<T>()
+context(_: UserService)
+fun logWelcome() = contextOf<UserService>().log("Hi!")
+```
+
+### Explicit Backing Fields (Stable in 2.4)
+```kotlin
+class ShoppingCart {
+    // Public read-only view, mutable list inside
+    val items: List<String>
+        field = mutableListOf()
+
+    fun addItem(item: String) { items.add(item) }
+}
+```
+
+### Name-Based Destructuring (2.5)
+```kotlin
+data class User(val username: String, val email: String)
+val user = User("alice", "alice@example.com")
+
+val (a, b) = user                                // existing syntax: still position-based (componentN)
+(val username, val email) = user                 // new: match properties by NAME
+(val mail = email, val name = username) = user   // rename; the order no longer matters
+[val first, val second] = user                   // explicit position-based form
+```
+
+### Unused Return Value Checker (default in 2.5)
+```kotlin
+@file:MustUseReturnValues                  // mark a file (or a class) so ignored results are reported
+package my.project
+
+fun computeValue(): Int = 42
+
+fun main() {
+    computeValue()                         // warning: the result is ignored
+    val _ = computeValue()                 // ignore it on purpose, at this call site only
+}
+
+@IgnorableReturnValue                      // opt a function out, for example MutableList.add
+fun <T> MutableList<T>.addAndIgnoreResult(element: T): Boolean = add(element)
+```
+In check mode (the 2.5 default) mark your own code with `@MustUseReturnValues`; in full mode no annotation is needed.
+
+### Experimental in 2.5
+```kotlin
+// Companion blocks and extensions (opt in: -Xcompanion-blocks-and-extensions)
+companion val Vector.UnitX get() = Vector(1.0, 0.0)
+data class Vector(val x: Double, val y: Double) {
+    companion { val Zero: Vector get() = Vector(0.0, 0.0) }   // static on the JVM, no @JvmStatic needed
+}
+
+// Full value classes: several properties, identity does not matter
+value class Complex(val real: Double, val imaginary: Double)
+```
+
+### Standard Library
+```kotlin
+import kotlin.math.TAU                       // 2 * PI (2.5)
+
+@OptIn(ExperimentalStdlibApi::class)         // onTrue, onFalse, ifOrNull are experimental
+fun demo(tags: MutableSet<String>) {
+    val added = tags.add("wasm").onTrue { println("Tag added") }     // runs the block when true, returns the Boolean
+    val removed = tags.remove("native").onFalse { println("Tag not found") }
+    val message = ifOrNull("wasm" in tags) { "Wasm tag is available" }   // null when the condition is false
+}
+```
+The UUID API is Stable since 2.4. `CodePoint` (`kotlin.text.unicode`, opt in with `ExperimentalUnicodeApi`) works with Unicode code points instead of UTF-16 `Char`s. `KCallable.container` returns the declaring class of a property or function reference.
+
+### Platform Notes
+- **Kotlin/Wasm** is Stable in 2.5; 2.4 added incremental compilation by default and the WebAssembly Component Model.
+- **Kotlin/Native**: Swift export is Beta with a new DSL, and SwiftPM import is Beta (use Swift packages such as Firebase or Google Maps from KMP).
+- **Kotlin/JVM**: bytecode for Java 28 (2.5), Java 26 (2.4), Java 25 (2.3).
+- **KMP publishing** (Experimental): publish platform artifacts as one `.kar` archive to stay under Maven Central size limits: `kotlin.publicationFormat=KOTLIN_ARCHIVE` in `gradle.properties`.
 
 ## Basic Syntax
 
@@ -1001,6 +1117,8 @@ val user = User("John", 30).apply {
 
 ## Android Development
 
+For current Android links, the Android CLI and Android skills, see the [Android quick reference](/links/android/).
+
 ### Activity
 ```kotlin
 class MainActivity : AppCompatActivity() {
@@ -1061,6 +1179,35 @@ abstract class AppDatabase : RoomDatabase() {
 }
 ```
 
+## Kotlin Multiplatform
+
+Share logic (and optionally UI) between Android, iOS, desktop, web and server from one Kotlin codebase.
+
+```text
+Start a project   kmp.jetbrains.com (Kotlin Multiplatform Wizard), or the KMP plugin in IntelliJ IDEA / Android Studio
+Share the UI      Compose Multiplatform: github.com/JetBrains/compose-multiplatform
+Find libraries    klibs.io (AI-powered search over 5,100+ KMP libraries)
+Web targets       Kotlin/Wasm (Stable in 2.5) and Kotlin/JS
+iOS               Swift export (Beta) and SwiftPM import (Beta)
+Real-world sample github.com/Kotlin/kmp-production-sample
+```
+
+## Libraries & Tooling
+
+| Library | Use | Repo |
+|---|---|---|
+| kotlinx.coroutines | Async code, flows, channels | [Kotlin/kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) |
+| kotlinx.serialization | JSON and other formats, multiplatform | [Kotlin/kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) |
+| kotlinx-datetime | Multiplatform date and time | [Kotlin/kotlinx-datetime](https://github.com/Kotlin/kotlinx-datetime) |
+| kotlinx-io | Multiplatform I/O | [Kotlin/kotlinx-io](https://github.com/Kotlin/kotlinx-io) |
+| Ktor | HTTP client and server | [ktorio/ktor](https://github.com/ktorio/ktor) |
+| Exposed | Kotlin SQL framework | [JetBrains/Exposed](https://github.com/JetBrains/Exposed) |
+| Compose Multiplatform | Declarative UI on every platform | [JetBrains/compose-multiplatform](https://github.com/JetBrains/compose-multiplatform) |
+| Dokka | API documentation | [Kotlin/dokka](https://github.com/Kotlin/dokka) |
+| Kover | Code coverage | [Kotlin/kotlinx-kover](https://github.com/Kotlin/kotlinx-kover) |
+| Kotlin LSP | Language server for VS Code | [Kotlin/kotlin-lsp](https://github.com/Kotlin/kotlin-lsp) |
+| KEEP | Language proposals and design docs | [Kotlin/KEEP](https://github.com/Kotlin/KEEP) |
+
 ## Quick Reference
 
 ### Variable Declaration
@@ -1109,6 +1256,15 @@ async { /* return value */ }
 suspend fun name() { /* suspending function */ }
 ```
 
+### Newer Syntax (2.4 and 2.5)
+```kotlin
+context(users: UserService) fun f() { }        // context parameter (2.4)
+val items: List<String>
+    field = mutableListOf()                      // explicit backing field (2.4)
+(val name, val age) = person                     // name-based destructuring (2.5)
+@file:MustUseReturnValues                        // report ignored results (2.5)
+```
+
 ### Null Safety
 ```kotlin
 var nullable: String? = null
@@ -1120,8 +1276,15 @@ val definitelyNotNull = nullable!!
 ## See Also
 
 - [Kotlin Documentation](https://kotlinlang.org/docs/) - Official documentation
-- [Kotlin Koans](https://play.kotlinlang.org/koans/) - Interactive exercises
+- [What's new in Kotlin 2.5.0](https://kotlinlang.org/docs/whatsnew25.html) and the [release process](https://kotlinlang.org/docs/releases.html)
+- [Kotlin roadmap](https://kotlinlang.org/docs/roadmap.html) - Where the language is heading
+- [Kotlin Blog](https://blog.jetbrains.com/kotlin/) - Announcements from JetBrains
+- [KEEP](https://github.com/Kotlin/KEEP) - Language evolution proposals
+- [Kotlin Playground](https://play.kotlinlang.org/), [Kotlin Koans](https://kotlinlang.org/docs/koans.html) and [Kotlin by Example](https://play.kotlinlang.org/byExample/overview) - Try code and practise
+- [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html), [KMP Wizard](https://kmp.jetbrains.com/), [klibs.io](https://klibs.io/)
+- [Kotlin Multiplatform page](/programming/kotlin-multiplatform/) and [Compose Multiplatform page](/programming/compose-multiplatform/) on this site
 - [Android Kotlin Guide](https://developer.android.com/kotlin) - Android-specific Kotlin
 - [Kotlin Coroutines Guide](https://kotlinlang.org/docs/coroutines-guide.html) - Coroutines documentation
+- [Android quick reference](/links/android/) - Android links, Android CLI and skills
 - `kotlinc` - Kotlin compiler
 - `kotlin` - Kotlin script runner
