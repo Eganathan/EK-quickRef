@@ -20,12 +20,7 @@ A Telegram bot is an account controlled over a plain HTTPS API: you call `https:
 4. Optional: /setcommands, /setprivacy, /setjoingroups, /revoke (new token), /mybots
 ```
 
-```bash
-# Keep the token out of git and shell history
-mkdir -p ~/.config/tg && printf 'TG_TOKEN=PASTE_TOKEN\nTG_CHAT=\n' > ~/.config/tg/tg.conf && chmod 600 ~/.config/tg/tg.conf
-. ~/.config/tg/tg.conf
-API="https://api.telegram.org/bot$TG_TOKEN"
-```
+**Warning:** the token is a password. Never commit it, paste it into a chat or leave it in shell history; keep it in an environment variable or a `chmod 600` file outside the repo. The snippets below assume `TG_TOKEN`, `TG_CHAT` and `API="https://api.telegram.org/bot$TG_TOKEN"` are set.
 
 ## Quick Start
 
