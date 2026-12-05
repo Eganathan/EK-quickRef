@@ -27,9 +27,17 @@ theme = "quickref"
 [outputs]
   home = ["HTML", "RSS", "JSON", "RECENT"]
   section = ["HTML", "RSS"]
+  page = ["HTML", "Skill"]
 
 [services.rss]
   limit = -1
+
+# Every article is also served as an agent skill file (<page>/skill.md): same Markdown, name and description from its front matter.
+[outputFormats.Skill]
+  mediaType = "text/markdown"
+  baseName = "SKILL"
+  isPlainText = true
+  notAlternative = true
 
 [outputFormats.RECENT]
   mediaType = "application/json"
