@@ -28,7 +28,63 @@ Everything marked *tested* was verified on a real integration (TIB-AndroidBuddy:
 | Let Cliq call an external API | `invokeurl` (with or without a connection) | Any handler |
 | Post a plain notification with no logic | A channel or bot incoming webhook, no handler code | HTTP POST |
 
-Rule of thumb: **inbound to Cliq = webhook + token; click or type in Cliq = message action or mention; Cliq calling out = `invokeurl`; Cliq calling Cliq = connection.**
+Rule of thumb: **inbound to Cliq = webhook + token; click or type in Cliq = message action or mention; Cliq calling out = `invokeurl`; Cliq calling Cliq or another OAuth service = connection.**
+
+## When to Use What
+
+### Bot
+
+A bot is the **identity and container**: it owns the handlers (mention, welcome, participation, incoming webhook) and the incoming URL.
+
+Use a bot when:
+- Something should talk **as a named participant** (`@mybuddy`) in channels, threads or 1:1 chat.
+- An outside system must post into Cliq (the bot's incoming webhook replaces deprecated channel webhooks).
+- You want commands by typing (`@mybuddy rca`), a welcome message, or to listen to chats it is in.
+
+Do not use a bot when:
+- The trigger is "click on one message": use a **message action**.
+- You only need Cliq to read or write Cliq on someone's behalf: that is a **connection**, used from any handler.
+- You need to react to messages posted by **other bots**: handlers never receive them (see limits).
+
+### Message Action
+
+A message action is a **menu entry on a message** that runs Deluge with that message as input.
+
+Use a message action when:
+- A person should trigger work on a **specific existing message** (a crash report, a bug, a request): one click, no typing, no copying links.
+- You need to **start a thread** on that message (a mention in a brand-new thread is not delivered to the bot).
+- You want validation feedback shown only to the person who clicked (the returned `text`).
+- You want one generic entry (for example "Buddy") that can grow more actions.
+
+Do not use it when:
+- The work is not about a message (use a mention or a webhook).
+- It must post **as the bot** by itself: a message action's connection call ignores the bot name (route through the bot's incoming webhook instead).
+- It must run without a person (no trigger exists; use a scheduled job that calls the bot's webhook).
+
+### Connection
+
+A connection is a **stored credential** that Deluge uses for you: you name it in `invokeurl` and Zoho adds the token and refreshes it.
+
+Use a connection when:
+- Cliq code must **call a Zoho API** (Cliq itself, Desk, CRM, Creator, Catalyst, ...) as a user: read thread history, create threads, post into a chat.
+- Cliq code must call a **third-party service that needs OAuth** (GitHub, Google, Slack, ...), or an API that needs a long-lived key you do not want pasted into every handler.
+- You do not want to hand-roll token refresh.
+
+Skip a connection when:
+- The API is public or takes a plain secret header: a plain `invokeurl` with a header is simpler (keep the secret as a `__PLACEHOLDER__`, not in git).
+- You only post to a channel as the bot: `zoho.cliq.postToChannelAsBot(...)` needs no connection.
+- OAuth apps are blocked in your org and the service needs one: the connection cannot be created, so choose another route (for example a mailbox, below).
+
+### Quick pick
+
+| Situation | Pick |
+|---|---|
+| "Run this on that message" | Message action |
+| "When someone types @bot ..." | Mention handler |
+| "My build/cron/script must tell Cliq" | Incoming webhook + token |
+| "Read a thread, start a thread, post into a chat" | Connection to Cliq |
+| "Create a Desk ticket / GitHub issue from a message" | Message action + connection to that service |
+| "Plain alert, no logic" | Webhook or `postToChannelAsBot` |
 
 ## Fast Path (about an hour)
 
@@ -121,9 +177,9 @@ zoho.cliq.postToChannelAsBot("channel_unique_name", "mybuddy", "text here");
 
 Use `info "message: " + something;` anywhere in Deluge to write to the handler's execution log: the fastest debugging aid.
 
-## Connections (Deluge connection to Cliq)
+## Connections
 
-A **connection** lets Deluge call Cliq's REST API as a Zoho user (OAuth handled for you). In code you only name it:
+A **connection** is a named, stored credential. Deluge sends the request with it; Zoho attaches the access token and refreshes it. In code you only name it:
 
 ```deluge
 res = invokeurl
@@ -134,7 +190,25 @@ res = invokeurl
 ];
 ```
 
-How to create: Connections in the console (Bots & Tools), service **Zoho Cliq**, name it (this is the string you pass as `connection:`), choose scopes, then **authorise it with the account that should appear as the author**.
+The string after `connection:` is the connection's **link name**, exactly as shown in the console. Wrong name gives an error at run time, not on save.
+
+### Kinds of connection
+
+| Kind | Examples | You provide |
+|---|---|---|
+| Zoho service *(tested for Cliq)* | Zoho Cliq, Desk, CRM, Creator, Catalyst | Service, scopes, then authorise |
+| Prebuilt third-party service *(docs)* | GitHub, Google, Slack and others the console lists | Scopes, then authorise at the provider |
+| Custom service *(docs)* | Any OAuth 2 API, or an API key | Client id and secret, auth and token URLs (or the key and where to send it) |
+
+Console path is Connections under Bots & Tools; the menu name can differ by console version.
+
+### Create one (Zoho Cliq example)
+
+1. Connections > create, service **Zoho Cliq**.
+2. Name it. Keep the name short and lowercase: it ends up in every handler.
+3. Tick only the scopes you use (below).
+4. **Authorise it with the account that should appear as the author.** Everything done through the connection is done as that user.
+5. Test it with a read-only `GET` from a handler and `info` the result before wiring real logic.
 
 | Scope | For |
 |---|---|
@@ -142,12 +216,53 @@ How to create: Connections in the console (Bots & Tools), service **Zoho Cliq**,
 | `ZohoCliq.Webhooks.CREATE` | Posting messages and creating threads *(tested)* |
 | thread read scopes, if offered | Reading a thread's main message |
 
-Facts to remember:
+### Using one for another service
 
-- **Posts made through a connection show as the connection's owner**, not as the bot.
-- One connection works from bot handlers **and** from standalone message actions.
-- If your organisation blocks OAuth apps or Zoho MCP (some corporate accounts do: `oauth_app_blocked`), a Deluge connection inside Cliq still works, and is then the only way for Cliq code to read Cliq.
-- Connections also exist for third-party services (GitHub, Google, ...); the pattern is the same: create it, then `connection: "name"` in `invokeurl`.
+The same line works for any service: change the URL and keep `connection:`.
+
+```deluge
+// create a GitHub issue from a message (message action or mention handler)
+issue = Map();
+issue.put("title", "From Cliq: " + title);
+issue.put("body", message.get("text").toString());
+hdr = Map();
+hdr.put("Content-Type", "application/json");
+r = invokeurl
+[
+	url: "https://api.github.com/repos/OWNER/REPO/issues"
+	type: POST
+	parameters: issue.toString()
+	headers: hdr
+	connection: "githubcon"
+];
+info r;
+```
+
+Always `info` the response while building: a 200 with an error body is common, and `invokeurl` does not throw.
+
+### Where a connection works
+
+- Bot handlers (mention, welcome, participation, incoming webhook) and standalone **message actions** *(tested)*.
+- Any Deluge function in the same Zoho account that can see the connection *(docs)*.
+
+### Facts to remember
+
+- **Everything through a connection runs as the authorising user.** Posts show that person, not the bot.
+- **Use a dedicated service account** for production connections. If the person leaves, changes their password or revokes access, every handler using it breaks together.
+- **Add a scope later = authorise again.** A connection keeps the scopes it was authorised with; a new scope needs a reconnect, and the symptom is a permission or invalid-token error.
+- **One connection can serve many handlers.** Reuse it; keep one per identity, not one per handler.
+- **No secret in code.** The connection holds the credential; handlers only name it. Prefer this to pasting tokens into Deluge.
+- If your organisation blocks OAuth apps or Zoho MCP (some do: `oauth_app_blocked`), a Deluge connection **inside Cliq** can still work for Cliq itself, and then is the only way for Cliq code to read Cliq. Third-party OAuth connections may be blocked the same way: test early.
+
+### Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Error mentioning an invalid or expired token | Authoriser revoked, or password changed | Reauthorise the connection |
+| Permission or scope error on a call that worked elsewhere | Scope not ticked when authorised | Add the scope, reauthorise |
+| "Connection not found" style error | Wrong link name | Copy the exact name from the console |
+| Post shows the wrong person | You used a connection call | For bot identity use `?bot_unique_name=` on the v2 chat endpoint or `postToChannelAsBot` |
+| Works in a handler, fails elsewhere | Different account or workspace owns the connection | Create it where the code runs |
 
 ### Reading and writing threads *(tested endpoints)*
 
@@ -358,8 +473,6 @@ Deluge cannot import. Options:
 | Bot name has a hyphen | Unique names cannot contain hyphens | Use letters, digits, underscore |
 | Posts show your name, not the bot's | Connection posts show the owner | v2 chat endpoint with `bot_unique_name`, or `postToChannelAsBot` |
 | Secret ended up in a chat | Shared a filled handler as text | Share from the clipboard only; rotate; remember every place it lives |
-| Python HTTPS fails on macOS | No CA bundle | Use `curl` for the call |
-| Replacing a Catalyst function removed its env vars | Code upload resets console config | Ship secrets in the bundle (`secret.json`) and read the env var first, the file second |
 | Wrong thread, wrong channel | Shell quoting slip when building the JSON | Build JSON with `python3 -c 'import json...'` or `jq -n`, not string concatenation |
 
 ## Quick Test Sequence
