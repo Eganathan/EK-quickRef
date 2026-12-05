@@ -11,9 +11,21 @@ tags: ["zoho", "cliq", "bot", "deluge", "webhook", "integration", "automation"]
 
 Zoho Cliq lets you extend chat with **bots**, **message actions**, **webhooks** and **connections**, all scripted in **Deluge** inside the Cliq console (Bots & Tools). This page is a build-fast cookbook: which piece to use, the variables each handler receives, copy-paste snippets, and the gotchas that cost hours.
 
-Everything marked *tested* was verified on a real integration (TIB-AndroidBuddy: a crash in a channel becomes a thread, an analysis request and status replies). Items marked *docs* come from Zoho's documentation and were not exercised there.
+Items marked *tested* were verified by building a real bot integration (messages in a channel turned into threads, queued work and status replies). Items marked *docs* come from Zoho's documentation and were not exercised there.
 
 > Hosts differ per data centre: `cliq.zoho.com`, `cliq.zoho.in`, `cliq.zoho.eu`, `cliq.zoho.com.au`. Snippets below use `cliq.zoho.in`; swap in yours.
+
+## Need It Now? Jump To
+
+| I need to... | Go to |
+|---|---|
+| Decide bot vs message action vs connection | [When to Use What](#when-to-use-what) |
+| Post into Cliq from a script or CI | [Copy-Paste Kit: post from a shell](#1-post-from-a-shell-script) |
+| See what a handler actually receives | [Copy-Paste Kit: echo handler](#2-echo-handler-learn-the-payload) |
+| Add commands to a bot | [Copy-Paste Kit: mention router](#3-mention-command-router) |
+| One-click action on a message | [Copy-Paste Kit: message action](#4-message-action-start-a-thread-and-call-out) |
+| Read or write threads from Deluge | [Reading and writing threads](#reading-and-writing-threads-tested-endpoints) |
+| Official docs | [Public Docs and Links](#public-docs-and-links) |
 
 ## Which Piece Do I Need?
 
@@ -39,7 +51,7 @@ A bot is the **identity and container**: it owns the handlers (mention, welcome,
 Use a bot when:
 - Something should talk **as a named participant** (`@mybuddy`) in channels, threads or 1:1 chat.
 - An outside system must post into Cliq (the bot's incoming webhook replaces deprecated channel webhooks).
-- You want commands by typing (`@mybuddy rca`), a welcome message, or to listen to chats it is in.
+- You want commands by typing (`@mybuddy status`), a welcome message, or to listen to chats it is in.
 
 Do not use a bot when:
 - The trigger is "click on one message": use a **message action**.
@@ -106,6 +118,8 @@ Open: Bots & Tools > Bots > *your bot* > Edit Handlers. Each handler is Deluge a
 | Incoming Webhook | HTTP POST to the bot's incoming URL | `http_method`, `params`, `headers`, `body` |
 | Message action (standalone, not a bot handler) | Click on a message | `message`, `messages`, `attachments`, `user`, `mentions`, `chat`, `location` |
 
+Participation handler notes *(docs)*: its `operation` value reports events such as added, removed, message_sent, message_edited, message_deleted and thread events; a channel admin must allow the bot to be added to channels, and a channel can hold at most 10 bots.
+
 **Always read the comment at the top of the console editor: it lists the exact variable names.** Guessing names gives `Variable 'x' is not defined` on save. Some handlers (the channel's own message handler) are undocumented and have none of the usual variables: avoid them.
 
 ### Handler skeletons
@@ -134,9 +148,9 @@ if(raw.contains(" "))
 {
 	action = raw.getPrefix(" ");
 }
-if(action != "rca")
+if(action != "status")
 {
-	response.put("text", "Unknown action. Try *rca*.");
+	response.put("text", "Unknown action. Try *status*.");
 	return response;
 }
 if(chat.get("chat_type") != "thread")
@@ -250,6 +264,7 @@ Always `info` the response while building: a 200 with an error body is common, a
 - **Everything through a connection runs as the authorising user.** Posts show that person, not the bot.
 - **Use a dedicated service account** for production connections. If the person leaves, changes their password or revokes access, every handler using it breaks together.
 - **Add a scope later = authorise again.** A connection keeps the scopes it was authorised with; a new scope needs a reconnect, and the symptom is a permission or invalid-token error.
+- **"Use credentials of login user"** *(docs)*: a connection can run as the creator (default) or ask each user who triggers the code to authorise their own account. Use the second when actions must be attributed to the person who clicked; expect a one-time authorise prompt per user.
 - **One connection can serve many handlers.** Reuse it; keep one per identity, not one per handler.
 - **No secret in code.** The connection holds the credential; handlers only name it. Prefer this to pasting tokens into Deluge.
 - If your organisation blocks OAuth apps or Zoho MCP (some do: `oauth_app_blocked`), a Deluge connection **inside Cliq** can still work for Cliq itself, and then is the only way for Cliq code to read Cliq. Third-party OAuth connections may be blocked the same way: test early.
@@ -455,11 +470,209 @@ Deluge cannot import. Options:
 
 ## Limits Found by Testing
 
-- **Messages posted by bots (Apptics, other bots, a test bot) never reach a handler you can write.** The participation handler records only messages written by people (API posts as a person count). So "react automatically to another bot's post" is not possible; use a click (message action) or a scheduled sweep that reads the channel through a connection.
+- **Messages posted by other bots or integrations (monitoring tools, a test bot) never reach a handler you can write.** The participation handler records only messages written by people (API posts as a person count). So "react automatically to another bot's post" is not possible; use a click (message action) or a scheduled sweep that reads the channel through a connection.
 - **A bot cannot start a thread.** The first message of a thread can only be posted through a connection, so it shows the owner. Every later post can show as the bot.
 - **A message posted as a bot never returns its id**, even with `sync_message`. Post by chat id through the connection if you need ids.
 - A connection's v3 thread endpoint and a message action's connection call **ignore the bot name**; the v2 chat endpoint with `?bot_unique_name=` honours it.
 - Webhook calls answer **HTTP 200 when accepted, not when the post worked**. Read the handler log or the handler's returned text.
+
+## Copy-Paste Kit
+
+Replace `mybuddy` (bot), `myconnection` (connection link name), `sandbox_channel` and the host. Secrets are placeholders: never commit real values.
+
+### 1. Post from a shell script
+
+`~/.config/cliq/cliq.conf` (chmod 600, outside any repo):
+
+```bash
+CLIQ_HOST=https://cliq.zoho.in
+CLIQ_BOT=mybuddy
+CLIQ_KEY=PASTE_WEBHOOK_TOKEN
+```
+
+`cliq-post.sh`:
+
+```bash
+#!/usr/bin/env bash
+# usage: cliq-post.sh "title" "detail"      (needs jq and curl)
+set -euo pipefail
+. "${CLIQ_CONF:-$HOME/.config/cliq/cliq.conf}"
+BODY=$(jq -n --arg t "$1" --arg d "${2:-}" '{title:$t, detail:$d}')   # jq builds safe JSON
+curl -s --max-time 30 -o /dev/null -w 'HTTP %{http_code}\n' -X POST \
+  "$CLIQ_HOST/api/v2/bots/$CLIQ_BOT/incoming?zapikey=$CLIQ_KEY" \
+  -H 'Content-Type: application/json' --data "$BODY"
+```
+
+HTTP 200 only means "accepted". Confirm the message in Cliq, or log in the handler.
+
+Post into a specific chat or thread as the bot (uses the `chat_id` route of the Incoming Webhook handler shown under Webhooks above):
+
+```bash
+jq -n --arg c "$CHAT_ID" --arg t "Build #42 passed" --arg b "$CLIQ_BOT" \
+  '{chat_id:$c, text:$t, bot_unique_name:$b}' |
+curl -s -X POST "$CLIQ_HOST/api/v2/bots/$CLIQ_BOT/incoming?zapikey=$CLIQ_KEY" \
+  -H 'Content-Type: application/json' --data @-
+```
+
+### 2. Echo handler: learn the payload
+
+Paste into any handler, call it, and read the reply. Delete it when done.
+
+```deluge
+response = Map();
+out = "";
+out = out + "message: " + ifnull(message, "-").toString() + "\n";
+out = out + "user: " + ifnull(user, "-").toString() + "\n";
+out = out + "chat: " + ifnull(chat, "-").toString() + "\n";
+info out;                                   // also lands in the execution log
+if(out.length() > 3500)
+{
+	out = out.subString(0, 3500);
+}
+response.put("text", "```\n" + out + "\n```");
+return response;
+```
+
+For an Incoming Webhook handler use `body`, `params`, `headers` and `http_method` instead (variables differ per handler; read the editor's comment).
+
+### 3. Mention command router
+
+```deluge
+response = Map();
+raw = message.toString().trim();
+cmd = raw;
+rest = "";
+if(raw.contains(" "))
+{
+	cmd = raw.getPrefix(" ");
+	rest = raw.getSuffix(" ");
+}
+cmd = cmd.toLowerCase();
+if(cmd == "ping")
+{
+	text = "pong";
+}
+else if(cmd == "whoami")
+{
+	text = "You are " + user.get("first_name") + " in a " + chat.get("chat_type");
+}
+else if(cmd == "status")
+{
+	text = "All good. Args: " + rest;
+}
+else
+{
+	text = "Commands: *ping*, *whoami*, *status <text>*";
+}
+response.put("text", text);
+return response;
+```
+
+### 4. Message action: start a thread and call out
+
+```deluge
+response = Map();
+if(chat.get("chat_type") != "channel")
+{
+	response.put("text", "Use this on a channel message.");
+	return response;
+}
+channelName = ifnull(chat.get("channel_unique_name"), "").toString();
+chatId = chat.get("id").toString();
+msgId = message.get("id").toString();
+hdr = Map();
+hdr.put("Content-Type", "application/json");
+
+// 1. start a thread under the message unless it has one
+threadChat = "";
+ti = message.get("thread_information");
+if(ti != null)
+{
+	threadChat = ti.toString().toMap().get("chat_id").toString();
+}
+else
+{
+	body = Map();
+	body.put("text", "#Noted");
+	body.put("thread_message_id", msgId);
+	invokeurl
+	[
+		url: "https://cliq.zoho.in/api/v3/channelsbyname/" + channelName + "/messages"
+		type: POST
+		parameters: body.toString()
+		headers: hdr
+		connection: "myconnection"
+	];
+	// 2. re-read the message to learn the new thread's chat id
+	r2 = invokeurl
+	[
+		url: "https://cliq.zoho.in/api/v2/chats/" + chatId + "/messages/" + msgId
+		type: GET
+		connection: "myconnection"
+	];
+	ti2 = r2.toString().toMap().get("thread_information");
+	if(ti2 != null)
+	{
+		threadChat = ti2.toString().toMap().get("chat_id").toString();
+	}
+}
+if(threadChat == "")
+{
+	response.put("text", "Could not find the thread id.");
+	return response;
+}
+
+// 3. call your service with a shared secret header
+payload = Map();
+payload.put("thread_chat_id", threadChat);
+payload.put("text", ifnull(message.get("text"), "").toString());
+mh = Map();
+mh.put("X-My-Secret", "PASTE_SHARED_SECRET");
+mh.put("Content-Type", "application/json");
+res = invokeurl
+[
+	url: "https://example.com/hook"
+	type: POST
+	parameters: payload.toString()
+	headers: mh
+];
+info res;
+response.put("text", "Queued.");       // visible to the person who clicked
+return response;
+```
+
+### 5. Reply with a card and buttons *(docs shape; check the Buttons and Message Cards pages)*
+
+```deluge
+response = Map();
+card = Map();
+card.put("title", "Deploy finished");
+card.put("theme", "modern-inline");
+response.put("text", "Build 42 passed");
+response.put("card", card);
+btn = Map();
+btn.put("label", "Open build");
+btn.put("type", "+");
+action = Map();
+action.put("type", "open.url");
+data = Map();
+data.put("web", "https://example.com/build/42");
+action.put("data", data);
+btn.put("action", action);
+response.put("buttons", {btn});
+return response;
+```
+
+### Reading the right fields
+
+```deluge
+channelName = chat.get("channel_unique_name");         // channel
+parentCh    = chat.get("parent_resource").toString().toMap().get("channel_unique_name");   // in a thread
+isThread    = chat.get("chat_type") == "thread";
+userId      = user.get("id").toString();
+firstName   = user.get("first_name");
+msgText     = message.get("text");                      // message action (a message map)
+```
 
 ## Gotchas
 
@@ -489,9 +702,48 @@ Deluge cannot import. Options:
 - Anyone in an enabled channel can trigger the action. Add a per-user check on `user.get("id")` if that is too wide.
 - Webhook token and shared secret are the **only** gates on the inbound side; make them long and keep them out of git.
 
-## See Also
+## Public Docs and Links
 
-- Sample integration: TIB-AndroidBuddy (`docs/how-we-built-it.md`, `src/bots/`, `src/messageActions/`, `src/shared/`, `src/scripts/fill-handler.sh`)
-- Zoho Cliq developer docs: Platform > Bots, Message Actions, Webhooks, Connections
-- Deluge `invokeurl` reference
-- [curl](/tools/curl/), [jq](/tools/jq/) for testing webhooks
+All links below were checked and open public Zoho pages.
+
+### Cliq platform (build)
+
+| Topic | Link |
+|---|---|
+| Bots (overview, create) | [zoho.com/cliq/help/platform/bots.html](https://www.zoho.com/cliq/help/platform/bots.html) |
+| Bot handlers (index) | [bothandlers.html](https://www.zoho.com/cliq/help/platform/bothandlers.html) |
+| Welcome handler | [bot-welcomehandler.html](https://www.zoho.com/cliq/help/platform/bot-welcomehandler.html) |
+| Message handler (1:1 chat with the bot) | [bot-messagehandler.html](https://www.zoho.com/cliq/help/platform/bot-messagehandler.html) |
+| Mentions handler | [bot-mentionshandler.html](https://www.zoho.com/cliq/help/platform/bot-mentionshandler.html) |
+| Participation handler | [bot-participation-handler.html](https://www.zoho.com/cliq/help/platform/bot-participation-handler.html) |
+| Incoming webhook handler | [bot-incomingwebhookhandler.html](https://www.zoho.com/cliq/help/platform/bot-incomingwebhookhandler.html) |
+| Webhook tokens | [webhook-tokens.html](https://www.zoho.com/cliq/help/platform/webhook-tokens.html) |
+| Message actions: create | [messageactions.html](https://www.zoho.com/cliq/help/platform/messageactions.html) |
+| Message actions: handler | [messageaction-handlers.html](https://www.zoho.com/cliq/help/platform/messageaction-handlers.html) |
+| Connections in Cliq | [connections.html](https://www.zoho.com/cliq/help/platform/connections.html) |
+| Invoke URL in Cliq | [invoke-url.html](https://www.zoho.com/cliq/help/platform/invoke-url.html) |
+| Responses (which handler can return what: card, buttons, forms, banner, suggestions) | [cliq-responses.html](https://www.zoho.com/cliq/help/platform/cliq-responses.html) |
+| Cliq MCP tools | [zoho-cliq-mcp-tools.html](https://www.zoho.com/cliq/help/platform/zoho-cliq-mcp-tools.html) |
+| Platform video tutorials | [video-tutorials.html](https://www.zoho.com/cliq/help/platform/video-tutorials.html) |
+
+### REST API (call Cliq from outside or through a connection)
+
+| Topic | Link |
+|---|---|
+| API introduction (v2) | [restapi/v2](https://www.zoho.com/cliq/help/restapi/v2/) |
+| Messages v2 | [restapi/v2/messages](https://www.zoho.com/cliq/help/restapi/v2/messages/) |
+| Messages v3 | [restapi/v3/messages](https://www.zoho.com/cliq/help/restapi/v3/messages/) |
+| Message cards | [restapi/v3/messagecards](https://www.zoho.com/cliq/help/restapi/v3/messagecards/) |
+| Buttons | [restapi/v3/buttons](https://www.zoho.com/cliq/help/restapi/v3/buttons/) |
+
+### Deluge
+
+| Topic | Link |
+|---|---|
+| Deluge help home | [zoho.com/deluge/help](https://www.zoho.com/deluge/help/) |
+| invokeURL task | [invokeurl-api-task.html](https://www.zoho.com/deluge/help/webhook/invokeurl-api-task.html) |
+| Connections | [deluge/help/connections.html](https://www.zoho.com/deluge/help/connections.html) |
+
+### Tools on this site
+
+- [curl](/tools/curl/) and [jq](/tools/jq/) for testing webhooks and building JSON safely
