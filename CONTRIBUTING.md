@@ -80,13 +80,15 @@ An entry is a link to something on another site that is worth coming back to, su
 ```yaml
 title: "Name of the thing"
 description: "One short sentence: what it is."
-refkind: "talk"           # talk, video, playlist, article, tool, font, palette or collection
+refkind: "talk"           # mentor, talk, video, playlist, article, tool, font, palette or collection
+video: "D3jloL-birg"      # optional: a YouTube video id, played on the page when the reader presses play
+# playlist: "PL..."       # or a YouTube playlist id
 link: "https://example.com/"
 why: "One or two sentences: why it is useful. An entry without a reason does not belong."
 added: 2026-12-06
 ```
 
-`tags` are optional; use words that already exist, for example the speaker's name. Do not name a key `kind` or `url`: Hugo reserves both. Pages are grouped on the home page by `refkind`.
+`tags` are optional; use words that already exist, for example the speaker's name. Do not name a key `kind` or `url`: Hugo reserves both. A `mentor` entry (shown under **Elders**) is a person whose work shaped yours; link their channel or site and say why. Embeds load from YouTube only after the reader presses play. Pages are grouped on the home page by `refkind`.
 
 The group a cheatsheet shows under on the home page comes from its folder: `programming` is Languages, `tools` is Command-line tools, `platforms` is Platforms and bots, `ai` is AI, `math` is Mathematics.
 

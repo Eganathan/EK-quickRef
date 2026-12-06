@@ -86,3 +86,12 @@ document.querySelector('[data-copy-install]')?.addEventListener('click', async e
   catch { button.textContent = 'Copy failed'; }
   setTimeout(() => { button.textContent = 'Copy command'; }, 2200);
 });
+
+// Trove embeds: the video is loaded from YouTube only when the reader presses play.
+document.addEventListener('click', event => {
+  const button = event.target.closest?.('[data-load-embed]'); if (!button) return;
+  const box = button.closest('.embed'), frame = document.createElement('iframe');
+  frame.src = box.dataset.embed; frame.title = box.dataset.title || 'Video'; frame.loading = 'lazy'; frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.allow = 'encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen = true;
+  box.replaceChildren(frame); box.classList.add('is-playing');
+});
