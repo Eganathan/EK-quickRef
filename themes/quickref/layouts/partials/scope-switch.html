@@ -12,4 +12,12 @@
     {{- $params = merge $params (dict "back" (dict "href" ("/" | relURL) "label" "All references")) -}}
   {{- end -}}
 {{- end -}}
+{{- /* The slim secondary menu (the Blog's menu look, shared ek-subnav.html) sits above the area bar on every page. */ -}}
+{{- $repo := printf "https://github.com/Eganathan/%s" .Site.Params.repository -}}
+{{- $subnav := slice
+  (dict "title" "Tags" "href" ("/tags/" | relURL) "current" (in (slice "taxonomy" "term") .Kind))
+  (dict "title" "Contribute" "href" (printf "%s/blob/master/CONTRIBUTING.md" $repo) "external" true)
+  (dict "title" "Source" "href" $repo "external" true)
+  (dict "title" "RSS" "href" ("/index.xml" | relURL)) -}}
+{{ partial "ek-subnav.html" (dict "label" "QuickRef menu" "items" $subnav) }}
 {{ partial "ek-area-switch.html" $params }}

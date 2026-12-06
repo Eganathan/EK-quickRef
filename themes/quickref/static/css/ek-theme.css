@@ -771,3 +771,10 @@ h1,h2,h3,.brand { font-family:var(--ek-font-display); }
 .ek-area-count { min-width:26px;padding:4px 8px;border-radius:999px;background:var(--ek-soft);color:var(--ek-muted);font-size:12px;font-weight:700;letter-spacing:0;text-align:center; }
 .ek-area[aria-current="page"] .ek-area-count { background:rgba(255,255,255,.22);color:inherit; }
 @media (max-width:480px) { .ek-areas { width:auto;flex:1;min-width:0; } .ek-area { flex:1;justify-content:center;padding:0 12px; } }
+
+/* Secondary menu: the slim row of text links under the main header (the Blog's menu look). Markup: ek-subnav.html */
+.ek-subnav { display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--ek-border); }
+.ek-subnav a { color:var(--ek-muted);font-size:12px; }
+.ek-subnav a:hover,.ek-subnav a[aria-current] { color:var(--ek-accent); }
+@media (max-width:900px) { .ek-subnav { gap:18px; } }
+@media (max-width:600px) { .ek-subnav { gap:18px;padding:12px 0; } .ek-subnav a { font-size:11px; } }

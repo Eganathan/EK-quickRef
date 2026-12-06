@@ -1,11 +1,14 @@
 ---
 name: {{ .Params.name | default .File.ContentBaseName }}
-description: {{ .Description | jsonify }}
+description: {{ (.Params.skill_description | default .Description) | jsonify }}
 ---
 
 # {{ .Title }}
 
-{{ .RawContent }}
+{{- /* A skill is loaded into the agent's context: drop the human-only footer (a table that repeats the steps, and link lists). */ -}}
+{{ $body := .RawContent }}
+{{ if eq .Section "skills" }}{{ $body = index (split $body "\n## Quick Reference") 0 }}{{ end }}
+{{ $body }}
 
 ---
 
