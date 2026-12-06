@@ -29,6 +29,7 @@
       <div class="reference-grid">{{ range $group.pages.ByTitle }}{{ partial "reference-card.html" . }}{{ end }}</div>
     </section>
     {{- end }}
+    {{- if eq (len .groups) 0 }}<div class="empty-state"><h2>{{ .emptyTitle | default "Nothing here yet." }}</h2>{{ with .emptyText }}<p>{{ . }}</p>{{ end }}</div>{{ end }}
     <div class="empty-state" data-empty hidden><h2>No {{ .noun }} found.</h2><p>Try a different title, topic, or tag.</p><button class="ek-btn ek-btn-quiet ek-btn-sm" data-reset type="button">Clear search →</button></div>
   </div>
 </div>

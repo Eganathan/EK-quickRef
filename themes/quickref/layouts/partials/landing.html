@@ -9,12 +9,11 @@
 {{ $cheatPages := where (where $all "Section" "ne" "skills") "Section" "ne" "trove" }}
 {{ $repo := printf "https://github.com/Eganathan/%s/tree/master/content" $page.Site.Params.repository }}
 
-{{- /* Cheatsheets: grouped by what they are about. A page can name its group in front matter (group: "..."). */ -}}
-{{ $bots := where $cheatPages "Params.group" "Platforms and bots" }}
+{{- /* Cheatsheets: grouped by what they are about; the folder decides the group. */ -}}
 {{ $cheatDefs := slice
   (dict "id" "languages" "title" "Languages" "symbol" "{ }" "pages" (where $cheatPages "Section" "programming"))
-  (dict "id" "command-line-tools" "title" "Command-line tools" "symbol" "&gt;_" "pages" (complement $bots (where $cheatPages "Section" "tools")))
-  (dict "id" "platforms-and-bots" "title" "Platforms and bots" "symbol" "⚙" "pages" $bots)
+  (dict "id" "command-line-tools" "title" "Command-line tools" "symbol" "&gt;_" "pages" (where $cheatPages "Section" "tools"))
+  (dict "id" "platforms-and-bots" "title" "Platforms and bots" "symbol" "⚙" "pages" (where $cheatPages "Section" "platforms"))
   (dict "id" "ai" "title" "AI" "symbol" "✳" "pages" (where $cheatPages "Section" "ai"))
   (dict "id" "mathematics" "title" "Mathematics" "symbol" "∑" "pages" (where $cheatPages "Section" "math")) }}
 {{ $cheatRail := slice (dict "title" "All cheatsheets" "href" ("/" | relURL) "symbol" "⌘" "count" (len $cheatPages) "current" true) }}
@@ -79,5 +78,7 @@
   "placeholder" "Search the Trove: a name, a topic, a tag…"
   "railLabel" "Kinds" "railItems" $refRail
   "railNote" (dict "title" "Found something good?" "text" "Every entry needs one sentence on why it is worth keeping." "link" "Suggest an entry ↗" "href" (printf "%s/trove" $repo))
-  "groups" $refGroups) }}
+  "groups" $refGroups
+  "emptyTitle" "The Trove is empty for now."
+  "emptyText" "Talks, playlists, fonts and palettes will land here, each with the reason it is worth coming back to.") }}
 </div>

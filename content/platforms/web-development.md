@@ -2,12 +2,10 @@
 title: "Web Development"
 date: 2024-01-01T00:00:00Z
 draft: false
-description: "Essential web development resources and quick references"
-categories: ["trove"]
+description: "Web development quick guide: where to look things up for HTML, CSS, JavaScript, frontend and backend."
+categories: ["platforms"]
 tags: ["web", "frontend", "backend", "javascript", "css"]
-external_url: "https://developer.mozilla.org"
-refkind: "collection"
-aliases: ["/links/web-development/", "/references/web-development/"]
+aliases: ["/links/web-development/", "/references/web-development/", "/trove/web-development/"]
 ---
 
 ## Overview

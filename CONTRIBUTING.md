@@ -5,7 +5,7 @@ QuickRef has three areas, by Eganathan R. **Cheatsheets** are short pages you sc
 ## Where things live
 
 ```text
-content/<section>/<name>.md     a cheatsheet (programming, tools, ai, math)
+content/<section>/<name>.md     a cheatsheet (programming, tools, platforms, ai, math)
 content/skills/<name>.md        a skill: a procedure with a check on every step
 content/trove/<name>.md         an entry in the Trove, with the reason it is useful
 themes/quickref/                layouts, styles and scripts
@@ -88,7 +88,7 @@ added: 2026-12-06
 
 `tags` are optional; use words that already exist, for example the speaker's name. Do not name a key `kind` or `url`: Hugo reserves both. Pages are grouped on the home page by `refkind`.
 
-A cheatsheet can name its group on the home page with `group: "Platforms and bots"`; without it, the group comes from its folder.
+The group a cheatsheet shows under on the home page comes from its folder: `programming` is Languages, `tools` is Command-line tools, `platforms` is Platforms and bots, `ai` is AI, `math` is Mathematics.
 
 ## Check it locally
 

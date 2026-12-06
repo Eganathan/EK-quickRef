@@ -1,11 +1,11 @@
 ---
-group: "Platforms and bots"
 title: "Telegram Bots"
 date: 2026-12-05T00:00:00Z
 draft: false
 description: "Telegram Bot API quick reference: BotFather, polling vs webhooks, sending messages and keyboards, commands, groups and limits, with copy-paste snippets."
-categories: ["tools"]
+categories: ["platforms"]
 tags: ["telegram", "bot", "api", "webhook", "automation", "cli"]
+aliases: ["/tools/telegram-bots/"]
 ---
 
 ## Overview

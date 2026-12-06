@@ -86,23 +86,3 @@ document.querySelector('[data-copy-install]')?.addEventListener('click', async e
   catch { button.textContent = 'Copy failed'; }
   setTimeout(() => { button.textContent = 'Copy command'; }, 2200);
 });
-
-// Cheatsheet pages: one grid of cards, built from the page's own headings. A section (h2) that has topics (h3) becomes a full-width
-// heading with a card per topic; a section with no topics is a card itself. Without JavaScript the same text reads in one column.
-(() => {
-  document.querySelectorAll('[data-sheet]').forEach(root => {
-    const items = [...root.children], grid = document.createElement('div'); grid.className = 'sheet-grid';
-    const hasTopics = i => { for (let j = i + 1; j < items.length && items[j].tagName !== 'H2'; j++) if (items[j].tagName === 'H3') return true; return false; };
-    let card = null, intro = null;
-    const newCard = heading => { card = document.createElement('article'); card.className = 'sheet-card'; card.append(heading); grid.append(card); intro = null; };
-    items.forEach((el, i) => {
-      if (el.tagName === 'H2') {
-        if (hasTopics(i)) { el.classList.add('sheet-band'); grid.append(el); card = null; intro = null; }
-        else { el.classList.add('sheet-card-title'); newCard(el); }
-      } else if (el.tagName === 'H3') { el.classList.add('sheet-card-title'); newCard(el); }
-      else if (card) card.append(el);
-      else { if (!intro) { intro = document.createElement('div'); intro.className = 'sheet-intro'; grid.append(intro); } intro.append(el); }
-    });
-    root.replaceChildren(grid); root.setAttribute('data-enhanced', '');
-  });
-})();

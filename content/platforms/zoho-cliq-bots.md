@@ -1,11 +1,11 @@
 ---
-group: "Platforms and bots"
 title: "Zoho Cliq Bots"
 date: 2026-12-05T00:00:00Z
 draft: false
 description: "Zoho Cliq bot handlers, incoming webhooks and tokens, message actions and Deluge connections, with copy-paste snippets for quick integrations."
-categories: ["tools"]
+categories: ["platforms"]
 tags: ["zoho", "cliq", "bot", "deluge", "webhook", "integration"]
+aliases: ["/tools/zoho-cliq-bots/"]
 ---
 
 ## Overview

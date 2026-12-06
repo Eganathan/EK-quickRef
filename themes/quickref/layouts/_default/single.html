@@ -2,11 +2,8 @@
 {{ $isSkill := eq .Section "skills" }}
 {{ $isRef := eq .Section "trove" }}
 {{ $name := .Params.name | default .File.ContentBaseName }}
-{{- /* A page up to 3,500 words is a cheatsheet: its sections are laid out as cards. Longer pages stay a readable guide. Override with style: sheet or style: guide. */ -}}
-{{ $style := .Params.style | default (cond (le .WordCount 3500) "sheet" "guide") }}
-{{ $sheet := and (not $isSkill) (not $isRef) (eq $style "sheet") }}
 {{ partial "scope-switch.html" . }}
-<article{{ if $sheet }} class="sheet-page"{{ end }}>
+<article>
   <header class="article-header panel">
     {{- /* Every article is also a skill file: same page, served from this site (stable, one hop) and from GitHub raw. */ -}}
     {{ with .OutputFormats.Get "skill" }}
@@ -23,15 +20,9 @@
       <a class="ek-btn" href="https://github.com/Eganathan/{{ $.Site.Params.repository }}/edit/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="Suggest a change to this page on GitHub">Edit ↗</a>
     </div>
     {{ end }}
-    <p class="eyebrow">{{ if $isSkill }}Skill{{ else if $isRef }}Trove{{ with .Params.refkind }} · {{ . | humanize }}{{ end }}{{ else }}{{ if $sheet }}Cheatsheet{{ else }}Guide{{ end }} · {{ .Params.group | default (index (dict "ai" "AI" "programming" "Languages" "tools" "Command-line tools" "math" "Mathematics") .Section) | default (.Section | title) }}{{ end }}</p><h1>{{ .Title }}</h1><p class="description">{{ .Description }}</p><div class="tag-list">{{ range .Params.tags }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div>
+    <p class="eyebrow">{{ if $isSkill }}Skill{{ else if $isRef }}Trove{{ with .Params.refkind }} · {{ . | humanize }}{{ end }}{{ else }}Cheatsheet · {{ .Params.group | default (index (dict "ai" "AI" "programming" "Languages" "tools" "Command-line tools" "platforms" "Platforms and bots" "math" "Mathematics") .Section) | default (.Section | title) }}{{ end }}</p><h1>{{ .Title }}</h1><p class="description">{{ .Description }}</p><div class="tag-list">{{ range .Params.tags }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div>
   </header>
-  {{ if $sheet }}
-  {{ $heads := .Fragments.Headings }}{{ if eq (len $heads) 1 }}{{ $heads = (index $heads 0).Headings }}{{ end }}
-  {{ if gt (len $heads) 1 }}<nav class="sheet-chips" aria-label="Sections on this page">{{ range $heads }}<a href="#{{ .ID }}">{{ .Title }}</a>{{ end }}</nav>{{ end }}
-  <div class="sheet-body prose" data-sheet>{{ .Content }}</div>
-  {{ partial "sponsor.html" . }}
-  {{ else }}
-  <div class="article-layout"><div class="article-body panel prose">
+  <div class="article-layout"><div class="article-body panel prose{{ if and (not $isSkill) (not $isRef) }} cheatsheet{{ end }}">
   {{ if and $isRef .Params.link }}<aside class="ref-card" aria-label="About this link">
     {{ with .Params.why }}<p class="ref-why"><strong>Why it is here.</strong> {{ . }}</p>{{ end }}
     <p class="ref-meta">{{ .Params.refkind | humanize }}{{ with .Params.added }} · added {{ dateFormat "2 Jan 2006" . }}{{ end }}</p>
@@ -48,6 +39,5 @@
   {{ end }}{{ end }}
   {{ partial "sponsor.html" . }}
   </div>{{ if gt (len .Fragments.Headings) 0 }}<details class="toc" open><summary>On this page</summary>{{ .TableOfContents }}</details>{{ end }}</div>
-  {{ end }}
 </article>
 {{ end }}
