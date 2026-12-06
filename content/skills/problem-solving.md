@@ -3,14 +3,26 @@ title: "Problem Solving"
 name: problem-solving
 date: 2026-12-05T00:00:00Z
 draft: false
-description: "Use when solving algorithm, design or debugging problems: frame, limits, brute force, lever, proof, tests."
+description: "A 10-step method for solving algorithm questions, bugs and slow code: understand, try, improve, prove, test."
+skill_description: "Run a fixed ten-step process for any problem that must be solved correctly: algorithm and data-structure questions, designing a solution, a bug that resists, or a vague request to make something faster. Use when the user asks to solve, optimise, debug or analyse something: frame the problem, pin down inputs, limits and promises, set a complexity target, write the brute force, find the lever, design and prove it, implement, test the edge cases and compare approaches. Every step has an output to write down and a guard to pass before moving on."
+step_helpers: {"2": ["Complexity Targets"], "4": ["Signals to Techniques", "When Stuck"], "8": ["Edge Case Checklist"], "9": ["Solution Note Template"]}
 categories: ["skills"]
 tags: ["skill", "problem-solving", "dsa", "algorithms", "debugging"]
 ---
 
 ## Overview
 
-One loop for any problem: understand it before solving it, brute force before clever, prove before coding, test before claiming. Each step has a **Do**, an **Output** you must write down, and a **Guard**: the condition that stops you from moving on. When a guard fails, go back to the step it names.
+This guide helps you solve an algorithm question, a bug or a "make this faster" request. You work through 10 short steps: understand the problem first, write the slow, simple answer next, then improve it, prove it works, and test it. You finish with a solution you can explain and have checked.
+
+**Use it** when you have something to solve and getting it right matters. **Use [High-Level Design](/skills/high-level-design/) instead** if you are designing something new, such as an automation or a small system. Skip it for quick lookups and one-line fixes.
+
+Every step has three parts:
+
+- **Do**: what to do.
+- **Output**: what to write down.
+- **Guard**: a check. If it fails, don't go on. Go back to the step it names.
+
+Here are the steps at a glance. Click one to jump to it.
 
 ```text
 0 Frame -> 1 Understand -> 2 Classify -> 3 Brute force -> 4 Find the lever
@@ -18,11 +30,19 @@ One loop for any problem: understand it before solving it, brute force before cl
    ^------------- guard fails or stuck: back to the step it names ------------|
 ```
 
-Use it for algorithm and data structure questions, designing a solution, a bug that resists, or a vague "make this faster". Skip it for lookups and one-line fixes.
+## Before You Begin
 
-## The Flow
+- Have the problem in front of you, exactly as it was given.
+- Know your limits: how big the input can get and how fast the answer must be. If you don't know yet, the early steps help you find out.
+- Have somewhere to write: a document, or the notes boxes in the steps below.
+
+## The Steps
+
+Work through the steps in order. Each one ends with a check before you move on.
 
 ### 0. Frame
+
+*What am I really being asked?*
 
 - Restate the problem in one sentence: what is asked, for whom, why.
 - Separate the ask from the real goal. Define what "done" means.
@@ -31,6 +51,10 @@ Use it for algorithm and data structure questions, designing a solution, a bug t
 **Guard:** cannot restate it in one sentence, so ask or clarify. Do not continue.
 
 ### 1. Understand: promises and limits
+
+*What goes in, what comes out, and what are the limits?*
+
+**Why it matters:** Most wrong answers come from solving a slightly different problem than the one that was asked.
 
 - Write the contract: inputs and outputs with types.
 - List the limits: size of n, value ranges, time and memory budget.
@@ -44,6 +68,8 @@ Use it for algorithm and data structure questions, designing a solution, a bug t
 
 ### 2. Classify and set the target
 
+*What kind of problem is it, and how fast must the answer be?*
+
 - Name the type: search, count, optimise, construct, decide, order, schedule, path, string, tree or graph.
 - Derive the complexity you need from the limits (see Complexity Targets).
 
@@ -52,37 +78,57 @@ Use it for algorithm and data structure questions, designing a solution, a bug t
 
 ### 3. Brute force first
 
+*What is the simplest answer, even if it is slow?*
+
+**Why it matters:** If you cannot write the slow version, you do not understand the problem yet. It also gives you something to test the fast version against.
+
 - Write the simplest correct approach, even if exponential.
 - State its complexity and find the bottleneck: which work is repeated or wasted?
+
+**New words:** **bottleneck**: the part of the work that takes most of the time.
 
 **Output:** brute force in three lines, its complexity, the bottleneck.
 **Guard:** cannot write a correct brute force means you do not understand the problem yet: back to step 1.
 
 ### 4. Find the lever
 
+*What would make it faster?*
+
 - Ask what removes the bottleneck (see Signals to Techniques).
 - Prefer the lever that matches a property of the input: order, repetition, monotonicity, structure.
+
+**New words:** **lever**: the idea that removes the bottleneck, such as a hash map, sorting, or a smarter order. **monotone**: once true, it stays true as the value grows, so you can binary search it.
 
 **Output:** two or three candidate levers, with the reason each could work.
 **Guard:** stuck for ten minutes: use a recovery move (see When Stuck), not more staring.
 
 ### 5. Design
 
+*What is the exact plan?*
+
 - Pick one lever. Write the state, the invariant, the transitions or steps, and the base cases.
 - Write pseudocode and its complexity.
+
+**New words:** **invariant**: a fact that stays true at every step of a loop. Your proof leans on it.
 
 **Output:** pseudocode, invariant, complexity compared with the target.
 **Guard:** complexity above the target: back to step 4.
 
 ### 6. Prove
 
+*Why is it correct?*
+
 - Say why it is correct: the invariant holds, it terminates, the exchange argument or induction works.
 - Try to break it with adversarial inputs: duplicates, extremes, the worst case for your lever.
+
+**New words:** **exchange argument**: showing that a greedy choice can replace any other choice without making the answer worse.
 
 **Output:** a three-line argument and the cases you tried to break it with.
 **Guard:** "looks right" is not a proof. Mark any gap in the argument as a gap.
 
 ### 7. Implement
+
+*How do I write it?*
 
 - Smallest steps, one function per idea, names taken from the design.
 - No optimisation the target does not need.
@@ -92,6 +138,8 @@ Use it for algorithm and data structure questions, designing a solution, a bug t
 
 ### 8. Verify
 
+*Does it hold up when I try to break it?*
+
 - Run the examples, then the edge cases (see the checklist).
 - Cross-check against the brute force on many small random inputs.
 - Measure at maximum size when the target is tight.
@@ -100,6 +148,8 @@ Use it for algorithm and data structure questions, designing a solution, a bug t
 **Guard:** an untested edge is an unknown. Never say "it works" without running it; say what ran and what did not.
 
 ### 9. Compare and reflect
+
+*How does it compare with the other options?*
 
 - Compare at least two approaches (the brute force counts): time, space, simplicity, risk.
 - State when the chosen one breaks and what changes if the limits change.
@@ -179,7 +229,37 @@ Comparison:
 Breaks when:
 ```
 
-## Adapting the Flow
+## Worked Example: Two Sum
+
+Given a list of numbers and a target, return the positions of two numbers that add up to the target.
+
+```text
+0 Frame        Return the indexes of two numbers adding to the target. Done = correct on every input.
+1 Understand   nums is a list of integers, n up to 100,000. Exactly one answer; an element cannot pair with itself.
+               Example: [2, 7, 11, 15] and 9 -> [0, 1]. Edge cases: negatives, duplicates ([3, 3] and 6).
+2 Classify     Search for a pair. n is 10^5, so the target is O(n) or O(n log n).
+3 Brute force  Try every pair: O(n^2), about 10^10 steps, too slow. Bottleneck: scanning for "target - x" each time.
+4 Lever        "Have I seen target - x?" is a lookup: a hash map. Sort and two pointers also works but loses the indexes.
+5 Design       One pass: if target - x is in the map, return both indexes; otherwise store x -> its index.
+               Invariant: the map holds every earlier element. O(n) time, O(n) space.
+6 Prove        For the answer pair (i, j) with i < j: when the loop reaches j, i is already in the map, so it is found.
+               Checking before inserting means an element is never paired with itself.
+8 Verify       Examples above, [3, 3], negatives, and 2,000 random inputs cross-checked against the brute force.
+9 Compare      Brute force: O(n^2), simplest. Sort and pointers: O(n log n), loses indexes. Hash map: O(n), best here.
+               It breaks when memory is tight or the hash function can be attacked.
+```
+
+```python
+def two_sum(nums, target):
+    seen = {}                              # value -> index of every earlier element
+    for i, x in enumerate(nums):
+        if target - x in seen:             # check first, so an element never pairs with itself
+            return [seen[target - x], i]
+        seen[x] = i
+    return []
+```
+
+## Which Steps Matter Most
 
 | Kind of problem | Lean on | Notes |
 |---|---|---|
@@ -187,7 +267,10 @@ Breaks when:
 | Debugging | Step 1 is "reproduce it"; step 3 is the smallest repro | The lever is a hypothesis; verify with a failing then passing test |
 | Design of a solution or system | Step 1 requirements and limits; step 4 components; step 9 trade-offs | A dedicated design skill is planned |
 
-## Agent Rules
+## If an AI Agent Runs This Skill
+
+This section is written for AI agents. People can skip it.
+
 
 - Ask clarifying questions before step 3 when the answer depends on them. If you cannot ask, list your assumptions at the top of the answer.
 - Show each step's Output briefly: the user should see the thinking, not only the result.
