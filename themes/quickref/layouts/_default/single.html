@@ -7,10 +7,10 @@
     {{- /* Every article is also a skill file: same page, served from this site (stable, one hop) and from GitHub raw. */ -}}
     {{ with .OutputFormats.Get "skill" }}
     <div class="article-actions" role="group" aria-label="Use this page as a skill" data-article-actions data-path="{{ .RelPermalink }}">
-      <button type="button" class="article-action" data-copy-link title="Copy the link to this page as a skill file">Copy link</button>
-      <a class="article-action" href="{{ .RelPermalink }}" download="{{ $name }}.md" title="Download as a skill file; save it as .claude/skills/{{ $name }}/SKILL.md">Download</a>
-      <a class="article-action" href="https://raw.githubusercontent.com/Eganathan/{{ $.Site.Params.repository }}/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
-      <a class="article-action" href="https://github.com/Eganathan/{{ $.Site.Params.repository }}/edit/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="Suggest a change to this page on GitHub">Edit ↗</a>
+      <button type="button" class="ek-btn" data-copy-link title="Copy the link to this page as a skill file">Copy link</button>
+      <a class="ek-btn" href="{{ .RelPermalink }}" download="{{ $name }}.md" title="Download as a skill file; save it as .claude/skills/{{ $name }}/SKILL.md">Download</a>
+      <a class="ek-btn" href="https://raw.githubusercontent.com/Eganathan/{{ $.Site.Params.repository }}/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
+      <a class="ek-btn" href="https://github.com/Eganathan/{{ $.Site.Params.repository }}/edit/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="Suggest a change to this page on GitHub">Edit ↗</a>
     </div>
     {{ end }}
     <p class="eyebrow">{{ if $isSkill }}Skill{{ else }}{{ .Section | title }} / Reference{{ end }}</p><h1>{{ .Title }}</h1><p class="description">{{ .Description }}</p><div class="tag-list">{{ range .Params.tags }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div>
@@ -21,7 +21,7 @@
     <summary>Use this skill with an AI agent</summary>
     <p>A skill lives in a folder named after it, with the file called <code>SKILL.md</code>. This creates the folder and saves the file:</p>
     <pre><code data-install-command>mkdir -p .claude/skills/{{ $name }} &amp;&amp; curl -sL {{ .Permalink }} -o .claude/skills/{{ $name }}/SKILL.md</code></pre>
-    <p><button type="button" class="article-action" data-copy-install>Copy command</button> Other agents: put it in your agent's skills folder as <code>{{ $name }}/SKILL.md</code>, or just ask your agent to read the link.</p>
+    <p><button type="button" class="ek-btn" data-copy-install>Copy command</button> Other agents: put it in your agent's skills folder as <code>{{ $name }}/SKILL.md</code>, or just ask your agent to read the link.</p>
   </details>
   {{ end }}{{ end }}
   </div>{{ if gt (len .Fragments.Headings) 0 }}<details class="toc" open><summary>On this page</summary>{{ .TableOfContents }}</details>{{ end }}</div>

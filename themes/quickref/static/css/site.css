@@ -219,9 +219,6 @@
 /* Every article can be copied or downloaded as a skill file: actions sit top right of the header */
 .article-header { position:relative; }
 .article-actions { position:absolute; top:22px; right:24px; display:flex; flex-wrap:wrap; gap:8px; }
-.article-action { display:inline-flex; align-items:center; height:34px; padding:0 14px; border:1px solid var(--border); border-radius:999px; background:var(--panel); color:var(--text); font:inherit; font-size:13px; font-weight:600; text-decoration:none; cursor:pointer; transition:border-color .15s ease, background-color .15s ease; }
-.article-action:hover { border-color:var(--accent); background:var(--soft); }
-.article-action:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 @media (max-width:720px) { .article-actions { position:static; margin:0 0 18px; } }
 /* Moving between References and Skills: keep the header and the area switch still, cross-fade only the content */
 @view-transition { navigation: auto; }
@@ -248,4 +245,4 @@
 .skill-install summary { cursor:pointer; font-weight:700; font-size:14px; }
 .skill-install p { margin:10px 0 0; font-size:13px; color:var(--muted); }
 .skill-install pre { margin:10px 0 0; padding:10px 12px; overflow-x:auto; border-radius:8px; font-size:12px; }
-.skill-install .article-action { margin-right:10px; }
+.skill-install .ek-btn { margin-right:10px; }
