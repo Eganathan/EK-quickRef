@@ -1,17 +1,18 @@
 # Contributing to QuickRef
 
-QuickRef is a set of short references (things you look up) and skills (things you run) by Eganathan R. Fixes, corrections and new pages are welcome.
+QuickRef has three areas, by Eganathan R. **Cheat sheets** are short pages you scan (commands and syntax). **Skills** are procedures you run, one step at a time. **References** are links worth keeping, each with a reason. Fixes, corrections and new pages are welcome.
 
 ## Where things live
 
 ```text
-content/<section>/<name>.md     one page per article
-content/skills/<name>.md        skills: procedures with a guard on every step
+content/<section>/<name>.md     a cheat sheet (programming, tools, ai, math)
+content/skills/<name>.md        a skill: a procedure with a check on every step
+content/references/<name>.md    a saved link, with the reason it is here
 themes/quickref/                layouts, styles and scripts
 hugo.toml                       site config
 ```
 
-Every page is also served as `<page>/skill.md` (name and description from its front matter). The Edit link in each article header opens that page's Markdown on GitHub.
+Every page also has a Markdown copy at `<page>/index.md`. Only the pages in `content/skills/` are also served as `<page>/skill.md`, the agent skill file (their front matter has `outputs: ["HTML", "Markdown", "Skill"]`). The Edit link in each article header opens that page's Markdown on GitHub.
 
 ## Page format
 
@@ -71,6 +72,23 @@ Under `## The Steps`, each step looks like this:
 A `## Worked Example: ...` section may hold a text block with one line per step: the step number, a label, two or more spaces, then the text. Lines that begin with spaces continue the previous line. Each line then appears inside its own step.
 
 Before opening a pull request, read the page in the order a reader meets it, and make sure no step number, term or section is mentioned before it has been introduced.
+
+## Adding a reference
+
+A reference is a link to something on another site that is worth coming back to. One small file in `content/references/`; `hugo new references/<name>.md` starts it. These front matter keys are needed:
+
+```yaml
+title: "Name of the thing"
+description: "One short sentence: what it is."
+refkind: "article"        # collection, article, spec, inspiration, tool, font or palette
+link: "https://example.com/"
+why: "One or two sentences: why it is here. An entry without a reason does not belong."
+added: 2026-12-06
+```
+
+`tags` are optional; use words that already exist. Do not name a key `kind` or `url`: Hugo reserves both. Pages are grouped on the home page by `refkind`.
+
+A cheat sheet can name its group on the home page with `group: "Platforms and bots"`; without it, the group comes from its folder.
 
 ## Check it locally
 

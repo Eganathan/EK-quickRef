@@ -1,0 +1,7 @@
+{{- /* An optional sponsor card, off unless data/sponsor.json says enabled. Plain text and one link: no scripts, no tracking. Move to the shared theme when a second site uses it. */ -}}
+{{- with site.Data.sponsor }}{{ if and .enabled .title .url }}
+<aside class="sponsor" aria-label="Sponsor">
+  <p class="sponsor-label">Sponsor</p>
+  <a class="sponsor-link" href="{{ .url }}" target="_blank" rel="sponsored noopener noreferrer"><strong>{{ .title }}</strong>{{ with .text }}<span>{{ . }}</span>{{ end }}</a>
+</aside>
+{{ end }}{{ end }}

@@ -1,0 +1,7 @@
+{
+  "_how": "A small, optional sponsor card at the end of each article. Off by default. To use it set enabled to true and fill in title, text and url. It is plain text and a link: no scripts, no tracking. The link is marked rel=sponsored.",
+  "enabled": false,
+  "title": "",
+  "text": "",
+  "url": ""
+}

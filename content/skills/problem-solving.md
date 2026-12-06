@@ -1,4 +1,5 @@
 ---
+outputs: ["HTML", "Markdown", "Skill"]
 title: "Problem Solving"
 name: problem-solving
 date: 2026-12-05T00:00:00Z

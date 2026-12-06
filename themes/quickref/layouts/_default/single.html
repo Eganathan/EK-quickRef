@@ -1,5 +1,6 @@
 {{ define "main" }}
 {{ $isSkill := eq .Section "skills" }}
+{{ $isRef := eq .Section "references" }}
 {{ $name := .Params.name | default .File.ContentBaseName }}
 {{ partial "scope-switch.html" . }}
 <article>
@@ -12,10 +13,22 @@
       <a class="ek-btn" href="https://raw.githubusercontent.com/Eganathan/{{ $.Site.Params.repository }}/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
       <a class="ek-btn" href="https://github.com/Eganathan/{{ $.Site.Params.repository }}/edit/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="Suggest a change to this page on GitHub">Edit ↗</a>
     </div>
+    {{ else }}
+    <div class="article-actions" role="group" aria-label="Page actions">
+      {{ with .OutputFormats.Get "markdown" }}<a class="ek-btn" href="{{ .RelPermalink }}" download="{{ $name }}.md" title="Download this page as Markdown">Markdown</a>{{ end }}
+      <a class="ek-btn" href="https://raw.githubusercontent.com/Eganathan/{{ $.Site.Params.repository }}/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
+      <a class="ek-btn" href="https://github.com/Eganathan/{{ $.Site.Params.repository }}/edit/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="Suggest a change to this page on GitHub">Edit ↗</a>
+    </div>
     {{ end }}
-    <p class="eyebrow">{{ if $isSkill }}Skill{{ else }}{{ .Section | title }} / Reference{{ end }}</p><h1>{{ .Title }}</h1><p class="description">{{ .Description }}</p><div class="tag-list">{{ range .Params.tags }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div>
+    <p class="eyebrow">{{ if $isSkill }}Skill{{ else if $isRef }}Reference{{ with .Params.refkind }} · {{ . | humanize }}{{ end }}{{ else }}Cheat sheet · {{ .Params.group | default (index (dict "ai" "AI" "programming" "Languages" "tools" "Command-line tools" "math" "Mathematics") .Section) | default (.Section | title) }}{{ end }}</p><h1>{{ .Title }}</h1><p class="description">{{ .Description }}</p><div class="tag-list">{{ range .Params.tags }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div>
   </header>
-  <div class="article-layout"><div class="article-body panel prose">{{ .Content }}
+  <div class="article-layout"><div class="article-body panel prose">
+  {{ if and $isRef .Params.link }}<aside class="ref-card" aria-label="About this link">
+    {{ with .Params.why }}<p class="ref-why"><strong>Why it is here.</strong> {{ . }}</p>{{ end }}
+    <p class="ref-meta">{{ .Params.refkind | humanize }}{{ with .Params.added }} · added {{ dateFormat "2 Jan 2006" . }}{{ end }}</p>
+    <a class="ek-btn ek-btn-primary" href="{{ .Params.link }}" target="_blank" rel="noopener noreferrer">Open {{ (urls.Parse .Params.link).Host }} ↗</a>
+  </aside>{{ end }}
+  {{ .Content }}
   {{ if $isSkill }}{{ with .OutputFormats.Get "skill" }}
   <details class="skill-install">
     <summary>Use this skill with an AI agent</summary>
@@ -24,6 +37,7 @@
     <p><button type="button" class="ek-btn" data-copy-install>Copy command</button> Other agents: put it in your agent's skills folder as <code>{{ $name }}/SKILL.md</code>, or just ask your agent to read the link.</p>
   </details>
   {{ end }}{{ end }}
+  {{ partial "sponsor.html" . }}
   </div>{{ if gt (len .Fragments.Headings) 0 }}<details class="toc" open><summary>On this page</summary>{{ .TableOfContents }}</details>{{ end }}</div>
 </article>
 {{ end }}

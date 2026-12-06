@@ -1,46 +1,83 @@
-{{- /* The one landing page: References and Skills are two panels of the same page. The switch flips them in place (app.js);
-       / and /skills/ are the same page with a different panel open, so links and no-JS visits still work.
-       Parameters: page (the current page), active ("references" or "skills"). */ -}}
+{{- /* The one landing page: Cheat sheets, Skills and References are three panels of the same page. The switch flips them in place (app.js);
+       /, /skills/ and /references/ are the same page with a different panel open, so links and no-JS visits still work.
+       Parameters: page (the current page), active ("cheatsheets", "skills" or "references"). */ -}}
 {{ $page := .page }}
 {{ $active := .active }}
-{{ $refPages := where $page.Site.RegularPages "Section" "ne" "skills" }}
-{{ $refSections := where $page.Site.Sections "Section" "ne" "skills" }}
-{{ $skillPages := where $page.Site.RegularPages "Section" "eq" "skills" }}
-{{ $names := dict "ai" "AI & agents" "programming" "Languages" "tools" "Developer tools" "math" "Mathematics" "links" "Useful links" }}
-{{ $symbols := dict "tools" "&gt;_" "programming" "{ }" "math" "∑" "ai" "✳" }}
+{{ $all := $page.Site.RegularPages }}
+{{ $skillPages := where $all "Section" "eq" "skills" }}
+{{ $refPages := where $all "Section" "eq" "references" }}
+{{ $cheatPages := where (where $all "Section" "ne" "skills") "Section" "ne" "references" }}
 {{ $repo := printf "https://github.com/Eganathan/%s/tree/master/content" $page.Site.Params.repository }}
 
-{{ $rail := slice (dict "title" "All references" "href" ("/" | relURL) "symbol" "⌘" "count" (len $refPages) "current" true) }}
-{{ $groups := slice }}
-{{ range $refSections.ByTitle }}
-  {{ $title := index $names .Section | default .Title }}
-  {{ $rail = $rail | append (dict "title" $title "href" .RelPermalink "symbol" (index $symbols .Section | default "↗") "count" (len .RegularPages) "current" false) }}
-  {{ $groups = $groups | append (dict "id" .Section "title" $title "pages" .RegularPages) }}
+{{- /* Cheat sheets: grouped by what they are about. A page can name its group in front matter (group: "..."). */ -}}
+{{ $bots := where $cheatPages "Params.group" "Platforms and bots" }}
+{{ $cheatDefs := slice
+  (dict "id" "languages" "title" "Languages" "symbol" "{ }" "pages" (where $cheatPages "Section" "programming"))
+  (dict "id" "command-line-tools" "title" "Command-line tools" "symbol" "&gt;_" "pages" (complement $bots (where $cheatPages "Section" "tools")))
+  (dict "id" "platforms-and-bots" "title" "Platforms and bots" "symbol" "⚙" "pages" $bots)
+  (dict "id" "ai" "title" "AI" "symbol" "✳" "pages" (where $cheatPages "Section" "ai"))
+  (dict "id" "mathematics" "title" "Mathematics" "symbol" "∑" "pages" (where $cheatPages "Section" "math")) }}
+{{ $cheatRail := slice (dict "title" "All cheat sheets" "href" ("/" | relURL) "symbol" "⌘" "count" (len $cheatPages) "current" true) }}
+{{ $cheatGroups := slice }}
+{{ range $cheatDefs }}{{ if gt (len .pages) 0 }}
+  {{ $cheatRail = $cheatRail | append (dict "title" .title "href" (printf "#%s" .id) "symbol" .symbol "count" (len .pages) "current" false) }}
+  {{ $cheatGroups = $cheatGroups | append (dict "id" .id "title" .title "pages" .pages) }}
+{{ end }}{{ end }}
+
+{{- /* References: grouped by kind. */ -}}
+{{ $refDefs := slice
+  (dict "id" "collections" "title" "Collections" "symbol" "⌘" "kinds" (slice "collection"))
+  (dict "id" "articles-and-specs" "title" "Articles and specs" "symbol" "¶" "kinds" (slice "article" "spec"))
+  (dict "id" "inspiration" "title" "Inspiration" "symbol" "✦" "kinds" (slice "inspiration"))
+  (dict "id" "tools" "title" "Tools" "symbol" "&gt;_" "kinds" (slice "tool"))
+  (dict "id" "fonts" "title" "Fonts" "symbol" "Aa" "kinds" (slice "font"))
+  (dict "id" "palettes" "title" "Palettes" "symbol" "◐" "kinds" (slice "palette")) }}
+{{ $refRail := slice (dict "title" "All references" "href" ("/references/" | relURL) "symbol" "⌘" "count" (len $refPages) "current" true) }}
+{{ $refGroups := slice }}
+{{ range $refDefs }}
+  {{ $pages := where $refPages "Params.refkind" "in" .kinds }}
+  {{ if gt (len $pages) 0 }}
+    {{ $refRail = $refRail | append (dict "title" .title "href" (printf "#%s" .id) "symbol" .symbol "count" (len $pages) "current" false) }}
+    {{ $refGroups = $refGroups | append (dict "id" .id "title" .title "pages" $pages) }}
+  {{ end }}
 {{ end }}
 
-<div data-area-panel="references" data-title="{{ $page.Site.Params.homeTitle }}"{{ if ne $active "references" }} hidden{{ end }}>
+<div data-area-panel="cheatsheets" data-title="{{ $page.Site.Params.homeTitle }}"{{ if ne $active "cheatsheets" }} hidden{{ end }}>
 {{ partial "library.html" (dict
-  "eyebrow" "The developer's reference shelf"
+  "eyebrow" "The developer's cheat sheet shelf"
   "headline" "Less searching.<br><span class=\"gradient-text\">More building.</span>"
-  "description" "The commands, syntax, and ideas worth keeping close. A personal collection of cheatsheets for the work in front of you."
-  "meta" (slice (printf "%d references" (len $refPages)) (printf "%d collections" (len $refSections)) "Always a quick lookup away")
-  "noun" "references" "nounOne" "reference" "total" (len $refPages)
-  "placeholder" "Search titles, topics, or tags…"
-  "railLabel" "Collections" "railItems" $rail
-  "railNote" (dict "title" "A little less to remember." "text" "Pick a collection or search for exactly what you need." "link" "Suggest an improvement ↗" "href" $repo)
-  "groups" $groups) }}
+  "description" "The commands, syntax and ideas worth keeping close. Short cheat sheets for the work in front of you."
+  "meta" (slice (printf "%d cheat sheets" (len $cheatPages)) (printf "%d groups" (len $cheatGroups)) "Always a quick lookup away")
+  "noun" "cheat sheets" "nounOne" "cheat sheet" "total" (len $cheatPages)
+  "placeholder" "Search cheat sheets, topics or tags…"
+  "railLabel" "Groups" "railItems" $cheatRail
+  "railNote" (dict "title" "A little less to remember." "text" "Pick a group or search for exactly what you need." "link" "Suggest an improvement ↗" "href" $repo)
+  "groups" $cheatGroups) }}
 </div>
 
 <div data-area-panel="skills" data-title="Skills · {{ $page.Site.Title }} · Eknath"{{ if ne $active "skills" }} hidden{{ end }}>
 {{ partial "library.html" (dict
   "eyebrow" "The developer's skill shelf"
   "headline" "Run the steps.<br><span class=\"gradient-text\">Skip nothing.</span>"
-  "description" "Procedures you run, not facts you look up. Each skill is a short sequence of steps with an output and a guard at every step, and each one is a file your agent can use."
-  "meta" (slice (printf "%d %s" (len $skillPages) (cond (eq (len $skillPages) 1) "skill" "skills")) "Steps, outputs and guards" "Copy the link into your agent")
+  "description" "Procedures you run, not facts you look up. Each skill is a short sequence of steps with an output and a check at every step, and each one is a file your agent can use."
+  "meta" (slice (printf "%d %s" (len $skillPages) (cond (eq (len $skillPages) 1) "skill" "skills")) "Steps, outputs and checks" "Copy the link into your agent")
   "noun" "skills" "nounOne" "skill" "total" (len $skillPages)
-  "placeholder" "Search skills, topics, or tags…"
+  "placeholder" "Search skills, topics or tags…"
   "railLabel" "Skills"
   "railItems" (slice (dict "title" "All skills" "href" ("/skills/" | relURL) "symbol" "⇢" "count" (len $skillPages) "current" true))
   "railNote" (dict "title" "Read it, run it." "text" "Open a skill and follow its steps in order, or copy its link into your agent." "link" "Suggest a skill ↗" "href" (printf "%s/skills" $repo))
   "groups" (slice (dict "id" "skills" "title" "Skills" "pages" $skillPages))) }}
+</div>
+
+<div data-area-panel="references" data-title="References · {{ $page.Site.Title }} · Eknath"{{ if ne $active "references" }} hidden{{ end }}>
+{{ partial "library.html" (dict
+  "eyebrow" "Saved, with a reason"
+  "headline" "Good things,<br><span class=\"gradient-text\">kept in one place.</span>"
+  "description" "Links to fonts, colour palettes, articles, specs and tools worth coming back to. Each one says why it is here."
+  "meta" (slice (printf "%d %s" (len $refPages) (cond (eq (len $refPages) 1) "reference" "references")) "Each with a reason" "Added as they are found")
+  "noun" "references" "nounOne" "reference" "total" (len $refPages)
+  "placeholder" "Search references, kinds or tags…"
+  "railLabel" "Kinds" "railItems" $refRail
+  "railNote" (dict "title" "Found something good?" "text" "Every reference needs one sentence on why it is worth keeping." "link" "Suggest a reference ↗" "href" (printf "%s/references" $repo))
+  "groups" $refGroups) }}
 </div>

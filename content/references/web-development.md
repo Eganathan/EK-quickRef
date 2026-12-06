@@ -3,10 +3,11 @@ title: "Web Development"
 date: 2024-01-01T00:00:00Z
 draft: false
 description: "Essential web development resources and quick references"
-categories: ["links"]
+categories: ["references"]
 tags: ["web", "frontend", "backend", "javascript", "css"]
-link_type: "both"
 external_url: "https://developer.mozilla.org"
+refkind: "collection"
+aliases: ["/links/web-development/"]
 ---
 
 ## Overview

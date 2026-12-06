@@ -1,16 +1,20 @@
-{{- /* QuickRef's two areas. References are looked up, Skills are run. Presentation: shared ek-area-switch.html. */ -}}
-{{- $inSkills := eq .Section "skills" -}}
+{{- /* QuickRef's three areas. Cheat sheets are scanned, Skills are run, References are links worth keeping. Presentation: shared ek-area-switch.html. */ -}}
+{{- $area := cond (eq .Section "skills") "skills" (cond (eq .Section "references") "references" "cheatsheets") -}}
+{{- $all := .Site.RegularPages -}}
+{{- $nSkills := len (where $all "Section" "eq" "skills") -}}
+{{- $nRefs := len (where $all "Section" "eq" "references") -}}
+{{- $nCheat := sub (len $all) (add $nSkills $nRefs) -}}
 {{- $items := slice
-  (dict "key" "references" "title" "References" "href" ("/" | relURL) "count" (len (where .Site.RegularPages "Section" "ne" "skills")) "current" (not $inSkills))
-  (dict "key" "skills" "title" "Skills" "href" ("/skills/" | relURL) "count" (len (where .Site.RegularPages "Section" "eq" "skills")) "current" $inSkills) -}}
+  (dict "key" "cheatsheets" "title" "Cheat sheets" "href" ("/" | relURL) "count" $nCheat "current" (eq $area "cheatsheets"))
+  (dict "key" "skills" "title" "Skills" "href" ("/skills/" | relURL) "count" $nSkills "current" (eq $area "skills"))
+  (dict "key" "references" "title" "References" "href" ("/references/" | relURL) "count" $nRefs "current" (eq $area "references")) -}}
 {{- $params := dict "label" "QuickRef areas" "items" $items -}}
-{{- /* A round back button before the switch, except on the two landing pages (home and /skills/). */ -}}
-{{- if not (or .IsHome (and .IsSection $inSkills)) -}}
-  {{- if $inSkills -}}
-    {{- $params = merge $params (dict "back" (dict "href" ("/skills/" | relURL) "label" "All skills")) -}}
-  {{- else -}}
-    {{- $params = merge $params (dict "back" (dict "href" ("/" | relURL) "label" "All references")) -}}
-  {{- end -}}
+{{- /* A round back button before the switch, except on the three landing pages (home, /skills/, /references/). */ -}}
+{{- if not (or .IsHome (and .IsSection (in (slice "skills" "references") .Section))) -}}
+  {{- $back := dict "href" ("/" | relURL) "label" "All cheat sheets" -}}
+  {{- if eq $area "skills" }}{{ $back = dict "href" ("/skills/" | relURL) "label" "All skills" }}{{ end -}}
+  {{- if eq $area "references" }}{{ $back = dict "href" ("/references/" | relURL) "label" "All references" }}{{ end -}}
+  {{- $params = merge $params (dict "back" $back) -}}
 {{- end -}}
 {{- /* The slim secondary menu (the Blog's menu look, shared ek-subnav.html) sits above the area bar on every page. */ -}}
 {{- $repo := printf "https://github.com/Eganathan/%s" .Site.Params.repository -}}

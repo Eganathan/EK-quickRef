@@ -1,4 +1,5 @@
 ---
+outputs: ["HTML", "Markdown", "Skill"]
 title: "High-Level Design (HLD)"
 name: high-level-design
 date: 2026-12-06T00:00:00Z

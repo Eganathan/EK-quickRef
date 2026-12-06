@@ -246,3 +246,15 @@
 .skill-install p { margin:10px 0 0; font-size:13px; color:var(--muted); }
 .skill-install pre { margin:10px 0 0; padding:10px 12px; overflow-x:auto; border-radius:8px; font-size:12px; }
 .skill-install .ek-btn { margin-right:10px; }
+
+/* A saved reference: why it is here, and the way out */
+.ref-card { margin:0 0 24px;padding:18px 20px;border:1px solid var(--ek-border);border-left:3px solid var(--ek-accent);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--ek-text) 4%,transparent); }
+.ref-card .ref-why { margin:0 0 8px;font-size:1.05rem;line-height:1.55; }
+.ref-card .ref-meta { margin:0 0 14px;font-size:13px;color:var(--ek-muted); }
+.tag.kind { border-color:var(--ek-accent);color:var(--ek-accent); }
+/* The optional sponsor card: small, plain, clearly labelled */
+.sponsor { margin:32px 0 0;padding:14px 16px;border:1px dashed var(--ek-border);border-radius:12px;font-size:14px; }
+.sponsor-label { margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ek-muted); }
+.sponsor-link { display:flex;flex-direction:column;gap:2px;color:var(--ek-text); }
+.sponsor-link span { color:var(--ek-muted); }
+.sponsor-link:hover strong { color:var(--ek-accent); }

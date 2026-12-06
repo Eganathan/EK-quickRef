@@ -1,4 +1,5 @@
 ---
+group: "Platforms and bots"
 title: "Zoho Cliq Bots"
 date: 2026-12-05T00:00:00Z
 draft: false

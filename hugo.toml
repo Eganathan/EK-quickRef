@@ -5,8 +5,8 @@ title = "QuickRef"
 theme = "quickref"
 
 [params]
-  description = "Cheatsheets, commands and references kept in one place by Eganathan R (Eknath)."
-  homeTitle = "QuickRef · Developer references by Eknath"
+  description = "Cheat sheets, skills and saved references, kept in one place by Eganathan R (Eknath)."
+  homeTitle = "QuickRef · Cheat sheets, skills and references by Eknath"
   author = "Eganathan R (Eknath)"
   siteid = "quickref"
   repository = "EK-quickRef"
@@ -27,12 +27,17 @@ theme = "quickref"
 [outputs]
   home = ["HTML", "RSS", "JSON", "RECENT"]
   section = ["HTML", "RSS"]
-  page = ["HTML", "Skill"]
+  page = ["HTML", "Markdown"]
 
 [services.rss]
   limit = -1
 
-# Every article is also served as an agent skill file (<page>/skill.md): same Markdown, name and description from its front matter.
+# Every page has a Markdown copy (<page>/index.md). Only pages that list "Skill" in their front matter outputs (the three skills) are also served as a SKILL.md agent skill.
+[outputFormats.Markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
 [outputFormats.Skill]
   mediaType = "text/markdown"
   baseName = "SKILL"
