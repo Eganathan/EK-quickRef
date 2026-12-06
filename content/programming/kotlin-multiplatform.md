@@ -196,7 +196,6 @@ Search [klibs.io](https://klibs.io/) first: JetBrains' AI-powered search for Kot
 | I/O | [Okio](https://github.com/square/okio), [kotlinx-io](https://github.com/Kotlin/kotlinx-io) |
 | Navigation and components | [Decompose](https://github.com/arkivanov/Decompose), [Voyager](https://github.com/adrielcafe/voyager) |
 | Platform UI and APIs from Compose | [Calf](/programming/compose-multiplatform/#calf-platform-apis-and-adaptive-ui) |
-| Starter | [KaMP Kit](https://github.com/touchlab/KaMPKit) (Touchlab) |
 
 ## Publishing a Library
 
