@@ -5,8 +5,6 @@ date: 2026-12-05T00:00:00Z
 draft: false
 description: "A 10-step method for solving algorithm questions, bugs and slow code: understand, try, improve, prove, test."
 skill_description: "Run a fixed ten-step process for any problem that must be solved correctly: algorithm and data-structure questions, designing a solution, a bug that resists, or a vague request to make something faster. Use when the user asks to solve, optimise, debug or analyse something: frame the problem, pin down inputs, limits and promises, set a complexity target, write the brute force, find the lever, design and prove it, implement, test the edge cases and compare approaches. Every step has an output to write down and a guard to pass before moving on."
-journey: true
-step_helpers: {"2": ["Complexity Targets"], "4": ["Signals to Techniques", "When Stuck"], "8": ["Edge Case Checklist"], "9": ["Solution Note Template"]}
 categories: ["skills"]
 tags: ["skill", "problem-solving", "dsa", "algorithms", "debugging"]
 ---
@@ -23,19 +21,54 @@ Every step has three parts:
 - **Output**: what to write down.
 - **Guard**: a check. If it fails, don't go on. Go back to the step it names.
 
-Here are the steps at a glance. Click one to jump to it.
-
-```text
-0 Frame -> 1 Understand -> 2 Classify -> 3 Brute force -> 4 Find the lever
-       -> 5 Design -> 6 Prove -> 7 Implement -> 8 Verify -> 9 Compare
-   ^------------- guard fails or stuck: back to the step it names ------------|
-```
+Not sure where you are? The next section sends you to the right step.
 
 ## Before You Begin
 
 - Have the problem in front of you, exactly as it was given.
 - Know your limits: how big the input can get and how fast the answer must be. If you don't know yet, the early steps help you find out.
 - Have somewhere to write: a document, or the notes boxes in the steps below.
+
+## Start Where You Are
+
+You don't have to begin at step 0. Pick the sentence that sounds like you, and it points to the step to start at.
+
+```ek-router
+title: Where are you right now?
+legend: Pick what sounds like you.
+options:
+  - {label: "I don't understand the question", step: "step 1", go: "#1-understand-promises-and-limits", say: "Pin down what goes in, what comes out, and the limits, before anything else. Most wrong answers solve a slightly different problem."}
+  - {label: "I have no idea where to start", step: "step 3", go: "#3-brute-force-first", say: "Write the slowest correct answer, even if it is silly. It is a start, and it is something to test the fast version against."}
+  - {label: "I have an answer, but it is too slow", step: "step 4", go: "#4-find-the-lever", say: "Find the part that takes the time, then look for the idea that removes it. The finder in that step suggests techniques."}
+  - {label: "I have an answer, but I am not sure it is right", step: "step 6", go: "#6-prove", say: "Say why it is correct, then try to break it. After that, test it against the slow version in step 8."}
+  - {label: "It works, and I want to compare options", step: "step 9", go: "#9-compare-and-reflect", say: "Compare at least two approaches on time, space and simplicity, and say when yours breaks."}
+  - {label: "I tried things and I'm stuck", step: "When Stuck", go: "#when-stuck", say: "Try a smaller case, drop one rule, solve a special case, or work backwards."}
+  - {label: "I'm starting from scratch", step: "step 0", go: "#0-frame", say: "Say in one sentence what you are being asked, and what done looks like."}
+```
+
+## How the Steps Fit Together
+
+The first three steps set things up. Steps 3 to 8 are a loop: if the answer is wrong or too slow, you go round again. Step 9 is the way out. Click a step to jump to it.
+
+```ek-loop
+title: The steps as a loop
+startTitle: Set things up
+endTitle: When it holds
+center: "Not right, or|too slow?|Go round again."
+start:
+  - {n: "0", label: "Frame", go: "#0-frame"}
+  - {n: "1", label: "Understand", go: "#1-understand-promises-and-limits"}
+  - {n: "2", label: "Classify", go: "#2-classify-and-set-the-target"}
+ring:
+  - {n: "3", label: "Brute force", go: "#3-brute-force-first"}
+  - {n: "4", label: "Find the lever", go: "#4-find-the-lever"}
+  - {n: "5", label: "Design", go: "#5-design"}
+  - {n: "6", label: "Prove", go: "#6-prove"}
+  - {n: "7", label: "Implement", go: "#7-implement"}
+  - {n: "8", label: "Verify", go: "#8-verify"}
+end:
+  - {n: "9", label: "Compare", go: "#9-compare-and-reflect"}
+```
 
 ## The Steps
 
@@ -72,7 +105,26 @@ Work through the steps in order. Each one ends with a check before you move on.
 *What kind of problem is it, and how fast must the answer be?*
 
 - Name the type: search, count, optimise, construct, decide, order, schedule, path, string, tree or graph.
-- Derive the complexity you need from the limits (see Complexity Targets).
+- Derive the complexity you need from the limits (the tool below does it for you).
+
+Type how big your input can get, and the row for that size shows the running time you can afford. As a rough guide, a computer does about 10^8 simple steps per second.
+
+```ek-lookup
+title: What running time can I afford?
+label: How big can n get?
+placeholder: for example 100000 or 10^5
+hint: Type a number to see which row it falls in.
+headers: ["Limit on n", "Target running time"]
+rows:
+  - {limit: "up to 12", max: 12, answer: "O(n!)", note: "permutations"}
+  - {limit: "up to 25", max: 25, answer: "O(2^n)", note: "subsets, bitmask"}
+  - {limit: "up to 500", max: 500, answer: "O(n^3)"}
+  - {limit: "up to 5,000", max: 5000, answer: "O(n^2)"}
+  - {limit: "up to 10^6", max: 1000000, answer: "O(n log n) or O(n)"}
+  - {limit: "up to 10^8", max: 100000000, answer: "O(n)", note: "one simple pass, nothing heavier"}
+above: {answer: "O(log n) or O(1)", note: "usually a formula or a binary search"}
+aboveLabel: "More than 10^8"
+```
 
 **Output:** type and a target such as `O(n log n)`.
 **Guard:** no target means no way to know when you are done.
@@ -95,8 +147,32 @@ Work through the steps in order. Each one ends with a check before you move on.
 
 *What would make it faster?*
 
-- Ask what removes the bottleneck (see Signals to Techniques).
+- Ask what removes the bottleneck (the finder below suggests techniques).
 - Prefer the lever that matches a property of the input: order, repetition, monotonicity, structure.
+
+Tick what you notice about the problem. The techniques that fit best appear first.
+
+```ek-finder
+title: What do you notice?
+legend: Tick everything that applies.
+empty: Suggestions appear here once you tick something.
+resultTitle: "Try these, best match first:"
+signals:
+  - {label: "The same smaller problem comes up again and again", try: ["Memoisation", "Dynamic programming"]}
+  - {label: "The order of the items matters or could help", try: ["Sort first"]}
+  - {label: "I keep asking \"have I seen this before?\"", try: ["Hash set or map"]}
+  - {label: "I need sums or counts over ranges", try: ["Prefix sums", "Difference array"]}
+  - {label: "I am looking for pairs in sorted data", try: ["Two pointers"]}
+  - {label: "I am looking at a run of items that must meet a condition", try: ["Sliding window"]}
+  - {label: "The answer is feasible up to a point and never after", try: ["Binary search on the answer"]}
+  - {label: "The locally best choice seems safe", try: ["Greedy, then check the exchange argument"]}
+  - {label: "There are links, dependencies or reachability", try: ["Graph model", "BFS or DFS", "Topological sort", "Union-find"]}
+  - {label: "The structure is nested or hierarchical", try: ["Tree", "Recursion", "Stack"]}
+  - {label: "n is small and there are choices to make", try: ["Backtracking", "Bitmask"]}
+  - {label: "I always need the smallest or largest so far", try: ["Heap", "Monotonic stack or queue"]}
+  - {label: "The problem splits into independent halves", try: ["Divide and conquer"]}
+```
+If you are still stuck, see When Stuck below.
 
 **New words:** **lever**: the idea that removes the bottleneck, such as a hash map, sorting, or a smarter order. **monotone**: once true, it stays true as the value grows, so you can binary search it.
 
@@ -158,52 +234,6 @@ Work through the steps in order. Each one ends with a check before you move on.
 
 **Output:** a pros and cons table and a "breaks when" line.
 **Guard:** a single approach with no comparison is a guess, not a decision.
-
-## Complexity Targets
-
-Type how big your input can get, and the row for that size shows the running time you can afford. As a rough guide, a computer does about 10^8 simple steps per second.
-
-```ek-lookup
-title: What running time can I afford?
-label: How big can n get?
-placeholder: for example 100000 or 10^5
-hint: Type a number to see which row it falls in.
-headers: ["Limit on n", "Target running time"]
-rows:
-  - {limit: "up to 12", max: 12, answer: "O(n!)", note: "permutations"}
-  - {limit: "up to 25", max: 25, answer: "O(2^n)", note: "subsets, bitmask"}
-  - {limit: "up to 500", max: 500, answer: "O(n^3)"}
-  - {limit: "up to 5,000", max: 5000, answer: "O(n^2)"}
-  - {limit: "up to 10^6", max: 1000000, answer: "O(n log n) or O(n)"}
-  - {limit: "up to 10^8", max: 100000000, answer: "O(n)", note: "one simple pass, nothing heavier"}
-above: {answer: "O(log n) or O(1)", note: "usually a formula or a binary search"}
-aboveLabel: "More than 10^8"
-```
-
-## Signals to Techniques
-
-Tick what you notice about the problem. The techniques that fit best appear first.
-
-```ek-finder
-title: What do you notice?
-legend: Tick everything that applies.
-empty: Suggestions appear here once you tick something.
-resultTitle: "Try these, best match first:"
-signals:
-  - {label: "The same smaller problem comes up again and again", try: ["Memoisation", "Dynamic programming"]}
-  - {label: "The order of the items matters or could help", try: ["Sort first"]}
-  - {label: "I keep asking \"have I seen this before?\"", try: ["Hash set or map"]}
-  - {label: "I need sums or counts over ranges", try: ["Prefix sums", "Difference array"]}
-  - {label: "I am looking for pairs in sorted data", try: ["Two pointers"]}
-  - {label: "I am looking at a run of items that must meet a condition", try: ["Sliding window"]}
-  - {label: "The answer is feasible up to a point and never after", try: ["Binary search on the answer"]}
-  - {label: "The locally best choice seems safe", try: ["Greedy, then check the exchange argument"]}
-  - {label: "There are links, dependencies or reachability", try: ["Graph model", "BFS or DFS", "Topological sort", "Union-find"]}
-  - {label: "The structure is nested or hierarchical", try: ["Tree", "Recursion", "Stack"]}
-  - {label: "n is small and there are choices to make", try: ["Backtracking", "Bitmask"]}
-  - {label: "I always need the smallest or largest so far", try: ["Heap", "Monotonic stack or queue"]}
-  - {label: "The problem splits into independent halves", try: ["Divide and conquer"]}
-```
 
 ## When Stuck
 

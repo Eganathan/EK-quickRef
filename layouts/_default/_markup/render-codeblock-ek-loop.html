@@ -1,0 +1,11 @@
+{{- /* Generated from Command Center shared/hugo/_markup. Do not edit the copy. The fenced block holds YAML data; the markup inside the element is the fallback shown without JavaScript. Component: shared/site-theme/ek-components.js. A fixed first line makes Hugo's format guess always pick YAML on every Hugo version. */ -}}
+{{- $d := (printf "component: %s\n%s" "loop" .Inner) | transform.Unmarshal -}}
+<ek-loop data-config="{{ $d | jsonify }}">
+  {{ with $d.title }}<p class="ek-tool-title">{{ . }}</p>{{ end }}
+  {{- range $group := slice (dict "t" ($d.startTitle | default "Before the loop") "l" $d.start) (dict "t" "The loop: go round again until it holds" "l" $d.ring) (dict "t" ($d.endTitle | default "When it holds") "l" $d.end) }}
+  {{- if $group.l }}
+  <p><strong>{{ $group.t }}</strong></p>
+  <ol>{{ range $group.l }}<li>{{ with .go }}<a href="{{ . }}">{{ end }}{{ .n }} {{ .label }}{{ if .go }}</a>{{ end }}</li>{{ end }}</ol>
+  {{- end }}
+  {{- end }}
+</ek-loop>

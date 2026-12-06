@@ -5,9 +5,6 @@ date: 2026-12-06T00:00:00Z
 draft: false
 description: "How to write a technical article readers can follow: reader first, right order, checked facts, easy for agents."
 skill_description: "Plan, write and review a technical article, tutorial, how-to guide, reference page or README so a newcomer can follow it and an AI agent can use it. Use when the user asks to write, rewrite or review documentation, or says a page is hard to follow: name the reader and the goal, choose one page type, gather and verify real material with sources, outline in reader order so nothing is used before it is introduced, write the opening, body and a worked example, make it easy for agents, connect it to related articles, verify everything, then read it as a stranger and list every point where the reader gets lost. Every step has an output to write down and a guard to pass before moving on."
-journey: true
-key_steps: [3, 10]
-step_helpers: {"1": ["Page Types"], "2": ["Source Note Template"], "4": ["Opening Template"], "5": ["Plain Writing Rules"], "7": ["Agent-Friendly Checklist"], "8": ["Connection Checklist"], "10": ["Junction Check"]}
 categories: ["skills"]
 tags: ["skill", "writing", "documentation", "technical-writing", "agents", "review"]
 ---
@@ -32,19 +29,78 @@ Every step has three parts:
 - **Output**: what to write down.
 - **Guard**: a check. If it fails, don't go on. Go back to the step it names.
 
-Here are the steps at a glance. Click one to jump to it. The highlighted steps are where a reader's flow is most often broken.
-
-```text
-0 Reader and goal -> 1 Page type -> 2 Gather and verify -> 3 Order -> 4 Opening -> 5 Body
-       -> 6 Example and checks -> 7 Ease for agents -> 8 Connections -> 9 Verify -> 10 Stranger pass
-   ^---------------- guard fails or new fact: back to the step it names ----------------|
-```
+Got a draft already? Run the health check and the draft check below. About to write? Start at step 0.
 
 ## Before You Begin
 
 - Know roughly what you want to explain.
 - Have your material to hand: your notes, the code you ran, links to the official documentation.
 - Have a way to check the result: build the article, or open it the way a reader will.
+
+## Check Your Article
+
+Tick what is already true of your article. Each of the five things gets a score, and the weakest one shows what to fix first. Your ticks stay in this browser.
+
+```ek-healthcheck
+title: Article health check
+legend: Tick what is already true.
+pillars:
+  - name: Empathy for the reader
+    why: It starts where they are, in words they know.
+    checks:
+      - I can name the reader and what they can do afterwards
+      - The opening says what it is for, and when to use something else
+      - It uses everyday words and short sentences
+      - There is a Before you begin list
+      - A newcomer could repeat the example without help
+  - name: Flow
+    why: Everything is introduced before it is used.
+    checks:
+      - Nothing is used before it is introduced
+      - Every list, table, diagram and code block has a sentence before it
+      - Each word is defined where it first appears
+      - Headings say what the reader does
+      - Reference material sits where it is needed, or at the end
+  - name: References
+    why: Each fact has a source you can check.
+    checks:
+      - Every fact has a primary source
+      - I ran every command and snippet
+      - Every link opens
+      - Anything I could not verify is marked as not verified
+      - Versions and dates are written down
+  - name: Ease for agents
+    why: An agent can read it, follow it and tell what it is for.
+    checks:
+      - The description says what it does and when to use it
+      - Commands are in code blocks, with placeholders instead of secrets
+      - Names, versions and limits are written out
+      - Diagrams have a text version
+      - The Markdown is available at a stable address
+  - name: Connections
+    why: It links to related articles, and says why.
+    checks:
+      - It links to what to read first and what to read next
+      - It links to related articles, mine and other people's
+      - Each link says why to follow it
+      - Older articles link to this one
+      - The sources behind the facts are linked
+```
+
+## Check a Draft
+
+Paste a Markdown draft to find junctions where a reader may get lost. It checks a few clear things, not everything, so still read the draft as a stranger.
+
+```ek-draftcheck
+title: Draft check
+label: Paste your Markdown draft
+rules:
+  - A section that opens with a list, table or code block and no sentence
+  - A step or section mentioned before it is introduced
+  - Sentences longer than 30 words
+  - Links that say "here" or "click here"
+  - A long draft with no headings
+```
 
 ## The Steps
 
