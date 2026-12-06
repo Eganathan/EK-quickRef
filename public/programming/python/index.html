@@ -1,81 +1,106 @@
+
 <!DOCTYPE html>
-<html lang="en-us">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python - QuickRef - Personal Developer Reference</title>
-    <meta name="description" content="Python programming language reference covering syntax, data structures, libraries, and best practices.">
-    
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    
-    
-    <link href="/css/styles.css" rel="stylesheet">
-    
-    
-    
+<html lang="en-us" data-theme="dark">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=54518&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python · QuickRef · Eknath</title>
+  <meta name="description" content="Python programming language reference covering syntax, data structures, libraries, and best practices.">
+  <meta property="og:site_name" content="Eknath">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Python">
+  <meta property="og:description" content="Python programming language reference covering syntax, data structures, libraries, and best practices.">
+  <meta property="og:url" content="http://localhost:54518/programming/python/">
+  <meta property="og:image" content="http://localhost:54518/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@eknath_dev">
+  <meta name="twitter:title" content="Python">
+  <meta name="twitter:description" content="Python programming language reference covering syntax, data structures, libraries, and best practices.">
+  <meta name="twitter:image" content="http://localhost:54518/social-card.png">
+  <meta name="author" content="Eganathan R (Eknath)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="http://localhost:54518/programming/python/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4">
+  <link rel="shortcut icon" href="/favicon.ico?v=4">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+  <meta name="theme-color" content="#0d1422" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+  <script src="/js/ek-theme-preference.js?v=5d5338f4"></script>
+  <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/ek-tokens.css?v=96de0a7b">
+  <link rel="stylesheet" href="/css/ek-theme.css?v=2e629e73">
+  <link rel="stylesheet" href="/css/site.css?v=0974cbb4">
+  <link rel="stylesheet" href="/css/ek-header.css?v=67e2c7d1">
+  
+  
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"https://*.eknath.dev/*"},"eagerness":"moderate"},{"where":{"href_matches":"https://eknath.dev/*"},"eagerness":"moderate"}]}</script>
+  <script src="/js/ek-theme.js?v=9bdf0b51" defer></script>
+  <script src="/js/app.js?v=a936a37a" defer></script>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
-            <a class="navbar-brand" href="http://localhost:1313/">
-                <i class="fas fa-code"></i> QuickRef - Personal Developer Reference
-            </a>
-            <div class="navbar-nav ms-auto d-flex align-items-center">
-                <button class="theme-toggle me-3" onclick="toggleTheme()" aria-label="Toggle theme">
-                    <i class="fas fa-sun" id="theme-icon"></i>
-                </button>
-                
-                <a class="nav-link" href="/" >
-                    <i class="fas fa-home"></i>
-                    
-                    Home
-                </a>
-                
-                <a class="nav-link" href="/links/" >
-                    
-                    
-                    Links
-                </a>
-                
-                <a class="nav-link" href="https://github.com/eganathan/quickref" target="_blank">
-                    
-                    <i class="fab fa-github"></i>
-                    GitHub
-                </a>
-                
-            </div>
-        </div>
+  
+<a class="ek-skip-link" href="#main">Skip to content</a>
+<header class="ek-site-header">
+  <div class="ek-header-inner">
+    <a class="ek-brand" href="https://eknath.dev/" aria-label="Eknath home">eknath<span aria-hidden="true">.</span></a>
+    <nav class="ek-site-nav" aria-label="Main navigation">
+      <a href="https://eknath.dev/" >Home</a>
+      <a href="https://md.eknath.dev/" >Blog</a>
+      <a href="https://projects.eknath.dev/" >Projects</a>
+      <a href="/" aria-current="page">QuickRef</a>
+      <a href="https://tools.eknath.dev/" >Tools</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg></button>
+  </div>
+</header>
 
-    <main>
-        
-<div class="ref-page">
-    <a href="http://localhost:1313/" class="back-link">
-        <i class="fas fa-arrow-left"></i> Back to QuickRef
+  <main id="main" class="shell">
+
+
+
+<nav class="ek-subnav" aria-label="QuickRef menu">
+  <a href="/tags/">Tags</a>
+  <a href="https://github.com/Eganathan/EK-quickRef/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute ↗</a>
+  <a href="https://github.com/Eganathan/EK-quickRef" target="_blank" rel="noopener">Source ↗</a>
+  <a href="/index.xml">RSS</a>
+</nav>
+
+
+<div class="ek-areabar">
+  <a class="ek-back" href="/" aria-label="All cheatsheets" title="All cheatsheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></a>
+  <nav class="ek-areas" aria-label="QuickRef areas">
+    <a class="ek-area" href="/" data-area="cheatsheets" aria-current="page">
+      <span class="ek-area-title">Cheatsheets<span class="ek-area-count">42</span></span>
     </a>
-    
-    <div class="ref-header">
-        <h1 class="ref-title">Python</h1>
-        <p class="ref-description">Python programming language reference covering syntax, data structures, libraries, and best practices.</p>
-        <div class="ref-tags">
-            
-            <span class="ref-tag">python</span>
-            
-            <span class="ref-tag">programming</span>
-            
-            <span class="ref-tag">scripting</span>
-            
-            <span class="ref-tag">data-science</span>
-            
-            <span class="ref-tag">web-development</span>
-            
-        </div>
-    </div>
+    <a class="ek-area" href="/skills/" data-area="skills">
+      <span class="ek-area-title">Skills<span class="ek-area-count">4</span></span>
+    </a>
+    <a class="ek-area" href="/trove/" data-area="trove">
+      <span class="ek-area-title">Trove<span class="ek-area-count">3</span></span>
+    </a>
+  </nav>
+</div>
 
-    <div class="ref-content">
-        <h2 id="overview">Overview</h2>
+
+<article>
+  <header class="article-header panel">
+    <div class="article-actions" role="group" aria-label="Page actions">
+      <a class="ek-btn" href="/programming/python/index.md" download="python.md" title="Download this page as Markdown">Markdown</a>
+      <a class="ek-btn" href="https://raw.githubusercontent.com/Eganathan/EK-quickRef/master/content/programming/python.md" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
+      <a class="ek-btn" href="https://github.com/Eganathan/EK-quickRef/edit/master/content/programming/python.md" target="_blank" rel="noopener" title="Suggest a change to this page on GitHub">Edit ↗</a>
+    </div>
+    
+    <p class="eyebrow">Cheatsheet · Languages</p><h1>Python</h1><p class="description">Python programming language reference covering syntax, data structures, libraries, and best practices.</p><div class="tag-list"><a class="tag" href="/tags/python/">python</a><a class="tag" href="/tags/programming/">programming</a><a class="tag" href="/tags/scripting/">scripting</a><a class="tag" href="/tags/data-science/">data-science</a><a class="tag" href="/tags/web-development/">web-development</a></div>
+  </header>
+  <div class="article-layout"><div class="article-body panel prose cheatsheet">
+  
+  
+  <h2 id="overview">Overview</h2>
 <p>Python is a high-level, interpreted programming language known for its simplicity and readability. It&rsquo;s widely used for web development, data science, automation, artificial intelligence, and rapid prototyping.</p>
 <h2 id="installation">Installation</h2>
 <h3 id="python-installation">Python Installation</h3>
@@ -438,7 +463,7 @@
 </span></span><span style="display:flex;"><span>        start <span style="color:#ff7b72;font-weight:bold">=</span> time<span style="color:#ff7b72;font-weight:bold">.</span>time()
 </span></span><span style="display:flex;"><span>        result <span style="color:#ff7b72;font-weight:bold">=</span> func(<span style="color:#ff7b72;font-weight:bold">*</span>args, <span style="color:#ff7b72;font-weight:bold">**</span>kwargs)
 </span></span><span style="display:flex;"><span>        end <span style="color:#ff7b72;font-weight:bold">=</span> time<span style="color:#ff7b72;font-weight:bold">.</span>time()
-</span></span><span style="display:flex;"><span>        print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>func<span style="color:#ff7b72;font-weight:bold">.</span>__name__<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> took </span><span style="color:#a5d6ff">{</span>end <span style="color:#ff7b72;font-weight:bold">-</span> start<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> seconds&#34;</span>)
+</span></span><span style="display:flex;"><span>        print(<span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">{</span>func<span style="color:#ff7b72;font-weight:bold">.</span><span style="color:#79c0ff">__name__</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> took </span><span style="color:#a5d6ff">{</span>end <span style="color:#ff7b72;font-weight:bold">-</span> start<span style="color:#a5d6ff">:</span><span style="color:#a5d6ff">.2f</span><span style="color:#a5d6ff">}</span><span style="color:#a5d6ff"> seconds&#34;</span>)
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> result
 </span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">return</span> wrapper
 </span></span><span style="display:flex;"><span>
@@ -453,7 +478,7 @@
 </span></span><span style="display:flex;"><span>    species <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">&#34;Homo sapiens&#34;</span>
 </span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Constructor</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __init__(self, name, age):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, name, age):
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>name <span style="color:#ff7b72;font-weight:bold">=</span> name    <span style="color:#8b949e;font-style:italic"># Instance variable</span>
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>age <span style="color:#ff7b72;font-weight:bold">=</span> age
 </span></span><span style="display:flex;"><span>    
@@ -472,7 +497,7 @@
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> age <span style="color:#ff7b72;font-weight:bold">&gt;=</span> <span style="color:#a5d6ff">18</span>
 </span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># String representation</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __str__(self):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__str__</span>(self):
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;Person(name=</span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>name<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">, age=</span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>age<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">)&#34;</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Usage</span>
@@ -482,7 +507,7 @@
 </span></span></code></pre></div><h3 id="inheritance">Inheritance</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Base class</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Animal</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __init__(self, name):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, name):
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>name <span style="color:#ff7b72;font-weight:bold">=</span> name
 </span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">make_sound</span>(self):
@@ -493,8 +518,8 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Derived class</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Dog</span>(Animal):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __init__(self, name, breed):
-</span></span><span style="display:flex;"><span>        super()<span style="color:#ff7b72;font-weight:bold">.</span>__init__(name)  <span style="color:#8b949e;font-style:italic"># Call parent constructor</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, name, breed):
+</span></span><span style="display:flex;"><span>        super()<span style="color:#ff7b72;font-weight:bold">.</span><span style="color:#d2a8ff;font-weight:bold">__init__</span>(name)  <span style="color:#8b949e;font-style:italic"># Call parent constructor</span>
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>breed <span style="color:#ff7b72;font-weight:bold">=</span> breed
 </span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">make_sound</span>(self):
@@ -509,7 +534,7 @@
 </span></span><span style="display:flex;"><span>print(dog<span style="color:#ff7b72;font-weight:bold">.</span>make_sound())
 </span></span></code></pre></div><h3 id="properties-and-magic-methods">Properties and Magic Methods</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Circle</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __init__(self, radius):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, radius):
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>_radius <span style="color:#ff7b72;font-weight:bold">=</span> radius
 </span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>    <span style="color:#d2a8ff;font-weight:bold">@property</span>
@@ -527,16 +552,16 @@
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">3.14159</span> <span style="color:#ff7b72;font-weight:bold">*</span> self<span style="color:#ff7b72;font-weight:bold">.</span>_radius <span style="color:#ff7b72;font-weight:bold">**</span> <span style="color:#a5d6ff">2</span>
 </span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>    <span style="color:#8b949e;font-style:italic"># Magic methods</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __str__(self):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__str__</span>(self):
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;Circle(radius=</span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>radius<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">)&#34;</span>
 </span></span><span style="display:flex;"><span>    
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __repr__(self):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__repr__</span>(self):
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> <span style="color:#79c0ff">f</span><span style="color:#a5d6ff">&#34;Circle(</span><span style="color:#a5d6ff">{</span>self<span style="color:#ff7b72;font-weight:bold">.</span>radius<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">)&#34;</span>
 </span></span><span style="display:flex;"><span>    
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __eq__(self, other):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__eq__</span>(self, other):
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>radius <span style="color:#ff7b72;font-weight:bold">==</span> other<span style="color:#ff7b72;font-weight:bold">.</span>radius
 </span></span><span style="display:flex;"><span>    
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __lt__(self, other):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__lt__</span>(self, other):
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>radius <span style="color:#ff7b72;font-weight:bold">&lt;</span> other<span style="color:#ff7b72;font-weight:bold">.</span>radius
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Usage</span>
@@ -560,9 +585,9 @@
 </span></span><span style="display:flex;"><span>    print(<span style="color:#a5d6ff">&#34;This always runs&#34;</span>)
 </span></span></code></pre></div><h3 id="custom-exceptions">Custom Exceptions</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">CustomError</span>(<span style="color:#f0883e;font-weight:bold">Exception</span>):
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __init__(self, message):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, message):
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>message <span style="color:#ff7b72;font-weight:bold">=</span> message
-</span></span><span style="display:flex;"><span>        super()<span style="color:#ff7b72;font-weight:bold">.</span>__init__(self<span style="color:#ff7b72;font-weight:bold">.</span>message)
+</span></span><span style="display:flex;"><span>        super()<span style="color:#ff7b72;font-weight:bold">.</span><span style="color:#d2a8ff;font-weight:bold">__init__</span>(self<span style="color:#ff7b72;font-weight:bold">.</span>message)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">validate_age</span>(age):
 </span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">if</span> age <span style="color:#ff7b72;font-weight:bold">&lt;</span> <span style="color:#a5d6ff">0</span>:
@@ -751,16 +776,16 @@
 <h3 id="context-managers">Context Managers</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Custom context manager</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">FileManager</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __init__(self, filename, mode):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, filename, mode):
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>filename <span style="color:#ff7b72;font-weight:bold">=</span> filename
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>mode <span style="color:#ff7b72;font-weight:bold">=</span> mode
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>file <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#79c0ff">None</span>
 </span></span><span style="display:flex;"><span>    
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __enter__(self):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__enter__</span>(self):
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>file <span style="color:#ff7b72;font-weight:bold">=</span> open(self<span style="color:#ff7b72;font-weight:bold">.</span>filename, self<span style="color:#ff7b72;font-weight:bold">.</span>mode)
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>file
 </span></span><span style="display:flex;"><span>    
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __exit__(self, exc_type, exc_val, exc_tb):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__exit__</span>(self, exc_type, exc_val, exc_tb):
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> self<span style="color:#ff7b72;font-weight:bold">.</span>file:
 </span></span><span style="display:flex;"><span>            self<span style="color:#ff7b72;font-weight:bold">.</span>file<span style="color:#ff7b72;font-weight:bold">.</span>close()
 </span></span><span style="display:flex;"><span>
@@ -785,14 +810,14 @@
 </span></span><span style="display:flex;"><span>    time<span style="color:#ff7b72;font-weight:bold">.</span>sleep(<span style="color:#a5d6ff">1</span>)
 </span></span></code></pre></div><h3 id="iterators">Iterators</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Counter</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __init__(self, max_count):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, max_count):
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>max_count <span style="color:#ff7b72;font-weight:bold">=</span> max_count
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>count <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#a5d6ff">0</span>
 </span></span><span style="display:flex;"><span>    
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __iter__(self):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__iter__</span>(self):
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">return</span> self
 </span></span><span style="display:flex;"><span>    
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __next__(self):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__next__</span>(self):
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> self<span style="color:#ff7b72;font-weight:bold">.</span>count <span style="color:#ff7b72;font-weight:bold">&lt;</span> self<span style="color:#ff7b72;font-weight:bold">.</span>max_count:
 </span></span><span style="display:flex;"><span>            self<span style="color:#ff7b72;font-weight:bold">.</span>count <span style="color:#ff7b72;font-weight:bold">+=</span> <span style="color:#a5d6ff">1</span>
 </span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">return</span> self<span style="color:#ff7b72;font-weight:bold">.</span>count
@@ -862,7 +887,7 @@
 </span></span><span style="display:flex;"><span>        <span style="color:#8b949e;font-style:italic"># Run after each test</span>
 </span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">pass</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff7b72">if</span> __name__ <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#39;__main__&#39;</span>:
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">if</span> <span style="color:#79c0ff">__name__</span> <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">&#39;__main__&#39;</span>:
 </span></span><span style="display:flex;"><span>    unittest<span style="color:#ff7b72;font-weight:bold">.</span>main()
 </span></span></code></pre></div><h3 id="pytest">Pytest</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">pytest</span>
@@ -966,9 +991,9 @@
 </span></span></code></pre></div><h3 id="memory-management">Memory Management</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Use slots for memory-efficient classes</span>
 </span></span><span style="display:flex;"><span><span style="color:#ff7b72">class</span> <span style="color:#f0883e;font-weight:bold">Point</span>:
-</span></span><span style="display:flex;"><span>    __slots__ <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#39;x&#39;</span>, <span style="color:#a5d6ff">&#39;y&#39;</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#79c0ff">__slots__</span> <span style="color:#ff7b72;font-weight:bold">=</span> [<span style="color:#a5d6ff">&#39;x&#39;</span>, <span style="color:#a5d6ff">&#39;y&#39;</span>]
 </span></span><span style="display:flex;"><span>    
-</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> __init__(self, x, y):
+</span></span><span style="display:flex;"><span>    <span style="color:#ff7b72">def</span> <span style="color:#d2a8ff;font-weight:bold">__init__</span>(self, x, y):
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>x <span style="color:#ff7b72;font-weight:bold">=</span> x
 </span></span><span style="display:flex;"><span>        self<span style="color:#ff7b72;font-weight:bold">.</span>y <span style="color:#ff7b72;font-weight:bold">=</span> y
 </span></span><span style="display:flex;"><span>
@@ -997,7 +1022,7 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Configure logging</span>
 </span></span><span style="display:flex;"><span>logging<span style="color:#ff7b72;font-weight:bold">.</span>basicConfig(level<span style="color:#ff7b72;font-weight:bold">=</span>logging<span style="color:#ff7b72;font-weight:bold">.</span>INFO)
-</span></span><span style="display:flex;"><span>logger <span style="color:#ff7b72;font-weight:bold">=</span> logging<span style="color:#ff7b72;font-weight:bold">.</span>getLogger(__name__)
+</span></span><span style="display:flex;"><span>logger <span style="color:#ff7b72;font-weight:bold">=</span> logging<span style="color:#ff7b72;font-weight:bold">.</span>getLogger(<span style="color:#79c0ff">__name__</span>)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Use logging instead of print</span>
 </span></span><span style="display:flex;"><span>logger<span style="color:#ff7b72;font-weight:bold">.</span>info(<span style="color:#a5d6ff">&#34;This is an info message&#34;</span>)
@@ -1052,38 +1077,157 @@
 <li><code>python -m profile script.py</code> - Performance profiler</li>
 </ul>
 
-    </div>
+  
+  
 
-    
-    <div class="mt-4">
-        <h5>Categories:</h5>
-        
-        <a href="/categories/programming" class="badge bg-secondary text-decoration-none me-2">programming</a>
-        
-    </div>
-    
+  </div><details class="toc" open><summary>On this page</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#installation">Installation</a>
+      <ul>
+        <li><a href="#python-installation">Python Installation</a></li>
+        <li><a href="#package-management">Package Management</a></li>
+      </ul>
+    </li>
+    <li><a href="#basic-syntax">Basic Syntax</a>
+      <ul>
+        <li><a href="#hello-world">Hello World</a></li>
+        <li><a href="#running-python">Running Python</a></li>
+      </ul>
+    </li>
+    <li><a href="#data-types">Data Types</a>
+      <ul>
+        <li><a href="#basic-types">Basic Types</a></li>
+        <li><a href="#type-checking">Type Checking</a></li>
+        <li><a href="#type-conversion">Type Conversion</a></li>
+      </ul>
+    </li>
+    <li><a href="#variables-and-constants">Variables and Constants</a>
+      <ul>
+        <li><a href="#variable-assignment">Variable Assignment</a></li>
+        <li><a href="#constants-convention">Constants (Convention)</a></li>
+      </ul>
+    </li>
+    <li><a href="#strings">Strings</a>
+      <ul>
+        <li><a href="#string-operations">String Operations</a></li>
+        <li><a href="#string-formatting">String Formatting</a></li>
+        <li><a href="#string-indexing-and-slicing">String Indexing and Slicing</a></li>
+      </ul>
+    </li>
+    <li><a href="#data-structures">Data Structures</a>
+      <ul>
+        <li><a href="#lists">Lists</a></li>
+        <li><a href="#tuples">Tuples</a></li>
+        <li><a href="#dictionaries">Dictionaries</a></li>
+        <li><a href="#sets">Sets</a></li>
+      </ul>
+    </li>
+    <li><a href="#control-structures">Control Structures</a>
+      <ul>
+        <li><a href="#conditionals">Conditionals</a></li>
+        <li><a href="#loops">Loops</a></li>
+        <li><a href="#loop-patterns">Loop Patterns</a></li>
+      </ul>
+    </li>
+    <li><a href="#functions">Functions</a>
+      <ul>
+        <li><a href="#function-definition">Function Definition</a></li>
+        <li><a href="#lambda-functions">Lambda Functions</a></li>
+        <li><a href="#decorators">Decorators</a></li>
+      </ul>
+    </li>
+    <li><a href="#object-oriented-programming">Object-Oriented Programming</a>
+      <ul>
+        <li><a href="#classes-and-objects">Classes and Objects</a></li>
+        <li><a href="#inheritance">Inheritance</a></li>
+        <li><a href="#properties-and-magic-methods">Properties and Magic Methods</a></li>
+      </ul>
+    </li>
+    <li><a href="#error-handling">Error Handling</a>
+      <ul>
+        <li><a href="#try-except">Try-Except</a></li>
+        <li><a href="#custom-exceptions">Custom Exceptions</a></li>
+      </ul>
+    </li>
+    <li><a href="#file-io">File I/O</a>
+      <ul>
+        <li><a href="#reading-files">Reading Files</a></li>
+        <li><a href="#writing-files">Writing Files</a></li>
+        <li><a href="#json-files">JSON Files</a></li>
+      </ul>
+    </li>
+    <li><a href="#modules-and-packages">Modules and Packages</a>
+      <ul>
+        <li><a href="#importing">Importing</a></li>
+        <li><a href="#creating-modules">Creating Modules</a></li>
+        <li><a href="#package-structure">Package Structure</a></li>
+      </ul>
+    </li>
+    <li><a href="#standard-library">Standard Library</a>
+      <ul>
+        <li><a href="#common-modules">Common Modules</a></li>
+        <li><a href="#regular-expressions">Regular Expressions</a></li>
+      </ul>
+    </li>
+    <li><a href="#list-comprehensions-and-generators">List Comprehensions and Generators</a>
+      <ul>
+        <li><a href="#list-comprehensions">List Comprehensions</a></li>
+        <li><a href="#generators">Generators</a></li>
+      </ul>
+    </li>
+    <li><a href="#advanced-features">Advanced Features</a>
+      <ul>
+        <li><a href="#context-managers">Context Managers</a></li>
+        <li><a href="#iterators">Iterators</a></li>
+      </ul>
+    </li>
+    <li><a href="#popular-libraries">Popular Libraries</a>
+      <ul>
+        <li><a href="#numpy">NumPy</a></li>
+        <li><a href="#pandas">Pandas</a></li>
+        <li><a href="#requests">Requests</a></li>
+      </ul>
+    </li>
+    <li><a href="#testing">Testing</a>
+      <ul>
+        <li><a href="#unit-testing">Unit Testing</a></li>
+        <li><a href="#pytest">Pytest</a></li>
+      </ul>
+    </li>
+    <li><a href="#best-practices">Best Practices</a>
+      <ul>
+        <li><a href="#code-style-pep-8">Code Style (PEP 8)</a></li>
+        <li><a href="#documentation">Documentation</a></li>
+        <li><a href="#virtual-environments">Virtual Environments</a></li>
+      </ul>
+    </li>
+    <li><a href="#performance-tips">Performance Tips</a>
+      <ul>
+        <li><a href="#optimization">Optimization</a></li>
+        <li><a href="#memory-management">Memory Management</a></li>
+      </ul>
+    </li>
+    <li><a href="#debugging">Debugging</a>
+      <ul>
+        <li><a href="#print-debugging">Print Debugging</a></li>
+        <li><a href="#logging">Logging</a></li>
+      </ul>
+    </li>
+    <li><a href="#quick-reference">Quick Reference</a>
+      <ul>
+        <li><a href="#built-in-functions">Built-in Functions</a></li>
+        <li><a href="#string-methods">String Methods</a></li>
+        <li><a href="#list-methods">List Methods</a></li>
+      </ul>
+    </li>
+    <li><a href="#see-also">See Also</a></li>
+  </ul>
+</nav></details></div>
+</article>
+</main>
+  
+<footer class="site-footer shell"><p>© 2026 Eknath<span class="footer-dot">/</span>QuickRef</p><div><a class="thanks" href="https://www.buymeacoffee.com/eknath" target="_blank" rel="noopener noreferrer" title="Support my work: everything here is free. Opens Buy Me a Coffee." aria-label="Support my work, via Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5 17.8 5 19.7 8.4 18.1 11.8 16 16.4 12 21 12 21z" fill="currentColor"/></svg><span>Support my work</span></a><a href="/index.xml">RSS</a><a href="https://eknath.dev/">Around the web ↗</a><a href="https://github.com/Eganathan/EK-quickRef">Source ↗</a></div></footer>
 
-    <div class="mt-4">
-        <small class="text-muted">
-            Last updated: January 1, 2023
-        </small>
-    </div>
-</div>
-
-    </main>
-
-    <footer class="bg-dark text-white text-center py-4 mt-5">
-        <div class="container">
-            <p class="mb-0">&copy; 2025 QuickRef - Personal Developer Reference. Built with <i class="fas fa-heart text-danger"></i> for developers.</p>
-        </div>
-    </footer>
-
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    
-    <script src="/js/app.js"></script>
-    
-    
 </body>
 </html>

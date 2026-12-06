@@ -1,19 +1,128 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Text on QuickRef - Personal Developer Reference</title>
-    <link>http://localhost:1313/tags/text/</link>
-    <description>Recent content in Text on QuickRef - Personal Developer Reference</description>
-    <generator>Hugo</generator>
+    <title>Text · QuickRef</title>
+    <link>http://localhost:54518/tags/text/</link>
+    <description>Text updates from QuickRef</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 01 Jan 2023 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/text/index.xml" rel="self" type="application/rss+xml" />
-    <item>
+    <atom:link href="http://localhost:54518/tags/text/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 01 Jan 2023 00:00:00 +0000</lastBuildDate><item>
       <title>Grep</title>
-      <link>http://localhost:1313/tools/grep/</link>
+      <link>http://localhost:54518/tools/grep/</link>
+      <guid isPermaLink="true">http://localhost:54518/tools/grep/</guid>
       <pubDate>Sun, 01 Jan 2023 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tools/grep/</guid>
-      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Grep is a command-line utility for searching plain-text data sets for lines that match a regular expression. It&amp;rsquo;s one of the most powerful and frequently used tools in Unix/Linux systems.&lt;/p&gt;&#xA;&lt;h2 id=&#34;basic-usage&#34;&gt;Basic Usage&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; filename&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Example:&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Search for the word &amp;#34;error&amp;#34; in log file&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;error&amp;#34;&lt;/span&gt; /var/log/system.log&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;common-options&#34;&gt;Common Options&lt;/h2&gt;&#xA;&lt;h3 id=&#34;case--matching&#34;&gt;Case &amp;amp; Matching&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;-i&lt;/code&gt; - Ignore case&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-v&lt;/code&gt; - Invert match (exclude)&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-w&lt;/code&gt; - Match whole words&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-x&lt;/code&gt; - Match whole lines&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-F&lt;/code&gt; - Fixed strings (no regex)&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-E&lt;/code&gt; - Extended regex&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;output-control&#34;&gt;Output Control&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;-n&lt;/code&gt; - Show line numbers&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-c&lt;/code&gt; - Count matches&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-l&lt;/code&gt; - List matching files&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-L&lt;/code&gt; - List non-matching files&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-o&lt;/code&gt; - Show only matches&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-q&lt;/code&gt; - Quiet mode&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;context-options&#34;&gt;Context Options&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show 3 lines after match&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -A &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; file&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show 3 lines before match&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -B &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; file&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show 3 lines around match&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -C &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; file&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;regular-expressions&#34;&gt;Regular Expressions&lt;/h2&gt;&#xA;&lt;h3 id=&#34;basic-patterns&#34;&gt;Basic Patterns&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;^&lt;/code&gt; - Start of line&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;$&lt;/code&gt; - End of line&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;.&lt;/code&gt; - Any character&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;*&lt;/code&gt; - Zero or more&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;+&lt;/code&gt; - One or more (with -E)&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;?&lt;/code&gt; - Zero or one (with -E)&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;character-classes&#34;&gt;Character Classes&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;[abc]&lt;/code&gt; - Any of a, b, c&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;[^abc]&lt;/code&gt; - Not a, b, c&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;[a-z]&lt;/code&gt; - Any lowercase&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;[0-9]&lt;/code&gt; - Any digit&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;\d&lt;/code&gt; - Digit (with -P)&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;\w&lt;/code&gt; - Word character (with -P)&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;practical-examples&#34;&gt;Practical Examples&lt;/h2&gt;&#xA;&lt;h3 id=&#34;search-for-ip-addresses&#34;&gt;Search for IP addresses:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -E &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}&amp;#34;&lt;/span&gt; file.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;search-for-email-addresses&#34;&gt;Search for email addresses:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -E &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&amp;#34;&lt;/span&gt; file.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;search-in-multiple-files&#34;&gt;Search in multiple files:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -r &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;TODO&amp;#34;&lt;/span&gt; /path/to/project&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;search-with-file-patterns&#34;&gt;Search with file patterns:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -r --include&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;*.js&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;console.log&amp;#34;&lt;/span&gt; .&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;count-occurrences&#34;&gt;Count occurrences:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -c &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;error&amp;#34;&lt;/span&gt; /var/log/system.log&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;show-only-matching-part&#34;&gt;Show only matching part:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -o &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}&amp;#34;&lt;/span&gt; access.log&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;file-operations&#34;&gt;File Operations&lt;/h2&gt;&#xA;&lt;h3 id=&#34;recursive-search&#34;&gt;Recursive Search&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -r &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; /path&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -R &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; /path&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;includeexclude-files&#34;&gt;Include/Exclude Files&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -r --include&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;*.txt&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; .&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -r --exclude&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;*.log&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; .&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;useful-combinations&#34;&gt;Useful Combinations&lt;/h2&gt;&#xA;&lt;h3 id=&#34;search-for-functions-in-code&#34;&gt;Search for functions in code:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -n &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;function.*(&amp;#34;&lt;/span&gt; *.js&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;find-files-containing-pattern&#34;&gt;Find files containing pattern:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -l &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; *.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;search-case-insensitive-with-line-numbers&#34;&gt;Search case-insensitive with line numbers:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -in &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;error&amp;#34;&lt;/span&gt; /var/log/system.log&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;exclude-binary-files&#34;&gt;Exclude binary files:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -I &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; *&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;search-for-multiple-patterns&#34;&gt;Search for multiple patterns:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -E &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;error|warning|critical&amp;#34;&lt;/span&gt; /var/log/system.log&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;exit-codes&#34;&gt;Exit Codes&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;0&lt;/strong&gt; - Match found&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;1&lt;/strong&gt; - No match found&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;2&lt;/strong&gt; - Error occurred&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;tips-and-tricks&#34;&gt;Tips and Tricks&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Use &lt;code&gt;grep --help&lt;/code&gt; for complete option list&lt;/li&gt;&#xA;&lt;li&gt;Combine with other tools: &lt;code&gt;ps aux | grep process_name&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;Use aliases for common patterns: &lt;code&gt;alias finderr=&#39;grep -r &amp;quot;error&amp;quot; .&#39;&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;For complex patterns, consider using &lt;code&gt;egrep&lt;/code&gt; (equivalent to &lt;code&gt;grep -E&lt;/code&gt;)&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;see-also&#34;&gt;See Also&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;egrep&lt;/code&gt; - Extended grep&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;fgrep&lt;/code&gt; - Fixed string grep&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;rg&lt;/code&gt; (ripgrep) - Faster alternative&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;ag&lt;/code&gt; (the silver searcher) - Another fast alternative&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+      <category>tools</category>
+      <category>linux</category>
+      <category>cli</category>
+      <category>text</category>
+      <category>search</category>
+      <description>Text search and pattern matching utility for searching plain-text data sets for lines that match a regular expression.</description>
+      <content:encoded><![CDATA[<h2 id="overview">Overview</h2>
+<p>Grep is a command-line utility for searching plain-text data sets for lines that match a regular expression. It&rsquo;s one of the most powerful and frequently used tools in Unix/Linux systems.</p>
+<h2 id="basic-usage">Basic Usage</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep <span style="color:#a5d6ff">&#34;pattern&#34;</span> filename
+</span></span></code></pre></div><p><strong>Example:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Search for the word &#34;error&#34; in log file</span>
+</span></span><span style="display:flex;"><span>grep <span style="color:#a5d6ff">&#34;error&#34;</span> /var/log/system.log
+</span></span></code></pre></div><h2 id="common-options">Common Options</h2>
+<h3 id="case--matching">Case &amp; Matching</h3>
+<ul>
+<li><code>-i</code> - Ignore case</li>
+<li><code>-v</code> - Invert match (exclude)</li>
+<li><code>-w</code> - Match whole words</li>
+<li><code>-x</code> - Match whole lines</li>
+<li><code>-F</code> - Fixed strings (no regex)</li>
+<li><code>-E</code> - Extended regex</li>
+</ul>
+<h3 id="output-control">Output Control</h3>
+<ul>
+<li><code>-n</code> - Show line numbers</li>
+<li><code>-c</code> - Count matches</li>
+<li><code>-l</code> - List matching files</li>
+<li><code>-L</code> - List non-matching files</li>
+<li><code>-o</code> - Show only matches</li>
+<li><code>-q</code> - Quiet mode</li>
+</ul>
+<h2 id="context-options">Context Options</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show 3 lines after match</span>
+</span></span><span style="display:flex;"><span>grep -A <span style="color:#a5d6ff">3</span> <span style="color:#a5d6ff">&#34;pattern&#34;</span> file
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show 3 lines before match</span>
+</span></span><span style="display:flex;"><span>grep -B <span style="color:#a5d6ff">3</span> <span style="color:#a5d6ff">&#34;pattern&#34;</span> file
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show 3 lines around match</span>
+</span></span><span style="display:flex;"><span>grep -C <span style="color:#a5d6ff">3</span> <span style="color:#a5d6ff">&#34;pattern&#34;</span> file
+</span></span></code></pre></div><h2 id="regular-expressions">Regular Expressions</h2>
+<h3 id="basic-patterns">Basic Patterns</h3>
+<ul>
+<li><code>^</code> - Start of line</li>
+<li><code>$</code> - End of line</li>
+<li><code>.</code> - Any character</li>
+<li><code>*</code> - Zero or more</li>
+<li><code>+</code> - One or more (with -E)</li>
+<li><code>?</code> - Zero or one (with -E)</li>
+</ul>
+<h3 id="character-classes">Character Classes</h3>
+<ul>
+<li><code>[abc]</code> - Any of a, b, c</li>
+<li><code>[^abc]</code> - Not a, b, c</li>
+<li><code>[a-z]</code> - Any lowercase</li>
+<li><code>[0-9]</code> - Any digit</li>
+<li><code>\d</code> - Digit (with -P)</li>
+<li><code>\w</code> - Word character (with -P)</li>
+</ul>
+<h2 id="practical-examples">Practical Examples</h2>
+<h3 id="search-for-ip-addresses">Search for IP addresses:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -E <span style="color:#a5d6ff">&#34;[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}&#34;</span> file.txt
+</span></span></code></pre></div><h3 id="search-for-email-addresses">Search for email addresses:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -E <span style="color:#a5d6ff">&#34;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&#34;</span> file.txt
+</span></span></code></pre></div><h3 id="search-in-multiple-files">Search in multiple files:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -r <span style="color:#a5d6ff">&#34;TODO&#34;</span> /path/to/project
+</span></span></code></pre></div><h3 id="search-with-file-patterns">Search with file patterns:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -r --include<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;*.js&#34;</span> <span style="color:#a5d6ff">&#34;console.log&#34;</span> .
+</span></span></code></pre></div><h3 id="count-occurrences">Count occurrences:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -c <span style="color:#a5d6ff">&#34;error&#34;</span> /var/log/system.log
+</span></span></code></pre></div><h3 id="show-only-matching-part">Show only matching part:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -o <span style="color:#a5d6ff">&#34;[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}&#34;</span> access.log
+</span></span></code></pre></div><h2 id="file-operations">File Operations</h2>
+<h3 id="recursive-search">Recursive Search</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -r <span style="color:#a5d6ff">&#34;pattern&#34;</span> /path
+</span></span><span style="display:flex;"><span>grep -R <span style="color:#a5d6ff">&#34;pattern&#34;</span> /path
+</span></span></code></pre></div><h3 id="includeexclude-files">Include/Exclude Files</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -r --include<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;*.txt&#34;</span> <span style="color:#a5d6ff">&#34;pattern&#34;</span> .
+</span></span><span style="display:flex;"><span>grep -r --exclude<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;*.log&#34;</span> <span style="color:#a5d6ff">&#34;pattern&#34;</span> .
+</span></span></code></pre></div><h2 id="useful-combinations">Useful Combinations</h2>
+<h3 id="search-for-functions-in-code">Search for functions in code:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -n <span style="color:#a5d6ff">&#34;function.*(&#34;</span> *.js
+</span></span></code></pre></div><h3 id="find-files-containing-pattern">Find files containing pattern:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -l <span style="color:#a5d6ff">&#34;pattern&#34;</span> *.txt
+</span></span></code></pre></div><h3 id="search-case-insensitive-with-line-numbers">Search case-insensitive with line numbers:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -in <span style="color:#a5d6ff">&#34;error&#34;</span> /var/log/system.log
+</span></span></code></pre></div><h3 id="exclude-binary-files">Exclude binary files:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -I <span style="color:#a5d6ff">&#34;pattern&#34;</span> *
+</span></span></code></pre></div><h3 id="search-for-multiple-patterns">Search for multiple patterns:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -E <span style="color:#a5d6ff">&#34;error|warning|critical&#34;</span> /var/log/system.log
+</span></span></code></pre></div><h2 id="exit-codes">Exit Codes</h2>
+<ul>
+<li><strong>0</strong> - Match found</li>
+<li><strong>1</strong> - No match found</li>
+<li><strong>2</strong> - Error occurred</li>
+</ul>
+<h2 id="tips-and-tricks">Tips and Tricks</h2>
+<ul>
+<li>Use <code>grep --help</code> for complete option list</li>
+<li>Combine with other tools: <code>ps aux | grep process_name</code></li>
+<li>Use aliases for common patterns: <code>alias finderr='grep -r &quot;error&quot; .'</code></li>
+<li>For complex patterns, consider using <code>egrep</code> (equivalent to <code>grep -E</code>)</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><code>egrep</code> - Extended grep</li>
+<li><code>fgrep</code> - Fixed string grep</li>
+<li><code>rg</code> (ripgrep) - Faster alternative</li>
+<li><code>ag</code> (the silver searcher) - Another fast alternative</li>
+</ul>
+]]></content:encoded>
     </item>
   </channel>
 </rss>

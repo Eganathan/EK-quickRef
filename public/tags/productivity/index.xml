@@ -1,26 +1,996 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Productivity on QuickRef - Personal Developer Reference</title>
-    <link>http://localhost:1313/tags/productivity/</link>
-    <description>Recent content in Productivity on QuickRef - Personal Developer Reference</description>
-    <generator>Hugo</generator>
+    <title>Productivity · QuickRef</title>
+    <link>http://localhost:54518/tags/productivity/</link>
+    <description>Productivity updates from QuickRef</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 01 Jan 2023 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/productivity/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Tmux</title>
-      <link>http://localhost:1313/tools/tmux/</link>
-      <pubDate>Sun, 01 Jan 2023 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tools/tmux/</guid>
-      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Tmux is a terminal multiplexer that allows you to run multiple terminal sessions, windows, and panes within a single terminal window. It&amp;rsquo;s essential for remote work, development environments, and maintaining persistent sessions.&lt;/p&gt;&#xA;&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Ubuntu/Debian&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo apt install tmux&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# macOS&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;brew install tmux&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# CentOS/RHEL&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo yum install tmux&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Arch Linux&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo pacman -S tmux&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;basic-concepts&#34;&gt;Basic Concepts&lt;/h2&gt;&#xA;&lt;h3 id=&#34;hierarchy&#34;&gt;Hierarchy&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Session&lt;/strong&gt;: Top-level container for windows&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Window&lt;/strong&gt;: Contains one or more panes&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Pane&lt;/strong&gt;: Individual terminal instance&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;default-prefix-key&#34;&gt;Default Prefix Key&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Prefix&lt;/strong&gt;: &lt;code&gt;Ctrl+b&lt;/code&gt; (can be customized)&lt;/li&gt;&#xA;&lt;li&gt;All tmux commands start with the prefix key&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;session-management&#34;&gt;Session Management&lt;/h2&gt;&#xA;&lt;h3 id=&#34;creating-sessions&#34;&gt;Creating Sessions&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Create new session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new-session&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Create named session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new-session -s session_name&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new -s work&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Create detached session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new-session -d -s background&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;listing-sessions&#34;&gt;Listing Sessions&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# List all sessions&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux list-sessions&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux ls&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show sessions in tmux&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b s&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;attaching-to-sessions&#34;&gt;Attaching to Sessions&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Attach to last session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux attach&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux a&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Attach to specific session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux attach -t session_name&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux a -t work&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Attach or create session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new-session -A -s session_name&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;detaching-from-sessions&#34;&gt;Detaching from Sessions&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Detach from current session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b d&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Detach from command line&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux detach&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;session-control&#34;&gt;Session Control&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Kill session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux kill-session -t session_name&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Kill all sessions&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux kill-server&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Rename session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b $&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;window-management&#34;&gt;Window Management&lt;/h2&gt;&#xA;&lt;h3 id=&#34;creating-windows&#34;&gt;Creating Windows&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Create new window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b c&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Create window with name&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b c&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Then rename: Ctrl+b ,&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;navigating-windows&#34;&gt;Navigating Windows&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Next window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b n&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Previous window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b p&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Go to window by number&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b 0-9&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Go to window by name&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b f&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# List windows&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b w&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;window-control&#34;&gt;Window Control&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Rename window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b ,&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Kill window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b &amp;amp;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Move window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b .&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;pane-management&#34;&gt;Pane Management&lt;/h2&gt;&#xA;&lt;h3 id=&#34;creating-panes&#34;&gt;Creating Panes&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Split horizontally (top/bottom)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;# Split vertically (left/right)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;Ctrl+b %&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;# Split with custom command&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;Ctrl+b &amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Then type command&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;navigating-panes&#34;&gt;Navigating Panes&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Move between panes&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b arrow keys&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b h/j/k/l  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# vim-style (if configured)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Go to next pane&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b o&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Go to previous pane&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b ;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show pane numbers&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b q&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;resizing-panes&#34;&gt;Resizing Panes&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Resize pane (arrow keys)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b Ctrl+arrow keys&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Resize by 5 cells&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b Alt+arrow keys&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Make pane full screen&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b z&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Balance panes&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b Alt+1  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# horizontal&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b Alt+2  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# vertical&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;pane-control&#34;&gt;Pane Control&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Kill pane&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b x&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Break pane to new window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b !&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Move pane to another window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b :&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;move-pane -t window_name&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Swap panes&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;{&lt;/span&gt;  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# swap with previous&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;}&lt;/span&gt;  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# swap with next&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;copy-mode&#34;&gt;Copy Mode&lt;/h2&gt;&#xA;&lt;h3 id=&#34;entering-copy-mode&#34;&gt;Entering Copy Mode&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Enter copy mode&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;[&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Search in copy mode&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b Ctrl+s  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# forward&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b Ctrl+r  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# backward&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;copy-mode-navigation&#34;&gt;Copy Mode Navigation&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Move cursor&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Arrow keys&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;h/j/k/l  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# vim-style&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Page up/down&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Page Up/Page Down&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b/Ctrl+f  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# vim-style&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Go to line&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;g  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# beginning&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;G  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# end&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;selecting-and-copying&#34;&gt;Selecting and Copying&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Start selection&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Space&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Copy selection&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Enter&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Paste&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;]&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show paste buffer&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;command-mode&#34;&gt;Command Mode&lt;/h2&gt;&#xA;&lt;h3 id=&#34;entering-command-mode&#34;&gt;Entering Command Mode&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Command prompt&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Ctrl+b :&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Common commands&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;:new-window&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;:kill-window&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;:split-window&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;:resize-pane&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;useful-commands&#34;&gt;Useful Commands&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# List commands&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;:list-commands&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show key bindings&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;:list-keys&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Reload config&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;:source-file ~/.tmux.conf&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show options&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;:show-options&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;configuration&#34;&gt;Configuration&lt;/h2&gt;&#xA;&lt;h3 id=&#34;basic-configuration-tmuxconf&#34;&gt;Basic Configuration (~/.tmux.conf)&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Change prefix key&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g prefix C-a&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;unbind C-b&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind C-a send-prefix&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Enable mouse support&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g mouse on&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Start windows and panes at 1&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g base-index &lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;setw -g pane-base-index &lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Renumber windows&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g renumber-windows on&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Increase history limit&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g history-limit &lt;span style=&#34;color:#a5d6ff&#34;&gt;10000&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Enable vi mode&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;setw -g mode-keys vi&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Fast pane switching&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind -n M-Left &lt;span style=&#34;color:#ff7b72&#34;&gt;select&lt;/span&gt;-pane -L&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind -n M-Right &lt;span style=&#34;color:#ff7b72&#34;&gt;select&lt;/span&gt;-pane -R&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind -n M-Up &lt;span style=&#34;color:#ff7b72&#34;&gt;select&lt;/span&gt;-pane -U&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind -n M-Down &lt;span style=&#34;color:#ff7b72&#34;&gt;select&lt;/span&gt;-pane -D&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;status-bar-configuration&#34;&gt;Status Bar Configuration&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Status bar&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g status-interval &lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g status-justify centre&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g status-style &lt;span style=&#34;color:#79c0ff&#34;&gt;bg&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;black,fg&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;white&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Status left&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g status-left-length &lt;span style=&#34;color:#a5d6ff&#34;&gt;40&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g status-left &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;#[fg=green]#S #[fg=blue]#I #[fg=cyan]#P&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Status right&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g status-right &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;#[fg=cyan]%d %b %R&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Window status&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;setw -g window-status-style &lt;span style=&#34;color:#79c0ff&#34;&gt;fg&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;cyan,bg&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;black&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;setw -g window-status-current-style &lt;span style=&#34;color:#79c0ff&#34;&gt;fg&lt;/span&gt;&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;white,bg&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;red&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;key-bindings&#34;&gt;Key Bindings&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Vim-style pane navigation&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind h &lt;span style=&#34;color:#ff7b72&#34;&gt;select&lt;/span&gt;-pane -L&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind j &lt;span style=&#34;color:#ff7b72&#34;&gt;select&lt;/span&gt;-pane -D&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind k &lt;span style=&#34;color:#ff7b72&#34;&gt;select&lt;/span&gt;-pane -U&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind l &lt;span style=&#34;color:#ff7b72&#34;&gt;select&lt;/span&gt;-pane -R&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Vim-style copy mode&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind-key -T copy-mode-vi &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;v&amp;#39;&lt;/span&gt; send -X begin-selection&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind-key -T copy-mode-vi &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;y&amp;#39;&lt;/span&gt; send -X copy-selection&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Better splitting&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind | split-window -h&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;bind - split-window -v&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;common-workflows&#34;&gt;Common Workflows&lt;/h2&gt;&#xA;&lt;h3 id=&#34;development-setup&#34;&gt;Development Setup&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Create development session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new-session -d -s dev&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Split into multiple panes&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux split-window -h&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux split-window -v&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux &lt;span style=&#34;color:#ff7b72&#34;&gt;select&lt;/span&gt;-pane -t &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux split-window -v&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Run different commands in each pane&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux send-keys -t &lt;span style=&#34;color:#a5d6ff&#34;&gt;0&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;vim&amp;#39;&lt;/span&gt; Enter&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux send-keys -t &lt;span style=&#34;color:#a5d6ff&#34;&gt;1&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;npm start&amp;#39;&lt;/span&gt; Enter&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux send-keys -t &lt;span style=&#34;color:#a5d6ff&#34;&gt;2&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;npm test&amp;#39;&lt;/span&gt; Enter&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux send-keys -t &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;git status&amp;#39;&lt;/span&gt; Enter&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Attach to session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux attach -t dev&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;remote-work&#34;&gt;Remote Work&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Create persistent session on remote server&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;ssh user@server&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new-session -d -s remote-work&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Run long-running processes&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux send-keys &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;python train_model.py&amp;#39;&lt;/span&gt; Enter&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Detach and logout&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux detach&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;exit&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Later: reconnect and attach&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;ssh user@server&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux attach -t remote-work&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;advanced-features&#34;&gt;Advanced Features&lt;/h2&gt;&#xA;&lt;h3 id=&#34;session-scripting&#34;&gt;Session Scripting&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-weight:bold;font-style:italic&#34;&gt;#!/bin/bash&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-weight:bold;font-style:italic&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Create development environment&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new-session -d -s dev -x &lt;span style=&#34;color:#a5d6ff&#34;&gt;120&lt;/span&gt; -y &lt;span style=&#34;color:#a5d6ff&#34;&gt;40&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Create windows&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new-window -t dev:1 -n &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;editor&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new-window -t dev:2 -n &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;server&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux new-window -t dev:3 -n &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;tests&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Setup editor window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux send-keys -t dev:1 &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;cd ~/project &amp;amp;&amp;amp; vim&amp;#39;&lt;/span&gt; Enter&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Setup server window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux send-keys -t dev:2 &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;cd ~/project &amp;amp;&amp;amp; npm start&amp;#39;&lt;/span&gt; Enter&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Setup tests window&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux send-keys -t dev:3 &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;cd ~/project&amp;#39;&lt;/span&gt; Enter&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Attach to session&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;tmux attach -t dev&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;plugins-tpm&#34;&gt;Plugins (TPM)&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Install TPM (Tmux Plugin Manager)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Add to ~/.tmux.conf&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g @plugin &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;tmux-plugins/tpm&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g @plugin &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;tmux-plugins/tmux-sensible&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;set -g @plugin &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;tmux-plugins/tmux-resurrect&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Initialize TPM&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;run &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;~/.tmux/plugins/tpm/tpm&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Install plugins: Ctrl+b I&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Update plugins: Ctrl+b U&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;troubleshooting&#34;&gt;Troubleshooting&lt;/h2&gt;&#xA;&lt;h3 id=&#34;common-issues&#34;&gt;Common Issues&lt;/h3&gt;&#xA;&lt;p&gt;&lt;strong&gt;Prefix key not working&lt;/strong&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
+    <atom:link href="http://localhost:54518/tags/productivity/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 01 Jan 2023 00:00:00 +0000</lastBuildDate><item>
       <title>Vim</title>
-      <link>http://localhost:1313/tools/vim/</link>
+      <link>http://localhost:54518/tools/vim/</link>
+      <guid isPermaLink="true">http://localhost:54518/tools/vim/</guid>
       <pubDate>Sun, 01 Jan 2023 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tools/vim/</guid>
-      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Vim is a highly configurable text editor built to make creating and changing text very efficient. It&amp;rsquo;s an improved version of the vi editor with additional features like syntax highlighting, plugin system, and extensive customization options.&lt;/p&gt;&#xA;&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Ubuntu/Debian&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo apt install vim&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# macOS&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;brew install vim&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# or use MacVim for GUI&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;brew install --cask macvim&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# CentOS/RHEL&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo yum install vim&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Arch Linux&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo pacman -S vim&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;basic-concepts&#34;&gt;Basic Concepts&lt;/h2&gt;&#xA;&lt;h3 id=&#34;modal-editing&#34;&gt;Modal Editing&lt;/h3&gt;&#xA;&lt;p&gt;Vim operates in different modes:&lt;/p&gt;</description>
+      <category>vim</category>
+      <category>editor</category>
+      <category>text-editing</category>
+      <category>productivity</category>
+      <category>cli</category>
+      <description>Powerful text editor with modal editing, extensive customization, and efficient keyboard-driven workflow.</description>
+      <content:encoded><![CDATA[<h2 id="overview">Overview</h2>
+<p>Vim is a highly configurable text editor built to make creating and changing text very efficient. It&rsquo;s an improved version of the vi editor with additional features like syntax highlighting, plugin system, and extensive customization options.</p>
+<h2 id="installation">Installation</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Ubuntu/Debian</span>
+</span></span><span style="display:flex;"><span>sudo apt install vim
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># macOS</span>
+</span></span><span style="display:flex;"><span>brew install vim
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># or use MacVim for GUI</span>
+</span></span><span style="display:flex;"><span>brew install --cask macvim
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># CentOS/RHEL</span>
+</span></span><span style="display:flex;"><span>sudo yum install vim
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Arch Linux</span>
+</span></span><span style="display:flex;"><span>sudo pacman -S vim
+</span></span></code></pre></div><h2 id="basic-concepts">Basic Concepts</h2>
+<h3 id="modal-editing">Modal Editing</h3>
+<p>Vim operates in different modes:</p>
+<ul>
+<li><strong>Normal Mode</strong>: Navigation and commands (default)</li>
+<li><strong>Insert Mode</strong>: Text insertion</li>
+<li><strong>Visual Mode</strong>: Text selection</li>
+<li><strong>Command-line Mode</strong>: Ex commands</li>
+</ul>
+<h3 id="mode-switching">Mode Switching</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># From Normal to Insert</span>
+</span></span><span style="display:flex;"><span>i           <span style="color:#8b949e;font-style:italic"># Insert before cursor</span>
+</span></span><span style="display:flex;"><span>I           <span style="color:#8b949e;font-style:italic"># Insert at beginning of line</span>
+</span></span><span style="display:flex;"><span>a           <span style="color:#8b949e;font-style:italic"># Insert after cursor</span>
+</span></span><span style="display:flex;"><span>A           <span style="color:#8b949e;font-style:italic"># Insert at end of line</span>
+</span></span><span style="display:flex;"><span>o           <span style="color:#8b949e;font-style:italic"># Open new line below</span>
+</span></span><span style="display:flex;"><span>O           <span style="color:#8b949e;font-style:italic"># Open new line above</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># From Insert to Normal</span>
+</span></span><span style="display:flex;"><span>&lt;Esc&gt;       <span style="color:#8b949e;font-style:italic"># Exit Insert mode</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+<span style="color:#ff7b72;font-weight:bold">[</span>&gt;    <span style="color:#8b949e;font-style:italic"># Alternative to Esc</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># From Normal to Visual</span>
+</span></span><span style="display:flex;"><span>v           <span style="color:#8b949e;font-style:italic"># Visual mode</span>
+</span></span><span style="display:flex;"><span>V           <span style="color:#8b949e;font-style:italic"># Visual line mode</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+v&gt;    <span style="color:#8b949e;font-style:italic"># Visual block mode</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># From any mode to Command-line</span>
+</span></span><span style="display:flex;"><span>:           <span style="color:#8b949e;font-style:italic"># Ex command mode</span>
+</span></span></code></pre></div><h2 id="basic-navigation">Basic Navigation</h2>
+<h3 id="character-movement">Character Movement</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>h           <span style="color:#8b949e;font-style:italic"># Move left</span>
+</span></span><span style="display:flex;"><span>j           <span style="color:#8b949e;font-style:italic"># Move down</span>
+</span></span><span style="display:flex;"><span>k           <span style="color:#8b949e;font-style:italic"># Move up</span>
+</span></span><span style="display:flex;"><span>l           <span style="color:#8b949e;font-style:italic"># Move right</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Arrow keys also work but are less efficient</span>
+</span></span></code></pre></div><h3 id="word-movement">Word Movement</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>w           <span style="color:#8b949e;font-style:italic"># Next word</span>
+</span></span><span style="display:flex;"><span>b           <span style="color:#8b949e;font-style:italic"># Previous word</span>
+</span></span><span style="display:flex;"><span>e           <span style="color:#8b949e;font-style:italic"># End of word</span>
+</span></span><span style="display:flex;"><span>ge          <span style="color:#8b949e;font-style:italic"># End of previous word</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Capital versions ignore punctuation</span>
+</span></span><span style="display:flex;"><span>W           <span style="color:#8b949e;font-style:italic"># Next WORD</span>
+</span></span><span style="display:flex;"><span>B           <span style="color:#8b949e;font-style:italic"># Previous WORD</span>
+</span></span><span style="display:flex;"><span>E           <span style="color:#8b949e;font-style:italic"># End of WORD</span>
+</span></span></code></pre></div><h3 id="line-movement">Line Movement</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#a5d6ff">0</span>           <span style="color:#8b949e;font-style:italic"># Beginning of line</span>
+</span></span><span style="display:flex;"><span>^           <span style="color:#8b949e;font-style:italic"># First non-blank character</span>
+</span></span><span style="display:flex;"><span>$           <span style="color:#8b949e;font-style:italic"># End of line</span>
+</span></span><span style="display:flex;"><span>g_          <span style="color:#8b949e;font-style:italic"># Last non-blank character</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Number + movement</span>
+</span></span><span style="display:flex;"><span>5w          <span style="color:#8b949e;font-style:italic"># Move 5 words forward</span>
+</span></span><span style="display:flex;"><span>3j          <span style="color:#8b949e;font-style:italic"># Move 3 lines down</span>
+</span></span></code></pre></div><h3 id="screen-movement">Screen Movement</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>H           <span style="color:#8b949e;font-style:italic"># Top of screen</span>
+</span></span><span style="display:flex;"><span>M           <span style="color:#8b949e;font-style:italic"># Middle of screen</span>
+</span></span><span style="display:flex;"><span>L           <span style="color:#8b949e;font-style:italic"># Bottom of screen</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+f&gt;    <span style="color:#8b949e;font-style:italic"># Page down</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+b&gt;    <span style="color:#8b949e;font-style:italic"># Page up</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+d&gt;    <span style="color:#8b949e;font-style:italic"># Half page down</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+u&gt;    <span style="color:#8b949e;font-style:italic"># Half page up</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>gg          <span style="color:#8b949e;font-style:italic"># Go to first line</span>
+</span></span><span style="display:flex;"><span>G           <span style="color:#8b949e;font-style:italic"># Go to last line</span>
+</span></span><span style="display:flex;"><span>:n          <span style="color:#8b949e;font-style:italic"># Go to line n</span>
+</span></span><span style="display:flex;"><span>nG          <span style="color:#8b949e;font-style:italic"># Go to line n</span>
+</span></span></code></pre></div><h2 id="editing-commands">Editing Commands</h2>
+<h3 id="insertion">Insertion</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>i           <span style="color:#8b949e;font-style:italic"># Insert before cursor</span>
+</span></span><span style="display:flex;"><span>I           <span style="color:#8b949e;font-style:italic"># Insert at beginning of line</span>
+</span></span><span style="display:flex;"><span>a           <span style="color:#8b949e;font-style:italic"># Append after cursor</span>
+</span></span><span style="display:flex;"><span>A           <span style="color:#8b949e;font-style:italic"># Append at end of line</span>
+</span></span><span style="display:flex;"><span>o           <span style="color:#8b949e;font-style:italic"># Open line below</span>
+</span></span><span style="display:flex;"><span>O           <span style="color:#8b949e;font-style:italic"># Open line above</span>
+</span></span><span style="display:flex;"><span>s           <span style="color:#8b949e;font-style:italic"># Substitute character</span>
+</span></span><span style="display:flex;"><span>S           <span style="color:#8b949e;font-style:italic"># Substitute line</span>
+</span></span></code></pre></div><h3 id="deletion">Deletion</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>x           <span style="color:#8b949e;font-style:italic"># Delete character</span>
+</span></span><span style="display:flex;"><span>X           <span style="color:#8b949e;font-style:italic"># Delete character before cursor</span>
+</span></span><span style="display:flex;"><span>dd          <span style="color:#8b949e;font-style:italic"># Delete line</span>
+</span></span><span style="display:flex;"><span>D           <span style="color:#8b949e;font-style:italic"># Delete to end of line</span>
+</span></span><span style="display:flex;"><span>dw          <span style="color:#8b949e;font-style:italic"># Delete word</span>
+</span></span><span style="display:flex;"><span>db          <span style="color:#8b949e;font-style:italic"># Delete word backward</span>
+</span></span><span style="display:flex;"><span>d$          <span style="color:#8b949e;font-style:italic"># Delete to end of line</span>
+</span></span><span style="display:flex;"><span>d0          <span style="color:#8b949e;font-style:italic"># Delete to beginning of line</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Delete with motion</span>
+</span></span><span style="display:flex;"><span>d5w         <span style="color:#8b949e;font-style:italic"># Delete 5 words</span>
+</span></span><span style="display:flex;"><span>d3j         <span style="color:#8b949e;font-style:italic"># Delete current line and 3 below</span>
+</span></span></code></pre></div><h3 id="change">Change</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>c           <span style="color:#8b949e;font-style:italic"># Change (delete and enter insert mode)</span>
+</span></span><span style="display:flex;"><span>cw          <span style="color:#8b949e;font-style:italic"># Change word</span>
+</span></span><span style="display:flex;"><span>cc          <span style="color:#8b949e;font-style:italic"># Change line</span>
+</span></span><span style="display:flex;"><span>C           <span style="color:#8b949e;font-style:italic"># Change to end of line</span>
+</span></span><span style="display:flex;"><span>r           <span style="color:#8b949e;font-style:italic"># Replace character</span>
+</span></span><span style="display:flex;"><span>R           <span style="color:#8b949e;font-style:italic"># Replace mode</span>
+</span></span><span style="display:flex;"><span>~           <span style="color:#8b949e;font-style:italic"># Toggle case</span>
+</span></span></code></pre></div><h3 id="copy-and-paste">Copy and Paste</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>y           <span style="color:#8b949e;font-style:italic"># Yank (copy)</span>
+</span></span><span style="display:flex;"><span>yy          <span style="color:#8b949e;font-style:italic"># Yank line</span>
+</span></span><span style="display:flex;"><span>Y           <span style="color:#8b949e;font-style:italic"># Yank line</span>
+</span></span><span style="display:flex;"><span>yw          <span style="color:#8b949e;font-style:italic"># Yank word</span>
+</span></span><span style="display:flex;"><span>y$          <span style="color:#8b949e;font-style:italic"># Yank to end of line</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>p           <span style="color:#8b949e;font-style:italic"># Paste after cursor</span>
+</span></span><span style="display:flex;"><span>P           <span style="color:#8b949e;font-style:italic"># Paste before cursor</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Numbered registers</span>
+</span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#34;1p         # Paste from register 1
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#34;</span>ay5w       <span style="color:#8b949e;font-style:italic"># Yank 5 words to register a</span>
+</span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#34;ap         # Paste from register a
+</span></span></span></code></pre></div><h2 id="search-and-replace">Search and Replace</h2>
+<h3 id="searching">Searching</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/pattern    <span style="color:#8b949e;font-style:italic"># Search forward</span>
+</span></span><span style="display:flex;"><span>?pattern    <span style="color:#8b949e;font-style:italic"># Search backward</span>
+</span></span><span style="display:flex;"><span>n           <span style="color:#8b949e;font-style:italic"># Next match</span>
+</span></span><span style="display:flex;"><span>N           <span style="color:#8b949e;font-style:italic"># Previous match</span>
+</span></span><span style="display:flex;"><span>*           <span style="color:#8b949e;font-style:italic"># Search for word under cursor (forward)</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">#           # Search for word under cursor (backward)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Case sensitivity</span>
+</span></span><span style="display:flex;"><span>/<span style="color:#79c0ff">\c</span>pattern  <span style="color:#8b949e;font-style:italic"># Case insensitive</span>
+</span></span><span style="display:flex;"><span>/<span style="color:#79c0ff">\C</span>pattern  <span style="color:#8b949e;font-style:italic"># Case sensitive</span>
+</span></span></code></pre></div><h3 id="replace">Replace</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>:s/old/new/         <span style="color:#8b949e;font-style:italic"># Replace first occurrence in line</span>
+</span></span><span style="display:flex;"><span>:s/old/new/g        <span style="color:#8b949e;font-style:italic"># Replace all occurrences in line</span>
+</span></span><span style="display:flex;"><span>:%s/old/new/g       <span style="color:#8b949e;font-style:italic"># Replace all occurrences in file</span>
+</span></span><span style="display:flex;"><span>:%s/old/new/gc      <span style="color:#8b949e;font-style:italic"># Replace all with confirmation</span>
+</span></span><span style="display:flex;"><span>:1,10s/old/new/g    <span style="color:#8b949e;font-style:italic"># Replace in lines 1-10</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Special characters</span>
+</span></span><span style="display:flex;"><span>:%s/<span style="color:#79c0ff">\n</span>/,/g          <span style="color:#8b949e;font-style:italic"># Replace newlines with commas</span>
+</span></span><span style="display:flex;"><span>:%s/<span style="color:#79c0ff">\s\+</span>$//g        <span style="color:#8b949e;font-style:italic"># Remove trailing whitespace</span>
+</span></span></code></pre></div><h2 id="visual-mode">Visual Mode</h2>
+<h3 id="selection">Selection</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>v           <span style="color:#8b949e;font-style:italic"># Visual mode</span>
+</span></span><span style="display:flex;"><span>V           <span style="color:#8b949e;font-style:italic"># Visual line mode</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+v&gt;    <span style="color:#8b949e;font-style:italic"># Visual block mode</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Extend selection</span>
+</span></span><span style="display:flex;"><span>w           <span style="color:#8b949e;font-style:italic"># Select word</span>
+</span></span><span style="display:flex;"><span>$           <span style="color:#8b949e;font-style:italic"># Select to end of line</span>
+</span></span><span style="display:flex;"><span>G           <span style="color:#8b949e;font-style:italic"># Select to end of file</span>
+</span></span></code></pre></div><h3 id="operations-on-selection">Operations on Selection</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>d           <span style="color:#8b949e;font-style:italic"># Delete selection</span>
+</span></span><span style="display:flex;"><span>y           <span style="color:#8b949e;font-style:italic"># Yank selection</span>
+</span></span><span style="display:flex;"><span>c           <span style="color:#8b949e;font-style:italic"># Change selection</span>
+</span></span><span style="display:flex;"><span>u           <span style="color:#8b949e;font-style:italic"># Lowercase</span>
+</span></span><span style="display:flex;"><span>U           <span style="color:#8b949e;font-style:italic"># Uppercase</span>
+</span></span><span style="display:flex;"><span>&gt;           <span style="color:#8b949e;font-style:italic"># Indent</span>
+</span></span><span style="display:flex;"><span>&lt;           <span style="color:#8b949e;font-style:italic"># Unindent</span>
+</span></span></code></pre></div><h3 id="block-operations">Block Operations</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>&lt;Ctrl+v&gt;    <span style="color:#8b949e;font-style:italic"># Start visual block</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Select block</span>
+</span></span><span style="display:flex;"><span>I           <span style="color:#8b949e;font-style:italic"># Insert at beginning of all lines</span>
+</span></span><span style="display:flex;"><span>A           <span style="color:#8b949e;font-style:italic"># Append at end of all lines</span>
+</span></span><span style="display:flex;"><span>c           <span style="color:#8b949e;font-style:italic"># Change all selected text</span>
+</span></span></code></pre></div><h2 id="file-operations">File Operations</h2>
+<h3 id="opening-files">Opening Files</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>:e filename         <span style="color:#8b949e;font-style:italic"># Edit file</span>
+</span></span><span style="display:flex;"><span>:o filename         <span style="color:#8b949e;font-style:italic"># Open file</span>
+</span></span><span style="display:flex;"><span>:r filename         <span style="color:#8b949e;font-style:italic"># Read file into current buffer</span>
+</span></span><span style="display:flex;"><span>:r !command         <span style="color:#8b949e;font-style:italic"># Read command output into buffer</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Tab completion</span>
+</span></span><span style="display:flex;"><span>:e &lt;Tab&gt;            <span style="color:#8b949e;font-style:italic"># Tab complete filename</span>
+</span></span></code></pre></div><h3 id="saving-and-quitting">Saving and Quitting</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>:w              <span style="color:#8b949e;font-style:italic"># Write (save) file</span>
+</span></span><span style="display:flex;"><span>:w filename     <span style="color:#8b949e;font-style:italic"># Write to specific file</span>
+</span></span><span style="display:flex;"><span>:w!             <span style="color:#8b949e;font-style:italic"># Force write</span>
+</span></span><span style="display:flex;"><span>:q              <span style="color:#8b949e;font-style:italic"># Quit</span>
+</span></span><span style="display:flex;"><span>:q!             <span style="color:#8b949e;font-style:italic"># Quit without saving</span>
+</span></span><span style="display:flex;"><span>:wq             <span style="color:#8b949e;font-style:italic"># Write and quit</span>
+</span></span><span style="display:flex;"><span>ZZ              <span style="color:#8b949e;font-style:italic"># Write and quit</span>
+</span></span><span style="display:flex;"><span>ZQ              <span style="color:#8b949e;font-style:italic"># Quit without saving</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>:x              <span style="color:#8b949e;font-style:italic"># Write if changed and quit</span>
+</span></span><span style="display:flex;"><span>:xa             <span style="color:#8b949e;font-style:italic"># Write all and quit all</span>
+</span></span></code></pre></div><h3 id="multiple-files">Multiple Files</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>:n              <span style="color:#8b949e;font-style:italic"># Next file</span>
+</span></span><span style="display:flex;"><span>:N              <span style="color:#8b949e;font-style:italic"># Previous file</span>
+</span></span><span style="display:flex;"><span>:args           <span style="color:#8b949e;font-style:italic"># List files</span>
+</span></span><span style="display:flex;"><span>:args *.txt     <span style="color:#8b949e;font-style:italic"># Set file list</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Buffers</span>
+</span></span><span style="display:flex;"><span>:ls             <span style="color:#8b949e;font-style:italic"># List buffers</span>
+</span></span><span style="display:flex;"><span>:b number       <span style="color:#8b949e;font-style:italic"># Switch to buffer number</span>
+</span></span><span style="display:flex;"><span>:b name         <span style="color:#8b949e;font-style:italic"># Switch to buffer by name</span>
+</span></span><span style="display:flex;"><span>:bd             <span style="color:#8b949e;font-style:italic"># Delete buffer</span>
+</span></span></code></pre></div><h2 id="windows-and-tabs">Windows and Tabs</h2>
+<h3 id="windows">Windows</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>:split          <span style="color:#8b949e;font-style:italic"># Horizontal split</span>
+</span></span><span style="display:flex;"><span>:sp filename    <span style="color:#8b949e;font-style:italic"># Split and open file</span>
+</span></span><span style="display:flex;"><span>:vsplit         <span style="color:#8b949e;font-style:italic"># Vertical split</span>
+</span></span><span style="display:flex;"><span>:vsp filename   <span style="color:#8b949e;font-style:italic"># Vertical split and open file</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+w&gt;h       <span style="color:#8b949e;font-style:italic"># Move to left window</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+w&gt;j       <span style="color:#8b949e;font-style:italic"># Move to bottom window</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+w&gt;k       <span style="color:#8b949e;font-style:italic"># Move to top window</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+w&gt;l       <span style="color:#8b949e;font-style:italic"># Move to right window</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+w&gt;c       <span style="color:#8b949e;font-style:italic"># Close window</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+w&gt;o       <span style="color:#8b949e;font-style:italic"># Close all other windows</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+w&gt;<span style="color:#ff7b72;font-weight:bold">=</span>       <span style="color:#8b949e;font-style:italic"># Equalize window sizes</span>
+</span></span></code></pre></div><h3 id="tabs">Tabs</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>:tabnew         <span style="color:#8b949e;font-style:italic"># New tab</span>
+</span></span><span style="display:flex;"><span>:tabnew file    <span style="color:#8b949e;font-style:italic"># New tab with file</span>
+</span></span><span style="display:flex;"><span>:tabc           <span style="color:#8b949e;font-style:italic"># Close tab</span>
+</span></span><span style="display:flex;"><span>:tabo           <span style="color:#8b949e;font-style:italic"># Close all other tabs</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>gt              <span style="color:#8b949e;font-style:italic"># Next tab</span>
+</span></span><span style="display:flex;"><span>gT              <span style="color:#8b949e;font-style:italic"># Previous tab</span>
+</span></span><span style="display:flex;"><span>2gt             <span style="color:#8b949e;font-style:italic"># Go to tab 2</span>
+</span></span></code></pre></div><h2 id="advanced-features">Advanced Features</h2>
+<h3 id="macros">Macros</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>q<span style="color:#ff7b72;font-weight:bold">{</span>letter<span style="color:#ff7b72;font-weight:bold">}</span>       <span style="color:#8b949e;font-style:italic"># Start recording macro</span>
+</span></span><span style="display:flex;"><span>q               <span style="color:#8b949e;font-style:italic"># Stop recording</span>
+</span></span><span style="display:flex;"><span>@<span style="color:#ff7b72;font-weight:bold">{</span>letter<span style="color:#ff7b72;font-weight:bold">}</span>       <span style="color:#8b949e;font-style:italic"># Execute macro</span>
+</span></span><span style="display:flex;"><span>@@              <span style="color:#8b949e;font-style:italic"># Repeat last macro</span>
+</span></span><span style="display:flex;"><span>5@a             <span style="color:#8b949e;font-style:italic"># Execute macro &#39;a&#39; 5 times</span>
+</span></span></code></pre></div><h3 id="marks">Marks</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>m<span style="color:#ff7b72;font-weight:bold">{</span>letter<span style="color:#ff7b72;font-weight:bold">}</span>       <span style="color:#8b949e;font-style:italic"># Set mark</span>
+</span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#39;{letter}       # Jump to mark
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#39;&#39;              # Jump to last position
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#39;</span>.              <span style="color:#8b949e;font-style:italic"># Jump to last edit</span>
+</span></span></code></pre></div><h3 id="folding">Folding</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>zf              <span style="color:#8b949e;font-style:italic"># Create fold</span>
+</span></span><span style="display:flex;"><span>zo              <span style="color:#8b949e;font-style:italic"># Open fold</span>
+</span></span><span style="display:flex;"><span>zc              <span style="color:#8b949e;font-style:italic"># Close fold</span>
+</span></span><span style="display:flex;"><span>za              <span style="color:#8b949e;font-style:italic"># Toggle fold</span>
+</span></span><span style="display:flex;"><span>zR              <span style="color:#8b949e;font-style:italic"># Open all folds</span>
+</span></span><span style="display:flex;"><span>zM              <span style="color:#8b949e;font-style:italic"># Close all folds</span>
+</span></span></code></pre></div><h3 id="completion">Completion</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># In Insert mode</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+n&gt;        <span style="color:#8b949e;font-style:italic"># Next completion</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+p&gt;        <span style="color:#8b949e;font-style:italic"># Previous completion</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+x&gt;&lt;Ctrl+f&gt; <span style="color:#8b949e;font-style:italic"># File completion</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+x&gt;&lt;Ctrl+l&gt; <span style="color:#8b949e;font-style:italic"># Line completion</span>
+</span></span></code></pre></div><h2 id="configuration">Configuration</h2>
+<h3 id="basic-configuration-vimrc">Basic Configuration (~/.vimrc)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-vim" data-lang="vim"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&#34; Basic settings</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> number              <span style="color:#8b949e;font-style:italic">&#34; Show line numbers</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> relativenumber      <span style="color:#8b949e;font-style:italic">&#34; Show relative line numbers</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> tabstop=<span style="color:#a5d6ff">4</span>           <span style="color:#8b949e;font-style:italic">&#34; Tab width</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> shiftwidth=<span style="color:#a5d6ff">4</span>        <span style="color:#8b949e;font-style:italic">&#34; Indent width</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> expandtab           <span style="color:#8b949e;font-style:italic">&#34; Use spaces instead of tabs</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> autoindent          <span style="color:#8b949e;font-style:italic">&#34; Auto indent</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> smartindent         <span style="color:#8b949e;font-style:italic">&#34; Smart indent</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> wrap                <span style="color:#8b949e;font-style:italic">&#34; Wrap lines</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> ignorecase          <span style="color:#8b949e;font-style:italic">&#34; Case insensitive search</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> smartcase           <span style="color:#8b949e;font-style:italic">&#34; Case sensitive if uppercase used</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> hlsearch            <span style="color:#8b949e;font-style:italic">&#34; Highlight search results</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> incsearch           <span style="color:#8b949e;font-style:italic">&#34; Incremental search</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> showmatch           <span style="color:#8b949e;font-style:italic">&#34; Show matching brackets</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> ruler               <span style="color:#8b949e;font-style:italic">&#34; Show cursor position</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> laststatus=<span style="color:#a5d6ff">2</span>        <span style="color:#8b949e;font-style:italic">&#34; Always show status line</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> wildmenu            <span style="color:#8b949e;font-style:italic">&#34; Enhanced command completion</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> clipboard=unnamedplus <span style="color:#8b949e;font-style:italic">&#34; Use system clipboard</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&#34; Colors and appearance</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">syntax</span> enable           <span style="color:#8b949e;font-style:italic">&#34; Enable syntax highlighting</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">set</span> background=dark     <span style="color:#8b949e;font-style:italic">&#34; Dark background</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">colorscheme</span> default     <span style="color:#8b949e;font-style:italic">&#34; Color scheme</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&#34; Key mappings</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">let</span> mapleader = <span style="color:#a5d6ff">&#34;,&#34;</span>     <span style="color:#8b949e;font-style:italic">&#34; Change leader key</span>
+</span></span><span style="display:flex;"><span>nnoremap &lt;leader&gt;w :w&lt;CR&gt;      <span style="color:#8b949e;font-style:italic">&#34; Quick save</span>
+</span></span><span style="display:flex;"><span>nnoremap &lt;leader&gt;q :q&lt;CR&gt;      <span style="color:#8b949e;font-style:italic">&#34; Quick quit</span>
+</span></span><span style="display:flex;"><span>nnoremap &lt;C-h&gt; &lt;C-w&gt;h          <span style="color:#8b949e;font-style:italic">&#34; Easy window navigation</span>
+</span></span><span style="display:flex;"><span>nnoremap &lt;C-j&gt; &lt;C-w&gt;j
+</span></span><span style="display:flex;"><span>nnoremap &lt;C-k&gt; &lt;C-w&gt;k
+</span></span><span style="display:flex;"><span>nnoremap &lt;C-l&gt; &lt;C-w&gt;l
+</span></span></code></pre></div><h3 id="plugin-management">Plugin Management</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-vim" data-lang="vim"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&#34; Using vim-plug</span>
+</span></span><span style="display:flex;"><span>call plug#begin(<span style="color:#a5d6ff">&#39;~/.vim/plugged&#39;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&#34; Essential plugins</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;preservim/nerdtree&#39;</span>           <span style="color:#8b949e;font-style:italic">&#34; File explorer</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;vim-airline/vim-airline&#39;</span>      <span style="color:#8b949e;font-style:italic">&#34; Status line</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;tpope/vim-fugitive&#39;</span>           <span style="color:#8b949e;font-style:italic">&#34; Git integration</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;tpope/vim-surround&#39;</span>           <span style="color:#8b949e;font-style:italic">&#34; Surrounding text</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;junegunn/fzf&#39;</span>, { <span style="color:#a5d6ff">&#39;do&#39;</span>: { -&gt; fzf#install() } }
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;junegunn/fzf.vim&#39;</span>             <span style="color:#8b949e;font-style:italic">&#34; Fuzzy finder</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>call plug#end()
+</span></span></code></pre></div><h2 id="useful-plugins">Useful Plugins</h2>
+<h3 id="essential-plugins">Essential Plugins</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-vim" data-lang="vim"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&#34; File management</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;preservim/nerdtree&#39;</span>           <span style="color:#8b949e;font-style:italic">&#34; File tree</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;junegunn/fzf.vim&#39;</span>             <span style="color:#8b949e;font-style:italic">&#34; Fuzzy finder</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;tpope/vim-vinegar&#39;</span>            <span style="color:#8b949e;font-style:italic">&#34; Better netrw</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&#34; Git integration</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;tpope/vim-fugitive&#39;</span>           <span style="color:#8b949e;font-style:italic">&#34; Git commands</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;airblade/vim-gitgutter&#39;</span>       <span style="color:#8b949e;font-style:italic">&#34; Git diff in gutter</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&#34; Text editing</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;tpope/vim-surround&#39;</span>           <span style="color:#8b949e;font-style:italic">&#34; Surround text</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;tpope/vim-commentary&#39;</span>         <span style="color:#8b949e;font-style:italic">&#34; Comment/uncomment</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;jiangmiao/auto-pairs&#39;</span>         <span style="color:#8b949e;font-style:italic">&#34; Auto brackets</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">&#34; Appearance</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;vim-airline/vim-airline&#39;</span>      <span style="color:#8b949e;font-style:italic">&#34; Status line</span>
+</span></span><span style="display:flex;"><span>Plug <span style="color:#a5d6ff">&#39;morhetz/gruvbox&#39;</span>              <span style="color:#8b949e;font-style:italic">&#34; Color scheme</span>
+</span></span></code></pre></div><h2 id="command-line-mode">Command-line Mode</h2>
+<h3 id="ex-commands">Ex Commands</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>:help           <span style="color:#8b949e;font-style:italic"># Help system</span>
+</span></span><span style="display:flex;"><span>:help command   <span style="color:#8b949e;font-style:italic"># Help for specific command</span>
+</span></span><span style="display:flex;"><span>:set            <span style="color:#8b949e;font-style:italic"># Show settings</span>
+</span></span><span style="display:flex;"><span>:set option     <span style="color:#8b949e;font-style:italic"># Set option</span>
+</span></span><span style="display:flex;"><span>:set option?    <span style="color:#8b949e;font-style:italic"># Show option value</span>
+</span></span><span style="display:flex;"><span>:set option!    <span style="color:#8b949e;font-style:italic"># Toggle option</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># File operations</span>
+</span></span><span style="display:flex;"><span>:pwd            <span style="color:#8b949e;font-style:italic"># Print working directory</span>
+</span></span><span style="display:flex;"><span>:cd path        <span style="color:#8b949e;font-style:italic"># Change directory</span>
+</span></span><span style="display:flex;"><span>:!command       <span style="color:#8b949e;font-style:italic"># Execute shell command</span>
+</span></span><span style="display:flex;"><span>:r !command     <span style="color:#8b949e;font-style:italic"># Read command output</span>
+</span></span></code></pre></div><h3 id="ranges">Ranges</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>:1,10d          <span style="color:#8b949e;font-style:italic"># Delete lines 1-10</span>
+</span></span><span style="display:flex;"><span>:5,15s/old/new/g <span style="color:#8b949e;font-style:italic"># Replace in lines 5-15</span>
+</span></span><span style="display:flex;"><span>:%s/old/new/g   <span style="color:#8b949e;font-style:italic"># Replace in entire file</span>
+</span></span><span style="display:flex;"><span>:.,<span style="color:#79c0ff">$d</span>           <span style="color:#8b949e;font-style:italic"># Delete from current line to end</span>
+</span></span><span style="display:flex;"><span>:1,.d           <span style="color:#8b949e;font-style:italic"># Delete from line 1 to current</span>
+</span></span></code></pre></div><h2 id="text-objects">Text Objects</h2>
+<h3 id="text-object-commands">Text Object Commands</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Inside objects</span>
+</span></span><span style="display:flex;"><span>ciw             <span style="color:#8b949e;font-style:italic"># Change inside word</span>
+</span></span><span style="display:flex;"><span>di<span style="color:#a5d6ff">&#34;             # Delete inside quotes
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">yi)             # Yank inside parentheses
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">ca}             # Change around braces
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff"># Around objects
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">daw             # Delete around word
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">ca&#34;</span>             <span style="color:#8b949e;font-style:italic"># Change around quotes</span>
+</span></span><span style="display:flex;"><span>ya<span style="color:#ff7b72;font-weight:bold">)</span>             <span style="color:#8b949e;font-style:italic"># Yank around parentheses</span>
+</span></span></code></pre></div><h3 id="object-types">Object Types</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>w               <span style="color:#8b949e;font-style:italic"># Word</span>
+</span></span><span style="display:flex;"><span>s               <span style="color:#8b949e;font-style:italic"># Sentence</span>
+</span></span><span style="display:flex;"><span>p               <span style="color:#8b949e;font-style:italic"># Paragraph</span>
+</span></span><span style="display:flex;"><span>t               <span style="color:#8b949e;font-style:italic"># Tag (HTML/XML)</span>
+</span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#34;               # Double quotes
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">&#39;               # Single quotes
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">)               # Parentheses
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">}               # Braces
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">]               # Square brackets
+</span></span></span></code></pre></div><h2 id="practical-examples">Practical Examples</h2>
+<h3 id="quick-file-editing">Quick File Editing</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Edit file and jump to line 25</span>
+</span></span><span style="display:flex;"><span>vim +25 file.txt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Edit file and search for pattern</span>
+</span></span><span style="display:flex;"><span>vim +/pattern file.txt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Edit multiple files</span>
+</span></span><span style="display:flex;"><span>vim file1.txt file2.txt file3.txt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Edit files matching pattern</span>
+</span></span><span style="display:flex;"><span>vim *.txt
+</span></span></code></pre></div><h3 id="bulk-operations">Bulk Operations</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Replace in multiple files</span>
+</span></span><span style="display:flex;"><span>:args *.txt
+</span></span><span style="display:flex;"><span>:argdo %s/old/new/g | update
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Execute command on all buffers</span>
+</span></span><span style="display:flex;"><span>:bufdo %s/old/new/g | update
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Execute macro on all lines</span>
+</span></span><span style="display:flex;"><span>:%normal @a
+</span></span></code></pre></div><h3 id="working-with-code">Working with Code</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Jump to matching brace</span>
+</span></span><span style="display:flex;"><span>%
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Indent/unindent blocks</span>
+</span></span><span style="display:flex;"><span>&gt;&gt;              <span style="color:#8b949e;font-style:italic"># Indent line</span>
+</span></span><span style="display:flex;"><span>&lt;&lt;              <span style="color:#8b949e;font-style:italic"># Unindent line</span>
+</span></span><span style="display:flex;"><span>5&gt;&gt;             <span style="color:#8b949e;font-style:italic"># Indent 5 lines</span>
+</span></span><span style="display:flex;"><span>&gt;i<span style="color:#ff7b72;font-weight:bold">{</span>             <span style="color:#8b949e;font-style:italic"># Indent inside braces</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Comment/uncomment (with vim-commentary)</span>
+</span></span><span style="display:flex;"><span>gcc             <span style="color:#8b949e;font-style:italic"># Comment line</span>
+</span></span><span style="display:flex;"><span>gc              <span style="color:#8b949e;font-style:italic"># Comment selection</span>
+</span></span></code></pre></div><h2 id="tips-and-tricks">Tips and Tricks</h2>
+<h3 id="efficiency-tips">Efficiency Tips</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Jump to specific line</span>
+</span></span><span style="display:flex;"><span>:42             <span style="color:#8b949e;font-style:italic"># Go to line 42</span>
+</span></span><span style="display:flex;"><span>42G             <span style="color:#8b949e;font-style:italic"># Go to line 42</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Quick edits</span>
+</span></span><span style="display:flex;"><span>cw              <span style="color:#8b949e;font-style:italic"># Change word</span>
+</span></span><span style="display:flex;"><span>C               <span style="color:#8b949e;font-style:italic"># Change to end of line</span>
+</span></span><span style="display:flex;"><span>D               <span style="color:#8b949e;font-style:italic"># Delete to end of line</span>
+</span></span><span style="display:flex;"><span>J               <span style="color:#8b949e;font-style:italic"># Join lines</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Repeat commands</span>
+</span></span><span style="display:flex;"><span>.               <span style="color:#8b949e;font-style:italic"># Repeat last command</span>
+</span></span><span style="display:flex;"><span>2.              <span style="color:#8b949e;font-style:italic"># Repeat last command 2 times</span>
+</span></span></code></pre></div><h3 id="advanced-navigation">Advanced Navigation</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Jump list</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+o&gt;        <span style="color:#8b949e;font-style:italic"># Go back in jump list</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+i&gt;        <span style="color:#8b949e;font-style:italic"># Go forward in jump list</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Change list</span>
+</span></span><span style="display:flex;"><span>g;              <span style="color:#8b949e;font-style:italic"># Go to older change</span>
+</span></span><span style="display:flex;"><span>g,              <span style="color:#8b949e;font-style:italic"># Go to newer change</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Search history</span>
+</span></span><span style="display:flex;"><span>/               <span style="color:#8b949e;font-style:italic"># Enter search</span>
+</span></span><span style="display:flex;"><span>&lt;Up&gt;            <span style="color:#8b949e;font-style:italic"># Previous search</span>
+</span></span><span style="display:flex;"><span>&lt;Down&gt;          <span style="color:#8b949e;font-style:italic"># Next search</span>
+</span></span></code></pre></div><h3 id="text-manipulation">Text Manipulation</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Sort lines</span>
+</span></span><span style="display:flex;"><span>:sort           <span style="color:#8b949e;font-style:italic"># Sort all lines</span>
+</span></span><span style="display:flex;"><span>:5,10sort       <span style="color:#8b949e;font-style:italic"># Sort lines 5-10</span>
+</span></span><span style="display:flex;"><span>:sort u         <span style="color:#8b949e;font-style:italic"># Sort and remove duplicates</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Reverse lines</span>
+</span></span><span style="display:flex;"><span>:g/^/m0         <span style="color:#8b949e;font-style:italic"># Reverse all lines</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Remove blank lines</span>
+</span></span><span style="display:flex;"><span>:g/^<span style="color:#79c0ff">\s</span>*$/d      <span style="color:#8b949e;font-style:italic"># Remove blank/whitespace lines</span>
+</span></span></code></pre></div><h2 id="common-workflows">Common Workflows</h2>
+<h3 id="development-workflow">Development Workflow</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Open project</span>
+</span></span><span style="display:flex;"><span>vim .
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Navigate files</span>
+</span></span><span style="display:flex;"><span>:e src/main.js
+</span></span><span style="display:flex;"><span>:find *.py
+</span></span><span style="display:flex;"><span>&lt;Ctrl+p&gt;        <span style="color:#8b949e;font-style:italic"># With fzf plugin</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Search in project</span>
+</span></span><span style="display:flex;"><span>:grep pattern **/*.js
+</span></span><span style="display:flex;"><span>:vimgrep pattern **/*.py
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Git operations (with vim-fugitive)</span>
+</span></span><span style="display:flex;"><span>:Git status
+</span></span><span style="display:flex;"><span>:Git diff
+</span></span><span style="display:flex;"><span>:Git blame
+</span></span></code></pre></div><h3 id="configuration-management">Configuration Management</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Edit vimrc</span>
+</span></span><span style="display:flex;"><span>:e <span style="color:#79c0ff">$MYVIMRC</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Reload vimrc</span>
+</span></span><span style="display:flex;"><span>:source <span style="color:#79c0ff">$MYVIMRC</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Install plugins (with vim-plug)</span>
+</span></span><span style="display:flex;"><span>:PlugInstall
+</span></span><span style="display:flex;"><span>:PlugUpdate
+</span></span><span style="display:flex;"><span>:PlugClean
+</span></span></code></pre></div><h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="common-issues">Common Issues</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Stuck in Insert mode</span>
+</span></span><span style="display:flex;"><span>&lt;Esc&gt;           <span style="color:#8b949e;font-style:italic"># Exit Insert mode</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Accidental Ctrl+S (terminal freeze)</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+Q&gt;        <span style="color:#8b949e;font-style:italic"># Unfreeze terminal</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Undo tree navigation</span>
+</span></span><span style="display:flex;"><span>u               <span style="color:#8b949e;font-style:italic"># Undo</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+r&gt;        <span style="color:#8b949e;font-style:italic"># Redo</span>
+</span></span><span style="display:flex;"><span>:earlier 10m    <span style="color:#8b949e;font-style:italic"># Go to 10 minutes ago</span>
+</span></span><span style="display:flex;"><span>:later 5m       <span style="color:#8b949e;font-style:italic"># Go to 5 minutes later</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Reset highlighting</span>
+</span></span><span style="display:flex;"><span>:noh            <span style="color:#8b949e;font-style:italic"># No highlight</span>
+</span></span></code></pre></div><h3 id="recovery">Recovery</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Recover from swap file</span>
+</span></span><span style="display:flex;"><span>vim -r filename
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show swap files</span>
+</span></span><span style="display:flex;"><span>:sw
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Delete swap file</span>
+</span></span><span style="display:flex;"><span>:!rm .filename.swp
+</span></span></code></pre></div><h2 id="quick-reference">Quick Reference</h2>
+<h3 id="essential-commands">Essential Commands</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Movement</span>
+</span></span><span style="display:flex;"><span>h/j/k/l         <span style="color:#8b949e;font-style:italic"># Left/down/up/right</span>
+</span></span><span style="display:flex;"><span>w/b/e           <span style="color:#8b949e;font-style:italic"># Word forward/back/end</span>
+</span></span><span style="display:flex;"><span>0/^/$           <span style="color:#8b949e;font-style:italic"># Line start/first-char/end</span>
+</span></span><span style="display:flex;"><span>gg/G            <span style="color:#8b949e;font-style:italic"># File start/end</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Editing</span>
+</span></span><span style="display:flex;"><span>i/a/o           <span style="color:#8b949e;font-style:italic"># Insert before/after/newline</span>
+</span></span><span style="display:flex;"><span>x/dd            <span style="color:#8b949e;font-style:italic"># Delete char/line</span>
+</span></span><span style="display:flex;"><span>yy/p            <span style="color:#8b949e;font-style:italic"># Copy line/paste</span>
+</span></span><span style="display:flex;"><span>u/&lt;Ctrl+r&gt;      <span style="color:#8b949e;font-style:italic"># Undo/redo</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Search/Replace</span>
+</span></span><span style="display:flex;"><span>/pattern        <span style="color:#8b949e;font-style:italic"># Search</span>
+</span></span><span style="display:flex;"><span>:%s/old/new/g   <span style="color:#8b949e;font-style:italic"># Replace all</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Files</span>
+</span></span><span style="display:flex;"><span>:w              <span style="color:#8b949e;font-style:italic"># Save</span>
+</span></span><span style="display:flex;"><span>:q              <span style="color:#8b949e;font-style:italic"># Quit</span>
+</span></span><span style="display:flex;"><span>:wq             <span style="color:#8b949e;font-style:italic"># Save and quit</span>
+</span></span></code></pre></div><h3 id="mode-indicators">Mode Indicators</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Check current mode</span>
+</span></span><span style="display:flex;"><span>:echo mode<span style="color:#ff7b72;font-weight:bold">()</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Mode abbreviations</span>
+</span></span><span style="display:flex;"><span>n               <span style="color:#8b949e;font-style:italic"># Normal</span>
+</span></span><span style="display:flex;"><span>i               <span style="color:#8b949e;font-style:italic"># Insert</span>
+</span></span><span style="display:flex;"><span>v               <span style="color:#8b949e;font-style:italic"># Visual</span>
+</span></span><span style="display:flex;"><span>V               <span style="color:#8b949e;font-style:italic"># Visual line</span>
+</span></span><span style="display:flex;"><span>&lt;Ctrl+v&gt;        <span style="color:#8b949e;font-style:italic"># Visual block</span>
+</span></span><span style="display:flex;"><span>c               <span style="color:#8b949e;font-style:italic"># Command-line</span>
+</span></span></code></pre></div><h2 id="see-also">See Also</h2>
+<ul>
+<li><code>vimtutor</code> - Interactive Vim tutorial</li>
+<li><code>:help</code> - Built-in help system</li>
+<li><a href="https://vimdoc.sourceforge.net/">Vim Documentation</a> - Complete docs</li>
+<li><a href="https://vimawesome.com/">Vim Awesome</a> - Plugin directory</li>
+<li><code>nvim</code> - Neovim (modern Vim fork)</li>
+<li><code>emacs</code> - Alternative editor</li>
+</ul>
+]]></content:encoded>
+    </item><item>
+      <title>Tmux</title>
+      <link>http://localhost:54518/tools/tmux/</link>
+      <guid isPermaLink="true">http://localhost:54518/tools/tmux/</guid>
+      <pubDate>Sun, 01 Jan 2023 00:00:00 +0000</pubDate>
+      <category>tmux</category>
+      <category>terminal</category>
+      <category>multiplexer</category>
+      <category>session</category>
+      <category>productivity</category>
+      <description>Terminal multiplexer for managing multiple terminal sessions, windows, and panes in a single interface.</description>
+      <content:encoded><![CDATA[<h2 id="overview">Overview</h2>
+<p>Tmux is a terminal multiplexer that allows you to run multiple terminal sessions, windows, and panes within a single terminal window. It&rsquo;s essential for remote work, development environments, and maintaining persistent sessions.</p>
+<h2 id="installation">Installation</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Ubuntu/Debian</span>
+</span></span><span style="display:flex;"><span>sudo apt install tmux
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># macOS</span>
+</span></span><span style="display:flex;"><span>brew install tmux
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># CentOS/RHEL</span>
+</span></span><span style="display:flex;"><span>sudo yum install tmux
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Arch Linux</span>
+</span></span><span style="display:flex;"><span>sudo pacman -S tmux
+</span></span></code></pre></div><h2 id="basic-concepts">Basic Concepts</h2>
+<h3 id="hierarchy">Hierarchy</h3>
+<ul>
+<li><strong>Session</strong>: Top-level container for windows</li>
+<li><strong>Window</strong>: Contains one or more panes</li>
+<li><strong>Pane</strong>: Individual terminal instance</li>
+</ul>
+<h3 id="default-prefix-key">Default Prefix Key</h3>
+<ul>
+<li><strong>Prefix</strong>: <code>Ctrl+b</code> (can be customized)</li>
+<li>All tmux commands start with the prefix key</li>
+</ul>
+<h2 id="session-management">Session Management</h2>
+<h3 id="creating-sessions">Creating Sessions</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Create new session</span>
+</span></span><span style="display:flex;"><span>tmux new-session
+</span></span><span style="display:flex;"><span>tmux new
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Create named session</span>
+</span></span><span style="display:flex;"><span>tmux new-session -s session_name
+</span></span><span style="display:flex;"><span>tmux new -s work
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Create detached session</span>
+</span></span><span style="display:flex;"><span>tmux new-session -d -s background
+</span></span></code></pre></div><h3 id="listing-sessions">Listing Sessions</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># List all sessions</span>
+</span></span><span style="display:flex;"><span>tmux list-sessions
+</span></span><span style="display:flex;"><span>tmux ls
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show sessions in tmux</span>
+</span></span><span style="display:flex;"><span>Ctrl+b s
+</span></span></code></pre></div><h3 id="attaching-to-sessions">Attaching to Sessions</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Attach to last session</span>
+</span></span><span style="display:flex;"><span>tmux attach
+</span></span><span style="display:flex;"><span>tmux a
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Attach to specific session</span>
+</span></span><span style="display:flex;"><span>tmux attach -t session_name
+</span></span><span style="display:flex;"><span>tmux a -t work
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Attach or create session</span>
+</span></span><span style="display:flex;"><span>tmux new-session -A -s session_name
+</span></span></code></pre></div><h3 id="detaching-from-sessions">Detaching from Sessions</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Detach from current session</span>
+</span></span><span style="display:flex;"><span>Ctrl+b d
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Detach from command line</span>
+</span></span><span style="display:flex;"><span>tmux detach
+</span></span></code></pre></div><h3 id="session-control">Session Control</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Kill session</span>
+</span></span><span style="display:flex;"><span>tmux kill-session -t session_name
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Kill all sessions</span>
+</span></span><span style="display:flex;"><span>tmux kill-server
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Rename session</span>
+</span></span><span style="display:flex;"><span>Ctrl+b $
+</span></span></code></pre></div><h2 id="window-management">Window Management</h2>
+<h3 id="creating-windows">Creating Windows</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Create new window</span>
+</span></span><span style="display:flex;"><span>Ctrl+b c
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Create window with name</span>
+</span></span><span style="display:flex;"><span>Ctrl+b c
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Then rename: Ctrl+b ,</span>
+</span></span></code></pre></div><h3 id="navigating-windows">Navigating Windows</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Next window</span>
+</span></span><span style="display:flex;"><span>Ctrl+b n
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Previous window</span>
+</span></span><span style="display:flex;"><span>Ctrl+b p
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Go to window by number</span>
+</span></span><span style="display:flex;"><span>Ctrl+b 0-9
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Go to window by name</span>
+</span></span><span style="display:flex;"><span>Ctrl+b f
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># List windows</span>
+</span></span><span style="display:flex;"><span>Ctrl+b w
+</span></span></code></pre></div><h3 id="window-control">Window Control</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Rename window</span>
+</span></span><span style="display:flex;"><span>Ctrl+b ,
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Kill window</span>
+</span></span><span style="display:flex;"><span>Ctrl+b &amp;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Move window</span>
+</span></span><span style="display:flex;"><span>Ctrl+b .
+</span></span></code></pre></div><h2 id="pane-management">Pane Management</h2>
+<h3 id="creating-panes">Creating Panes</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Split horizontally (top/bottom)</span>
+</span></span><span style="display:flex;"><span>Ctrl+b <span style="color:#a5d6ff">&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff"># Split vertically (left/right)
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">Ctrl+b %
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff"># Split with custom command
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">Ctrl+b &#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Then type command</span>
+</span></span></code></pre></div><h3 id="navigating-panes">Navigating Panes</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Move between panes</span>
+</span></span><span style="display:flex;"><span>Ctrl+b arrow keys
+</span></span><span style="display:flex;"><span>Ctrl+b h/j/k/l  <span style="color:#8b949e;font-style:italic"># vim-style (if configured)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Go to next pane</span>
+</span></span><span style="display:flex;"><span>Ctrl+b o
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Go to previous pane</span>
+</span></span><span style="display:flex;"><span>Ctrl+b ;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show pane numbers</span>
+</span></span><span style="display:flex;"><span>Ctrl+b q
+</span></span></code></pre></div><h3 id="resizing-panes">Resizing Panes</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Resize pane (arrow keys)</span>
+</span></span><span style="display:flex;"><span>Ctrl+b Ctrl+arrow keys
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Resize by 5 cells</span>
+</span></span><span style="display:flex;"><span>Ctrl+b Alt+arrow keys
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Make pane full screen</span>
+</span></span><span style="display:flex;"><span>Ctrl+b z
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Balance panes</span>
+</span></span><span style="display:flex;"><span>Ctrl+b Alt+1  <span style="color:#8b949e;font-style:italic"># horizontal</span>
+</span></span><span style="display:flex;"><span>Ctrl+b Alt+2  <span style="color:#8b949e;font-style:italic"># vertical</span>
+</span></span></code></pre></div><h3 id="pane-control">Pane Control</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Kill pane</span>
+</span></span><span style="display:flex;"><span>Ctrl+b x
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Break pane to new window</span>
+</span></span><span style="display:flex;"><span>Ctrl+b !
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Move pane to another window</span>
+</span></span><span style="display:flex;"><span>Ctrl+b :
+</span></span><span style="display:flex;"><span>move-pane -t window_name
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Swap panes</span>
+</span></span><span style="display:flex;"><span>Ctrl+b <span style="color:#ff7b72;font-weight:bold">{</span>  <span style="color:#8b949e;font-style:italic"># swap with previous</span>
+</span></span><span style="display:flex;"><span>Ctrl+b <span style="color:#ff7b72;font-weight:bold">}</span>  <span style="color:#8b949e;font-style:italic"># swap with next</span>
+</span></span></code></pre></div><h2 id="copy-mode">Copy Mode</h2>
+<h3 id="entering-copy-mode">Entering Copy Mode</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Enter copy mode</span>
+</span></span><span style="display:flex;"><span>Ctrl+b <span style="color:#ff7b72;font-weight:bold">[</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Search in copy mode</span>
+</span></span><span style="display:flex;"><span>Ctrl+b Ctrl+s  <span style="color:#8b949e;font-style:italic"># forward</span>
+</span></span><span style="display:flex;"><span>Ctrl+b Ctrl+r  <span style="color:#8b949e;font-style:italic"># backward</span>
+</span></span></code></pre></div><h3 id="copy-mode-navigation">Copy Mode Navigation</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Move cursor</span>
+</span></span><span style="display:flex;"><span>Arrow keys
+</span></span><span style="display:flex;"><span>h/j/k/l  <span style="color:#8b949e;font-style:italic"># vim-style</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Page up/down</span>
+</span></span><span style="display:flex;"><span>Page Up/Page Down
+</span></span><span style="display:flex;"><span>Ctrl+b/Ctrl+f  <span style="color:#8b949e;font-style:italic"># vim-style</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Go to line</span>
+</span></span><span style="display:flex;"><span>g  <span style="color:#8b949e;font-style:italic"># beginning</span>
+</span></span><span style="display:flex;"><span>G  <span style="color:#8b949e;font-style:italic"># end</span>
+</span></span></code></pre></div><h3 id="selecting-and-copying">Selecting and Copying</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Start selection</span>
+</span></span><span style="display:flex;"><span>Space
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Copy selection</span>
+</span></span><span style="display:flex;"><span>Enter
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Paste</span>
+</span></span><span style="display:flex;"><span>Ctrl+b <span style="color:#ff7b72;font-weight:bold">]</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show paste buffer</span>
+</span></span><span style="display:flex;"><span>Ctrl+b <span style="color:#ff7b72;font-weight:bold">=</span>
+</span></span></code></pre></div><h2 id="command-mode">Command Mode</h2>
+<h3 id="entering-command-mode">Entering Command Mode</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Command prompt</span>
+</span></span><span style="display:flex;"><span>Ctrl+b :
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Common commands</span>
+</span></span><span style="display:flex;"><span>:new-window
+</span></span><span style="display:flex;"><span>:kill-window
+</span></span><span style="display:flex;"><span>:split-window
+</span></span><span style="display:flex;"><span>:resize-pane
+</span></span></code></pre></div><h3 id="useful-commands">Useful Commands</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># List commands</span>
+</span></span><span style="display:flex;"><span>:list-commands
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show key bindings</span>
+</span></span><span style="display:flex;"><span>:list-keys
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Reload config</span>
+</span></span><span style="display:flex;"><span>:source-file ~/.tmux.conf
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show options</span>
+</span></span><span style="display:flex;"><span>:show-options
+</span></span></code></pre></div><h2 id="configuration">Configuration</h2>
+<h3 id="basic-configuration-tmuxconf">Basic Configuration (~/.tmux.conf)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Change prefix key</span>
+</span></span><span style="display:flex;"><span>set -g prefix C-a
+</span></span><span style="display:flex;"><span>unbind C-b
+</span></span><span style="display:flex;"><span>bind C-a send-prefix
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Enable mouse support</span>
+</span></span><span style="display:flex;"><span>set -g mouse on
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Start windows and panes at 1</span>
+</span></span><span style="display:flex;"><span>set -g base-index <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>setw -g pane-base-index <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Renumber windows</span>
+</span></span><span style="display:flex;"><span>set -g renumber-windows on
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Increase history limit</span>
+</span></span><span style="display:flex;"><span>set -g history-limit <span style="color:#a5d6ff">10000</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Enable vi mode</span>
+</span></span><span style="display:flex;"><span>setw -g mode-keys vi
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Fast pane switching</span>
+</span></span><span style="display:flex;"><span>bind -n M-Left <span style="color:#ff7b72">select</span>-pane -L
+</span></span><span style="display:flex;"><span>bind -n M-Right <span style="color:#ff7b72">select</span>-pane -R
+</span></span><span style="display:flex;"><span>bind -n M-Up <span style="color:#ff7b72">select</span>-pane -U
+</span></span><span style="display:flex;"><span>bind -n M-Down <span style="color:#ff7b72">select</span>-pane -D
+</span></span></code></pre></div><h3 id="status-bar-configuration">Status Bar Configuration</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Status bar</span>
+</span></span><span style="display:flex;"><span>set -g status-interval <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex;"><span>set -g status-justify centre
+</span></span><span style="display:flex;"><span>set -g status-style <span style="color:#79c0ff">bg</span><span style="color:#ff7b72;font-weight:bold">=</span>black,fg<span style="color:#ff7b72;font-weight:bold">=</span>white
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Status left</span>
+</span></span><span style="display:flex;"><span>set -g status-left-length <span style="color:#a5d6ff">40</span>
+</span></span><span style="display:flex;"><span>set -g status-left <span style="color:#a5d6ff">&#39;#[fg=green]#S #[fg=blue]#I #[fg=cyan]#P&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Status right</span>
+</span></span><span style="display:flex;"><span>set -g status-right <span style="color:#a5d6ff">&#39;#[fg=cyan]%d %b %R&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Window status</span>
+</span></span><span style="display:flex;"><span>setw -g window-status-style <span style="color:#79c0ff">fg</span><span style="color:#ff7b72;font-weight:bold">=</span>cyan,bg<span style="color:#ff7b72;font-weight:bold">=</span>black
+</span></span><span style="display:flex;"><span>setw -g window-status-current-style <span style="color:#79c0ff">fg</span><span style="color:#ff7b72;font-weight:bold">=</span>white,bg<span style="color:#ff7b72;font-weight:bold">=</span>red
+</span></span></code></pre></div><h3 id="key-bindings">Key Bindings</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Vim-style pane navigation</span>
+</span></span><span style="display:flex;"><span>bind h <span style="color:#ff7b72">select</span>-pane -L
+</span></span><span style="display:flex;"><span>bind j <span style="color:#ff7b72">select</span>-pane -D
+</span></span><span style="display:flex;"><span>bind k <span style="color:#ff7b72">select</span>-pane -U
+</span></span><span style="display:flex;"><span>bind l <span style="color:#ff7b72">select</span>-pane -R
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Vim-style copy mode</span>
+</span></span><span style="display:flex;"><span>bind-key -T copy-mode-vi <span style="color:#a5d6ff">&#39;v&#39;</span> send -X begin-selection
+</span></span><span style="display:flex;"><span>bind-key -T copy-mode-vi <span style="color:#a5d6ff">&#39;y&#39;</span> send -X copy-selection
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Better splitting</span>
+</span></span><span style="display:flex;"><span>bind | split-window -h
+</span></span><span style="display:flex;"><span>bind - split-window -v
+</span></span></code></pre></div><h2 id="common-workflows">Common Workflows</h2>
+<h3 id="development-setup">Development Setup</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Create development session</span>
+</span></span><span style="display:flex;"><span>tmux new-session -d -s dev
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Split into multiple panes</span>
+</span></span><span style="display:flex;"><span>tmux split-window -h
+</span></span><span style="display:flex;"><span>tmux split-window -v
+</span></span><span style="display:flex;"><span>tmux <span style="color:#ff7b72">select</span>-pane -t <span style="color:#a5d6ff">0</span>
+</span></span><span style="display:flex;"><span>tmux split-window -v
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Run different commands in each pane</span>
+</span></span><span style="display:flex;"><span>tmux send-keys -t <span style="color:#a5d6ff">0</span> <span style="color:#a5d6ff">&#39;vim&#39;</span> Enter
+</span></span><span style="display:flex;"><span>tmux send-keys -t <span style="color:#a5d6ff">1</span> <span style="color:#a5d6ff">&#39;npm start&#39;</span> Enter
+</span></span><span style="display:flex;"><span>tmux send-keys -t <span style="color:#a5d6ff">2</span> <span style="color:#a5d6ff">&#39;npm test&#39;</span> Enter
+</span></span><span style="display:flex;"><span>tmux send-keys -t <span style="color:#a5d6ff">3</span> <span style="color:#a5d6ff">&#39;git status&#39;</span> Enter
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Attach to session</span>
+</span></span><span style="display:flex;"><span>tmux attach -t dev
+</span></span></code></pre></div><h3 id="remote-work">Remote Work</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Create persistent session on remote server</span>
+</span></span><span style="display:flex;"><span>ssh user@server
+</span></span><span style="display:flex;"><span>tmux new-session -d -s remote-work
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Run long-running processes</span>
+</span></span><span style="display:flex;"><span>tmux send-keys <span style="color:#a5d6ff">&#39;python train_model.py&#39;</span> Enter
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Detach and logout</span>
+</span></span><span style="display:flex;"><span>tmux detach
+</span></span><span style="display:flex;"><span>exit
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Later: reconnect and attach</span>
+</span></span><span style="display:flex;"><span>ssh user@server
+</span></span><span style="display:flex;"><span>tmux attach -t remote-work
+</span></span></code></pre></div><h2 id="advanced-features">Advanced Features</h2>
+<h3 id="session-scripting">Session Scripting</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Create development environment</span>
+</span></span><span style="display:flex;"><span>tmux new-session -d -s dev -x <span style="color:#a5d6ff">120</span> -y <span style="color:#a5d6ff">40</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Create windows</span>
+</span></span><span style="display:flex;"><span>tmux new-window -t dev:1 -n <span style="color:#a5d6ff">&#39;editor&#39;</span>
+</span></span><span style="display:flex;"><span>tmux new-window -t dev:2 -n <span style="color:#a5d6ff">&#39;server&#39;</span>
+</span></span><span style="display:flex;"><span>tmux new-window -t dev:3 -n <span style="color:#a5d6ff">&#39;tests&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Setup editor window</span>
+</span></span><span style="display:flex;"><span>tmux send-keys -t dev:1 <span style="color:#a5d6ff">&#39;cd ~/project &amp;&amp; vim&#39;</span> Enter
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Setup server window</span>
+</span></span><span style="display:flex;"><span>tmux send-keys -t dev:2 <span style="color:#a5d6ff">&#39;cd ~/project &amp;&amp; npm start&#39;</span> Enter
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Setup tests window</span>
+</span></span><span style="display:flex;"><span>tmux send-keys -t dev:3 <span style="color:#a5d6ff">&#39;cd ~/project&#39;</span> Enter
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Attach to session</span>
+</span></span><span style="display:flex;"><span>tmux attach -t dev
+</span></span></code></pre></div><h3 id="plugins-tpm">Plugins (TPM)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Install TPM (Tmux Plugin Manager)</span>
+</span></span><span style="display:flex;"><span>git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Add to ~/.tmux.conf</span>
+</span></span><span style="display:flex;"><span>set -g @plugin <span style="color:#a5d6ff">&#39;tmux-plugins/tpm&#39;</span>
+</span></span><span style="display:flex;"><span>set -g @plugin <span style="color:#a5d6ff">&#39;tmux-plugins/tmux-sensible&#39;</span>
+</span></span><span style="display:flex;"><span>set -g @plugin <span style="color:#a5d6ff">&#39;tmux-plugins/tmux-resurrect&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Initialize TPM</span>
+</span></span><span style="display:flex;"><span>run <span style="color:#a5d6ff">&#39;~/.tmux/plugins/tpm/tpm&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Install plugins: Ctrl+b I</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Update plugins: Ctrl+b U</span>
+</span></span></code></pre></div><h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="common-issues">Common Issues</h3>
+<p><strong>Prefix key not working</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Check if prefix is set correctly</span>
+</span></span><span style="display:flex;"><span>tmux show-options -g prefix
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Reset prefix</span>
+</span></span><span style="display:flex;"><span>tmux set-option -g prefix C-b
+</span></span></code></pre></div><p><strong>Colors not working</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Check terminal colors</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#79c0ff">$TERM</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Set in ~/.tmux.conf</span>
+</span></span><span style="display:flex;"><span>set -g default-terminal <span style="color:#a5d6ff">&#34;screen-256color&#34;</span>
+</span></span></code></pre></div><p><strong>Mouse not working</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Enable mouse in config</span>
+</span></span><span style="display:flex;"><span>set -g mouse on
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Reload config</span>
+</span></span><span style="display:flex;"><span>tmux source-file ~/.tmux.conf
+</span></span></code></pre></div><h3 id="debugging">Debugging</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show tmux info</span>
+</span></span><span style="display:flex;"><span>tmux info
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show server info</span>
+</span></span><span style="display:flex;"><span>tmux show-options -g
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># List clients</span>
+</span></span><span style="display:flex;"><span>tmux list-clients
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show messages</span>
+</span></span><span style="display:flex;"><span>tmux show-messages
+</span></span></code></pre></div><h2 id="quick-reference">Quick Reference</h2>
+<h3 id="essential-commands">Essential Commands</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Sessions</span>
+</span></span><span style="display:flex;"><span>tmux new -s name          <span style="color:#8b949e;font-style:italic"># Create session</span>
+</span></span><span style="display:flex;"><span>tmux ls                   <span style="color:#8b949e;font-style:italic"># List sessions</span>
+</span></span><span style="display:flex;"><span>tmux attach -t name       <span style="color:#8b949e;font-style:italic"># Attach to session</span>
+</span></span><span style="display:flex;"><span>Ctrl+b d                  <span style="color:#8b949e;font-style:italic"># Detach from session</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Windows</span>
+</span></span><span style="display:flex;"><span>Ctrl+b c                  <span style="color:#8b949e;font-style:italic"># Create window</span>
+</span></span><span style="display:flex;"><span>Ctrl+b n/p               <span style="color:#8b949e;font-style:italic"># Next/previous window</span>
+</span></span><span style="display:flex;"><span>Ctrl+b 0-9               <span style="color:#8b949e;font-style:italic"># Go to window number</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Panes</span>
+</span></span><span style="display:flex;"><span>Ctrl+b %                  <span style="color:#8b949e;font-style:italic"># Split vertically</span>
+</span></span><span style="display:flex;"><span>Ctrl+b <span style="color:#a5d6ff">&#34;                  # Split horizontally
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">Ctrl+b arrow keys        # Navigate panes
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">Ctrl+b x                  # Kill pane
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff"># Copy mode
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">Ctrl+b [                  # Enter copy mode
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">Space                     # Start selection
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">Enter                     # Copy selection
+</span></span></span><span style="display:flex;"><span><span style="color:#a5d6ff">Ctrl+b ]                  # Paste
+</span></span></span></code></pre></div><h3 id="useful-key-bindings">Useful Key Bindings</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>Ctrl+b ?                  <span style="color:#8b949e;font-style:italic"># Show help</span>
+</span></span><span style="display:flex;"><span>Ctrl+b t                  <span style="color:#8b949e;font-style:italic"># Show time</span>
+</span></span><span style="display:flex;"><span>Ctrl+b q                  <span style="color:#8b949e;font-style:italic"># Show pane numbers</span>
+</span></span><span style="display:flex;"><span>Ctrl+b z                  <span style="color:#8b949e;font-style:italic"># Toggle pane zoom</span>
+</span></span><span style="display:flex;"><span>Ctrl+b <span style="color:#ff7b72;font-weight:bold">{</span>/<span style="color:#ff7b72;font-weight:bold">}</span>               <span style="color:#8b949e;font-style:italic"># Swap panes</span>
+</span></span><span style="display:flex;"><span>Ctrl+b !                  <span style="color:#8b949e;font-style:italic"># Break pane to window</span>
+</span></span></code></pre></div><h2 id="tips-and-tricks">Tips and Tricks</h2>
+<h3 id="productivity-tips">Productivity Tips</h3>
+<ul>
+<li>Use named sessions for different projects</li>
+<li>Create shell aliases for common tmux commands</li>
+<li>Use tmux scripting for consistent environments</li>
+<li>Learn vim-style navigation for efficiency</li>
+<li>Use mouse mode for quick operations</li>
+</ul>
+<h3 id="best-practices">Best Practices</h3>
+<ul>
+<li>Keep sessions organized and named</li>
+<li>Use different windows for different tasks</li>
+<li>Regularly detach from sessions when not needed</li>
+<li>Configure tmux to match your workflow</li>
+<li>Use plugins to extend functionality</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><code>man tmux</code> - Complete manual</li>
+<li><a href="https://github.com/tmux/tmux">Tmux GitHub</a> - Official repository</li>
+<li><a href="https://github.com/tmux/tmux/wiki">Tmux Wiki</a> - Documentation</li>
+<li><code>screen</code> - Alternative terminal multiplexer</li>
+<li><code>byobu</code> - Enhanced tmux/screen wrapper</li>
+</ul>
+]]></content:encoded>
     </item>
   </channel>
 </rss>

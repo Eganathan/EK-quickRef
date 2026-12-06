@@ -1,81 +1,106 @@
+
 <!DOCTYPE html>
-<html lang="en-us">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Git - QuickRef - Personal Developer Reference</title>
-    <meta name="description" content="Distributed version control system for tracking changes in source code during software development.">
-    
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    
-    
-    <link href="/css/styles.css" rel="stylesheet">
-    
-    
-    
+<html lang="en-us" data-theme="dark">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=54518&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git · QuickRef · Eknath</title>
+  <meta name="description" content="Distributed version control system for tracking changes in source code during software development.">
+  <meta property="og:site_name" content="Eknath">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Git">
+  <meta property="og:description" content="Distributed version control system for tracking changes in source code during software development.">
+  <meta property="og:url" content="http://localhost:54518/tools/git/">
+  <meta property="og:image" content="http://localhost:54518/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@eknath_dev">
+  <meta name="twitter:title" content="Git">
+  <meta name="twitter:description" content="Distributed version control system for tracking changes in source code during software development.">
+  <meta name="twitter:image" content="http://localhost:54518/social-card.png">
+  <meta name="author" content="Eganathan R (Eknath)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="http://localhost:54518/tools/git/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4">
+  <link rel="shortcut icon" href="/favicon.ico?v=4">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+  <meta name="theme-color" content="#0d1422" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+  <script src="/js/ek-theme-preference.js?v=5d5338f4"></script>
+  <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/ek-tokens.css?v=96de0a7b">
+  <link rel="stylesheet" href="/css/ek-theme.css?v=2e629e73">
+  <link rel="stylesheet" href="/css/site.css?v=0974cbb4">
+  <link rel="stylesheet" href="/css/ek-header.css?v=67e2c7d1">
+  
+  
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"https://*.eknath.dev/*"},"eagerness":"moderate"},{"where":{"href_matches":"https://eknath.dev/*"},"eagerness":"moderate"}]}</script>
+  <script src="/js/ek-theme.js?v=9bdf0b51" defer></script>
+  <script src="/js/app.js?v=a936a37a" defer></script>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
-            <a class="navbar-brand" href="http://localhost:1313/">
-                <i class="fas fa-code"></i> QuickRef - Personal Developer Reference
-            </a>
-            <div class="navbar-nav ms-auto d-flex align-items-center">
-                <button class="theme-toggle me-3" onclick="toggleTheme()" aria-label="Toggle theme">
-                    <i class="fas fa-sun" id="theme-icon"></i>
-                </button>
-                
-                <a class="nav-link" href="/" >
-                    <i class="fas fa-home"></i>
-                    
-                    Home
-                </a>
-                
-                <a class="nav-link" href="/links/" >
-                    
-                    
-                    Links
-                </a>
-                
-                <a class="nav-link" href="https://github.com/eganathan/quickref" target="_blank">
-                    
-                    <i class="fab fa-github"></i>
-                    GitHub
-                </a>
-                
-            </div>
-        </div>
+  
+<a class="ek-skip-link" href="#main">Skip to content</a>
+<header class="ek-site-header">
+  <div class="ek-header-inner">
+    <a class="ek-brand" href="https://eknath.dev/" aria-label="Eknath home">eknath<span aria-hidden="true">.</span></a>
+    <nav class="ek-site-nav" aria-label="Main navigation">
+      <a href="https://eknath.dev/" >Home</a>
+      <a href="https://md.eknath.dev/" >Blog</a>
+      <a href="https://projects.eknath.dev/" >Projects</a>
+      <a href="/" aria-current="page">QuickRef</a>
+      <a href="https://tools.eknath.dev/" >Tools</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg></button>
+  </div>
+</header>
 
-    <main>
-        
-<div class="ref-page">
-    <a href="http://localhost:1313/" class="back-link">
-        <i class="fas fa-arrow-left"></i> Back to QuickRef
+  <main id="main" class="shell">
+
+
+
+<nav class="ek-subnav" aria-label="QuickRef menu">
+  <a href="/tags/">Tags</a>
+  <a href="https://github.com/Eganathan/EK-quickRef/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute ↗</a>
+  <a href="https://github.com/Eganathan/EK-quickRef" target="_blank" rel="noopener">Source ↗</a>
+  <a href="/index.xml">RSS</a>
+</nav>
+
+
+<div class="ek-areabar">
+  <a class="ek-back" href="/" aria-label="All cheatsheets" title="All cheatsheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></a>
+  <nav class="ek-areas" aria-label="QuickRef areas">
+    <a class="ek-area" href="/" data-area="cheatsheets" aria-current="page">
+      <span class="ek-area-title">Cheatsheets<span class="ek-area-count">42</span></span>
     </a>
-    
-    <div class="ref-header">
-        <h1 class="ref-title">Git</h1>
-        <p class="ref-description">Distributed version control system for tracking changes in source code during software development.</p>
-        <div class="ref-tags">
-            
-            <span class="ref-tag">git</span>
-            
-            <span class="ref-tag">version-control</span>
-            
-            <span class="ref-tag">scm</span>
-            
-            <span class="ref-tag">development</span>
-            
-            <span class="ref-tag">collaboration</span>
-            
-        </div>
-    </div>
+    <a class="ek-area" href="/skills/" data-area="skills">
+      <span class="ek-area-title">Skills<span class="ek-area-count">4</span></span>
+    </a>
+    <a class="ek-area" href="/trove/" data-area="trove">
+      <span class="ek-area-title">Trove<span class="ek-area-count">3</span></span>
+    </a>
+  </nav>
+</div>
 
-    <div class="ref-content">
-        <h2 id="overview">Overview</h2>
+
+<article>
+  <header class="article-header panel">
+    <div class="article-actions" role="group" aria-label="Page actions">
+      <a class="ek-btn" href="/tools/git/index.md" download="git.md" title="Download this page as Markdown">Markdown</a>
+      <a class="ek-btn" href="https://raw.githubusercontent.com/Eganathan/EK-quickRef/master/content/tools/git.md" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
+      <a class="ek-btn" href="https://github.com/Eganathan/EK-quickRef/edit/master/content/tools/git.md" target="_blank" rel="noopener" title="Suggest a change to this page on GitHub">Edit ↗</a>
+    </div>
+    
+    <p class="eyebrow">Cheatsheet · Command-line tools</p><h1>Git</h1><p class="description">Distributed version control system for tracking changes in source code during software development.</p><div class="tag-list"><a class="tag" href="/tags/git/">git</a><a class="tag" href="/tags/version-control/">version-control</a><a class="tag" href="/tags/scm/">scm</a><a class="tag" href="/tags/development/">development</a><a class="tag" href="/tags/collaboration/">collaboration</a></div>
+  </header>
+  <div class="article-layout"><div class="article-body panel prose cheatsheet">
+  
+  
+  <h2 id="overview">Overview</h2>
 <p>Git is a distributed version control system that tracks changes in files and coordinates work among multiple developers. It&rsquo;s essential for software development, enabling collaboration, version tracking, and code management.</p>
 <h2 id="installation">Installation</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Ubuntu/Debian</span>
@@ -685,38 +710,124 @@
 <li><a href="https://docs.gitlab.com/">GitLab Docs</a> - GitLab-specific features</li>
 </ul>
 
-    </div>
+  
+  
 
-    
-    <div class="mt-4">
-        <h5>Categories:</h5>
-        
-        <a href="/categories/tools" class="badge bg-secondary text-decoration-none me-2">tools</a>
-        
-    </div>
-    
+  </div><details class="toc" open><summary>On this page</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#installation">Installation</a></li>
+    <li><a href="#initial-setup">Initial Setup</a>
+      <ul>
+        <li><a href="#configuration">Configuration</a></li>
+        <li><a href="#ssh-key-setup">SSH Key Setup</a></li>
+      </ul>
+    </li>
+    <li><a href="#repository-basics">Repository Basics</a>
+      <ul>
+        <li><a href="#creating-repositories">Creating Repositories</a></li>
+        <li><a href="#repository-status">Repository Status</a></li>
+      </ul>
+    </li>
+    <li><a href="#basic-workflow">Basic Workflow</a>
+      <ul>
+        <li><a href="#staging-changes">Staging Changes</a></li>
+        <li><a href="#committing-changes">Committing Changes</a></li>
+        <li><a href="#viewing-history">Viewing History</a></li>
+      </ul>
+    </li>
+    <li><a href="#branching">Branching</a>
+      <ul>
+        <li><a href="#creating-branches">Creating Branches</a></li>
+        <li><a href="#switching-branches">Switching Branches</a></li>
+        <li><a href="#managing-branches">Managing Branches</a></li>
+      </ul>
+    </li>
+    <li><a href="#remote-repositories">Remote Repositories</a>
+      <ul>
+        <li><a href="#adding-remotes">Adding Remotes</a></li>
+        <li><a href="#fetching-and-pulling">Fetching and Pulling</a></li>
+        <li><a href="#pushing-changes">Pushing Changes</a></li>
+      </ul>
+    </li>
+    <li><a href="#merging-and-rebasing">Merging and Rebasing</a>
+      <ul>
+        <li><a href="#merging">Merging</a></li>
+        <li><a href="#rebasing">Rebasing</a></li>
+      </ul>
+    </li>
+    <li><a href="#resolving-conflicts">Resolving Conflicts</a>
+      <ul>
+        <li><a href="#conflict-resolution">Conflict Resolution</a></li>
+        <li><a href="#conflict-prevention">Conflict Prevention</a></li>
+      </ul>
+    </li>
+    <li><a href="#undoing-changes">Undoing Changes</a>
+      <ul>
+        <li><a href="#working-directory">Working Directory</a></li>
+        <li><a href="#staging-area">Staging Area</a></li>
+        <li><a href="#commits">Commits</a></li>
+      </ul>
+    </li>
+    <li><a href="#stashing">Stashing</a>
+      <ul>
+        <li><a href="#basic-stashing">Basic Stashing</a></li>
+        <li><a href="#managing-stashes">Managing Stashes</a></li>
+      </ul>
+    </li>
+    <li><a href="#tags">Tags</a>
+      <ul>
+        <li><a href="#creating-tags">Creating Tags</a></li>
+        <li><a href="#managing-tags">Managing Tags</a></li>
+      </ul>
+    </li>
+    <li><a href="#advanced-features">Advanced Features</a>
+      <ul>
+        <li><a href="#searching">Searching</a></li>
+        <li><a href="#blame-and-history">Blame and History</a></li>
+        <li><a href="#submodules">Submodules</a></li>
+      </ul>
+    </li>
+    <li><a href="#configuration-1">Configuration</a>
+      <ul>
+        <li><a href="#global-config">Global Config</a></li>
+        <li><a href="#aliases">Aliases</a></li>
+        <li><a href="#ignore-files">Ignore Files</a></li>
+      </ul>
+    </li>
+    <li><a href="#git-workflows">Git Workflows</a>
+      <ul>
+        <li><a href="#feature-branch-workflow">Feature Branch Workflow</a></li>
+        <li><a href="#gitflow-workflow">Gitflow Workflow</a></li>
+        <li><a href="#github-flow">GitHub Flow</a></li>
+      </ul>
+    </li>
+    <li><a href="#troubleshooting">Troubleshooting</a>
+      <ul>
+        <li><a href="#common-issues">Common Issues</a></li>
+        <li><a href="#recovery">Recovery</a></li>
+      </ul>
+    </li>
+    <li><a href="#best-practices">Best Practices</a>
+      <ul>
+        <li><a href="#commit-messages">Commit Messages</a></li>
+        <li><a href="#branch-naming">Branch Naming</a></li>
+        <li><a href="#repository-hygiene">Repository Hygiene</a></li>
+      </ul>
+    </li>
+    <li><a href="#quick-reference">Quick Reference</a>
+      <ul>
+        <li><a href="#essential-commands">Essential Commands</a></li>
+        <li><a href="#useful-aliases">Useful Aliases</a></li>
+      </ul>
+    </li>
+    <li><a href="#see-also">See Also</a></li>
+  </ul>
+</nav></details></div>
+</article>
+</main>
+  
+<footer class="site-footer shell"><p>© 2026 Eknath<span class="footer-dot">/</span>QuickRef</p><div><a class="thanks" href="https://www.buymeacoffee.com/eknath" target="_blank" rel="noopener noreferrer" title="Support my work: everything here is free. Opens Buy Me a Coffee." aria-label="Support my work, via Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5 17.8 5 19.7 8.4 18.1 11.8 16 16.4 12 21 12 21z" fill="currentColor"/></svg><span>Support my work</span></a><a href="/index.xml">RSS</a><a href="https://eknath.dev/">Around the web ↗</a><a href="https://github.com/Eganathan/EK-quickRef">Source ↗</a></div></footer>
 
-    <div class="mt-4">
-        <small class="text-muted">
-            Last updated: January 1, 2023
-        </small>
-    </div>
-</div>
-
-    </main>
-
-    <footer class="bg-dark text-white text-center py-4 mt-5">
-        <div class="container">
-            <p class="mb-0">&copy; 2025 QuickRef - Personal Developer Reference. Built with <i class="fas fa-heart text-danger"></i> for developers.</p>
-        </div>
-    </footer>
-
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    
-    <script src="/js/app.js"></script>
-    
-    
 </body>
 </html>

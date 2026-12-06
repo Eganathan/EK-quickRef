@@ -1,26 +1,364 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Search on QuickRef - Personal Developer Reference</title>
-    <link>http://localhost:1313/tags/search/</link>
-    <description>Recent content in Search on QuickRef - Personal Developer Reference</description>
-    <generator>Hugo</generator>
+    <title>Search · QuickRef</title>
+    <link>http://localhost:54518/tags/search/</link>
+    <description>Search updates from QuickRef</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 01 Jan 2023 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/search/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Grep</title>
-      <link>http://localhost:1313/tools/grep/</link>
-      <pubDate>Sun, 01 Jan 2023 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tools/grep/</guid>
-      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Grep is a command-line utility for searching plain-text data sets for lines that match a regular expression. It&amp;rsquo;s one of the most powerful and frequently used tools in Unix/Linux systems.&lt;/p&gt;&#xA;&lt;h2 id=&#34;basic-usage&#34;&gt;Basic Usage&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; filename&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Example:&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Search for the word &amp;#34;error&amp;#34; in log file&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;error&amp;#34;&lt;/span&gt; /var/log/system.log&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;common-options&#34;&gt;Common Options&lt;/h2&gt;&#xA;&lt;h3 id=&#34;case--matching&#34;&gt;Case &amp;amp; Matching&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;-i&lt;/code&gt; - Ignore case&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-v&lt;/code&gt; - Invert match (exclude)&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-w&lt;/code&gt; - Match whole words&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-x&lt;/code&gt; - Match whole lines&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-F&lt;/code&gt; - Fixed strings (no regex)&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-E&lt;/code&gt; - Extended regex&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;output-control&#34;&gt;Output Control&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;-n&lt;/code&gt; - Show line numbers&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-c&lt;/code&gt; - Count matches&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-l&lt;/code&gt; - List matching files&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-L&lt;/code&gt; - List non-matching files&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-o&lt;/code&gt; - Show only matches&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;-q&lt;/code&gt; - Quiet mode&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;context-options&#34;&gt;Context Options&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show 3 lines after match&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -A &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; file&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show 3 lines before match&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -B &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; file&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Show 3 lines around match&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -C &lt;span style=&#34;color:#a5d6ff&#34;&gt;3&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; file&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;regular-expressions&#34;&gt;Regular Expressions&lt;/h2&gt;&#xA;&lt;h3 id=&#34;basic-patterns&#34;&gt;Basic Patterns&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;^&lt;/code&gt; - Start of line&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;$&lt;/code&gt; - End of line&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;.&lt;/code&gt; - Any character&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;*&lt;/code&gt; - Zero or more&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;+&lt;/code&gt; - One or more (with -E)&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;?&lt;/code&gt; - Zero or one (with -E)&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;character-classes&#34;&gt;Character Classes&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;[abc]&lt;/code&gt; - Any of a, b, c&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;[^abc]&lt;/code&gt; - Not a, b, c&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;[a-z]&lt;/code&gt; - Any lowercase&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;[0-9]&lt;/code&gt; - Any digit&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;\d&lt;/code&gt; - Digit (with -P)&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;\w&lt;/code&gt; - Word character (with -P)&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;practical-examples&#34;&gt;Practical Examples&lt;/h2&gt;&#xA;&lt;h3 id=&#34;search-for-ip-addresses&#34;&gt;Search for IP addresses:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -E &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}&amp;#34;&lt;/span&gt; file.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;search-for-email-addresses&#34;&gt;Search for email addresses:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -E &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&amp;#34;&lt;/span&gt; file.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;search-in-multiple-files&#34;&gt;Search in multiple files:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -r &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;TODO&amp;#34;&lt;/span&gt; /path/to/project&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;search-with-file-patterns&#34;&gt;Search with file patterns:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -r --include&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;*.js&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;console.log&amp;#34;&lt;/span&gt; .&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;count-occurrences&#34;&gt;Count occurrences:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -c &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;error&amp;#34;&lt;/span&gt; /var/log/system.log&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;show-only-matching-part&#34;&gt;Show only matching part:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -o &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}&amp;#34;&lt;/span&gt; access.log&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;file-operations&#34;&gt;File Operations&lt;/h2&gt;&#xA;&lt;h3 id=&#34;recursive-search&#34;&gt;Recursive Search&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -r &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; /path&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -R &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; /path&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;includeexclude-files&#34;&gt;Include/Exclude Files&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -r --include&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;*.txt&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; .&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -r --exclude&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;*.log&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; .&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;useful-combinations&#34;&gt;Useful Combinations&lt;/h2&gt;&#xA;&lt;h3 id=&#34;search-for-functions-in-code&#34;&gt;Search for functions in code:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -n &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;function.*(&amp;#34;&lt;/span&gt; *.js&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;find-files-containing-pattern&#34;&gt;Find files containing pattern:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -l &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; *.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;search-case-insensitive-with-line-numbers&#34;&gt;Search case-insensitive with line numbers:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -in &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;error&amp;#34;&lt;/span&gt; /var/log/system.log&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;exclude-binary-files&#34;&gt;Exclude binary files:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -I &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;pattern&amp;#34;&lt;/span&gt; *&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;search-for-multiple-patterns&#34;&gt;Search for multiple patterns:&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -E &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;error|warning|critical&amp;#34;&lt;/span&gt; /var/log/system.log&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;exit-codes&#34;&gt;Exit Codes&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;0&lt;/strong&gt; - Match found&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;1&lt;/strong&gt; - No match found&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;2&lt;/strong&gt; - Error occurred&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;tips-and-tricks&#34;&gt;Tips and Tricks&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Use &lt;code&gt;grep --help&lt;/code&gt; for complete option list&lt;/li&gt;&#xA;&lt;li&gt;Combine with other tools: &lt;code&gt;ps aux | grep process_name&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;Use aliases for common patterns: &lt;code&gt;alias finderr=&#39;grep -r &amp;quot;error&amp;quot; .&#39;&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;For complex patterns, consider using &lt;code&gt;egrep&lt;/code&gt; (equivalent to &lt;code&gt;grep -E&lt;/code&gt;)&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;see-also&#34;&gt;See Also&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;egrep&lt;/code&gt; - Extended grep&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;fgrep&lt;/code&gt; - Fixed string grep&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;rg&lt;/code&gt; (ripgrep) - Faster alternative&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;ag&lt;/code&gt; (the silver searcher) - Another fast alternative&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
-    </item>
-    <item>
+    <atom:link href="http://localhost:54518/tags/search/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 01 Jan 2023 00:00:00 +0000</lastBuildDate><item>
       <title>Regex</title>
-      <link>http://localhost:1313/tools/regex/</link>
+      <link>http://localhost:54518/tools/regex/</link>
+      <guid isPermaLink="true">http://localhost:54518/tools/regex/</guid>
       <pubDate>Sun, 01 Jan 2023 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/tools/regex/</guid>
-      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Regular expressions (regex) are patterns used to match character combinations in strings. They&amp;rsquo;re essential for text processing, validation, searching, and data extraction across virtually all programming languages and tools.&lt;/p&gt;&#xA;&lt;h2 id=&#34;basic-syntax&#34;&gt;Basic Syntax&lt;/h2&gt;&#xA;&lt;h3 id=&#34;literal-characters&#34;&gt;Literal Characters&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;hello       # Matches &amp;#34;hello&amp;#34; exactly&#xA;123         # Matches &amp;#34;123&amp;#34; exactly&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;meta-characters&#34;&gt;Meta Characters&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;.           # Any character except newline&#xA;^           # Start of string/line&#xA;$           # End of string/line&#xA;\           # Escape character&#xA;|           # OR operator&#xA;()          # Group&#xA;[]          # Character class&#xA;{}          # Quantifier&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;character-classes&#34;&gt;Character Classes&lt;/h2&gt;&#xA;&lt;h3 id=&#34;predefined-classes&#34;&gt;Predefined Classes&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;.           # Any character except newline&#xA;\d          # Any digit (0-9)&#xA;\D          # Any non-digit&#xA;\w          # Any word character (a-z, A-Z, 0-9, _)&#xA;\W          # Any non-word character&#xA;\s          # Any whitespace character&#xA;\S          # Any non-whitespace character&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;custom-classes&#34;&gt;Custom Classes&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;[abc]       # Any of a, b, or c&#xA;[a-z]       # Any lowercase letter&#xA;[A-Z]       # Any uppercase letter&#xA;[0-9]       # Any digit&#xA;[^abc]      # Any character except a, b, or c&#xA;[a-zA-Z0-9] # Any alphanumeric character&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;quantifiers&#34;&gt;Quantifiers&lt;/h2&gt;&#xA;&lt;h3 id=&#34;basic-quantifiers&#34;&gt;Basic Quantifiers&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;*           # 0 or more&#xA;+           # 1 or more&#xA;?           # 0 or 1 (optional)&#xA;{n}         # Exactly n times&#xA;{n,}        # n or more times&#xA;{n,m}       # Between n and m times&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;examples&#34;&gt;Examples&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;a*          # &amp;#34;&amp;#34;, &amp;#34;a&amp;#34;, &amp;#34;aa&amp;#34;, &amp;#34;aaa&amp;#34;, ...&#xA;a+          # &amp;#34;a&amp;#34;, &amp;#34;aa&amp;#34;, &amp;#34;aaa&amp;#34;, ... (not empty)&#xA;a?          # &amp;#34;&amp;#34; or &amp;#34;a&amp;#34;&#xA;a{3}        # &amp;#34;aaa&amp;#34; exactly&#xA;a{2,4}      # &amp;#34;aa&amp;#34;, &amp;#34;aaa&amp;#34;, or &amp;#34;aaaa&amp;#34;&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;anchors&#34;&gt;Anchors&lt;/h2&gt;&#xA;&lt;h3 id=&#34;position-anchors&#34;&gt;Position Anchors&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;^           # Start of string/line&#xA;$           # End of string/line&#xA;\b          # Word boundary&#xA;\B          # Non-word boundary&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;examples-1&#34;&gt;Examples&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;^hello      # &amp;#34;hello&amp;#34; at start of line&#xA;world$      # &amp;#34;world&amp;#34; at end of line&#xA;\bcat\b     # &amp;#34;cat&amp;#34; as whole word&#xA;\Bcat\B     # &amp;#34;cat&amp;#34; not as whole word&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;groups-and-capturing&#34;&gt;Groups and Capturing&lt;/h2&gt;&#xA;&lt;h3 id=&#34;groups&#34;&gt;Groups&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;(abc)       # Capture group&#xA;(?:abc)     # Non-capturing group&#xA;(?P&amp;lt;name&amp;gt;abc) # Named group (Python)&#xA;(?&amp;lt;name&amp;gt;abc)  # Named group (C#, Java)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;backreferences&#34;&gt;Backreferences&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;(cat)\1     # Matches &amp;#34;catcat&amp;#34;&#xA;(\w+)\s+\1  # Matches repeated words&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;common-patterns&#34;&gt;Common Patterns&lt;/h2&gt;&#xA;&lt;h3 id=&#34;email-validation&#34;&gt;Email Validation&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;phone-numbers&#34;&gt;Phone Numbers&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;^\+?1?[-.\s]?\(?[0-9]{3}\)?[-.\s]?[0-9]{3}[-.\s]?[0-9]{4}$&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;urls&#34;&gt;URLs&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&amp;amp;//=]*)$&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;ipv4-address&#34;&gt;IPv4 Address&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;date-formats&#34;&gt;Date Formats&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;# MM/DD/YYYY&#xA;^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$&#xA;&#xA;# YYYY-MM-DD&#xA;^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;credit-card-numbers&#34;&gt;Credit Card Numbers&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;# Visa&#xA;^4[0-9]{12}(?:[0-9]{3})?$&#xA;&#xA;# MasterCard&#xA;^5[1-5][0-9]{14}$&#xA;&#xA;# American Express&#xA;^3[47][0-9]{13}$&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;language-specific-usage&#34;&gt;Language-Specific Usage&lt;/h2&gt;&#xA;&lt;h3 id=&#34;javascript&#34;&gt;JavaScript&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;// Create regex&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; regex &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#f85149&#34;&gt;/pattern/flags;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;const&lt;/span&gt; regex &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;new&lt;/span&gt; RegExp(&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;pattern&amp;#39;&lt;/span&gt;, &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;flags&amp;#39;&lt;/span&gt;);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;// Test match&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;&lt;/span&gt;regex.test(string);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;// Find matches&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;&lt;/span&gt;string.match(regex);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;string.search(regex);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;string.replace(regex, replacement);&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;python&#34;&gt;Python&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;import&lt;/span&gt; &lt;span style=&#34;color:#ff7b72&#34;&gt;re&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Compile regex&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;pattern &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;=&lt;/span&gt; re&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;compile(&lt;span style=&#34;color:#79c0ff&#34;&gt;r&lt;/span&gt;&lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;regex_pattern&amp;#39;&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Match functions&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;re&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;&lt;span style=&#34;color:#ff7b72&#34;&gt;match&lt;/span&gt;(pattern, string)    &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Match at beginning&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;re&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;search(pattern, string)   &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Find first match&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;re&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;findall(pattern, string)  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Find all matches&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;re&lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;.&lt;/span&gt;sub(pattern, replacement, string)  &lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Replace&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;bashgrep&#34;&gt;Bash/grep&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Basic grep&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;pattern&amp;#39;&lt;/span&gt; file.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Extended regex&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -E &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;pattern&amp;#39;&lt;/span&gt; file.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;egrep &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;pattern&amp;#39;&lt;/span&gt; file.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Perl-compatible regex&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;grep -P &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;pattern&amp;#39;&lt;/span&gt; file.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;sed&#34;&gt;sed&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Replace with regex&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sed &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;s/pattern/replacement/g&amp;#39;&lt;/span&gt; file.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Extended regex&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sed -E &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;s/pattern/replacement/g&amp;#39;&lt;/span&gt; file.txt&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;flagsmodifiers&#34;&gt;Flags/Modifiers&lt;/h2&gt;&#xA;&lt;h3 id=&#34;common-flags&#34;&gt;Common Flags&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;i           # Case insensitive&#xA;g           # Global (find all matches)&#xA;m           # Multiline (^ and $ match line breaks)&#xA;s           # Dot matches newline&#xA;x           # Extended (ignore whitespace)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;examples-2&#34;&gt;Examples&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-javascript&#34; data-lang=&#34;javascript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#79c0ff&#34;&gt;/hello/i&lt;/span&gt;        &lt;span style=&#34;color:#f85149&#34;&gt;#&lt;/span&gt; Case insensitive&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#79c0ff&#34;&gt;/hello/g&lt;/span&gt;        &lt;span style=&#34;color:#f85149&#34;&gt;#&lt;/span&gt; Global search&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#79c0ff&#34;&gt;/hello/gi&lt;/span&gt;       &lt;span style=&#34;color:#f85149&#34;&gt;#&lt;/span&gt; Case insensitive &lt;span style=&#34;color:#ff7b72;font-weight:bold&#34;&gt;+&lt;/span&gt; global&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;advanced-features&#34;&gt;Advanced Features&lt;/h2&gt;&#xA;&lt;h3 id=&#34;lookaheadlookbehind&#34;&gt;Lookahead/Lookbehind&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;(?=pattern)     # Positive lookahead&#xA;(?!pattern)     # Negative lookahead&#xA;(?&amp;lt;=pattern)    # Positive lookbehind&#xA;(?&amp;lt;!pattern)    # Negative lookbehind&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;examples-3&#34;&gt;Examples&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;\d+(?=px)       # Numbers followed by &amp;#34;px&amp;#34;&#xA;\d+(?!px)       # Numbers not followed by &amp;#34;px&amp;#34;&#xA;(?&amp;lt;=\$)\d+      # Numbers preceded by &amp;#34;$&amp;#34;&#xA;(?&amp;lt;!\$)\d+      # Numbers not preceded by &amp;#34;$&amp;#34;&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;practical-examples&#34;&gt;Practical Examples&lt;/h2&gt;&#xA;&lt;h3 id=&#34;extract-domain-from-email&#34;&gt;Extract Domain from Email&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;find-html-tags&#34;&gt;Find HTML Tags&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;&amp;lt;\/?[a-zA-Z][^&amp;gt;]*&amp;gt;&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;match-quoted-strings&#34;&gt;Match Quoted Strings&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;&amp;#34;([^&amp;#34;\\]|\\.)*&amp;#34;&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;find-css-colors&#34;&gt;Find CSS Colors&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;#[0-9a-fA-F]{3,6}&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;extract-urls-from-text&#34;&gt;Extract URLs from Text&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;https?:\/\/[^\s]+&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;match-json-values&#34;&gt;Match JSON Values&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;&amp;#34;[^&amp;#34;]*&amp;#34;:\s*(&amp;#34;[^&amp;#34;]*&amp;#34;|\d+|true|false|null)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;testing-and-debugging&#34;&gt;Testing and Debugging&lt;/h2&gt;&#xA;&lt;h3 id=&#34;online-tools&#34;&gt;Online Tools&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://regex101.com&#34;&gt;regex101.com&lt;/a&gt; - Interactive regex tester&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://regexr.com&#34;&gt;regexr.com&lt;/a&gt; - Visual regex builder&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://regexpal.com&#34;&gt;regexpal.com&lt;/a&gt; - Simple regex tester&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;command-line-testing&#34;&gt;Command Line Testing&lt;/h3&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Test with grep&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;echo &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;test string&amp;#34;&lt;/span&gt; | grep -E &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;pattern&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Test with sed&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;echo &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;test string&amp;#34;&lt;/span&gt; | sed &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#39;s/pattern/replacement/&amp;#39;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#8b949e;font-style:italic&#34;&gt;# Test with Python&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;python3 -c &lt;span style=&#34;color:#a5d6ff&#34;&gt;&amp;#34;import re; print(re.search(r&amp;#39;pattern&amp;#39;, &amp;#39;test string&amp;#39;))&amp;#34;&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;performance-tips&#34;&gt;Performance Tips&lt;/h2&gt;&#xA;&lt;h3 id=&#34;best-practices&#34;&gt;Best Practices&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Use specific characters instead of &lt;code&gt;.&lt;/code&gt; when possible&lt;/li&gt;&#xA;&lt;li&gt;Avoid nested quantifiers like &lt;code&gt;(a+)+&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;Use non-capturing groups &lt;code&gt;(?:...)&lt;/code&gt; when you don&amp;rsquo;t need the match&lt;/li&gt;&#xA;&lt;li&gt;Anchor patterns with &lt;code&gt;^&lt;/code&gt; and &lt;code&gt;$&lt;/code&gt; when appropriate&lt;/li&gt;&#xA;&lt;li&gt;Use word boundaries &lt;code&gt;\b&lt;/code&gt; for word matching&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;common-pitfalls&#34;&gt;Common Pitfalls&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Greedy vs Non-greedy&lt;/strong&gt;: &lt;code&gt;.*&lt;/code&gt; vs &lt;code&gt;.*?&lt;/code&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Backtracking&lt;/strong&gt;: Avoid complex nested patterns&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Case sensitivity&lt;/strong&gt;: Remember to use &lt;code&gt;i&lt;/code&gt; flag when needed&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Escaping&lt;/strong&gt;: Don&amp;rsquo;t forget to escape special characters&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;quick-reference&#34;&gt;Quick Reference&lt;/h2&gt;&#xA;&lt;h3 id=&#34;most-common-patterns&#34;&gt;Most Common Patterns&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;\d+             # One or more digits&#xA;\w+             # One or more word characters&#xA;\s+             # One or more whitespace&#xA;[a-zA-Z]+       # One or more letters&#xA;\b\w+\b         # Whole words&#xA;^.+$            # Entire line&#xA;.*              # Any characters (greedy)&#xA;.*?             # Any characters (non-greedy)&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;escape-sequences&#34;&gt;Escape Sequences&lt;/h3&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-regex&#34; data-lang=&#34;regex&#34;&gt;\.              # Literal dot&#xA;\*              # Literal asterisk&#xA;\+              # Literal plus&#xA;\?              # Literal question mark&#xA;\\              # Literal backslash&#xA;\(              # Literal parenthesis&#xA;\[              # Literal bracket&#xA;\{              # Literal brace&#xA;\|              # Literal pipe&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;see-also&#34;&gt;See Also&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;man grep&lt;/code&gt; - Pattern matching in files&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;man sed&lt;/code&gt; - Stream editor with regex support&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;man awk&lt;/code&gt; - Pattern scanning and processing&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions&#34;&gt;MDN Regex Guide&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://docs.python.org/3/library/re.html&#34;&gt;Python re module&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+      <category>regex</category>
+      <category>pattern-matching</category>
+      <category>text-processing</category>
+      <category>programming</category>
+      <category>search</category>
+      <description>Regular expressions for pattern matching and text processing in various programming languages and tools.</description>
+      <content:encoded><![CDATA[<h2 id="overview">Overview</h2>
+<p>Regular expressions (regex) are patterns used to match character combinations in strings. They&rsquo;re essential for text processing, validation, searching, and data extraction across virtually all programming languages and tools.</p>
+<h2 id="basic-syntax">Basic Syntax</h2>
+<h3 id="literal-characters">Literal Characters</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">hello       # Matches &#34;hello&#34; exactly
+123         # Matches &#34;123&#34; exactly
+</code></pre><h3 id="meta-characters">Meta Characters</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">.           # Any character except newline
+^           # Start of string/line
+$           # End of string/line
+\           # Escape character
+|           # OR operator
+()          # Group
+[]          # Character class
+{}          # Quantifier
+</code></pre><h2 id="character-classes">Character Classes</h2>
+<h3 id="predefined-classes">Predefined Classes</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">.           # Any character except newline
+\d          # Any digit (0-9)
+\D          # Any non-digit
+\w          # Any word character (a-z, A-Z, 0-9, _)
+\W          # Any non-word character
+\s          # Any whitespace character
+\S          # Any non-whitespace character
+</code></pre><h3 id="custom-classes">Custom Classes</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">[abc]       # Any of a, b, or c
+[a-z]       # Any lowercase letter
+[A-Z]       # Any uppercase letter
+[0-9]       # Any digit
+[^abc]      # Any character except a, b, or c
+[a-zA-Z0-9] # Any alphanumeric character
+</code></pre><h2 id="quantifiers">Quantifiers</h2>
+<h3 id="basic-quantifiers">Basic Quantifiers</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">*           # 0 or more
++           # 1 or more
+?           # 0 or 1 (optional)
+{n}         # Exactly n times
+{n,}        # n or more times
+{n,m}       # Between n and m times
+</code></pre><h3 id="examples">Examples</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">a*          # &#34;&#34;, &#34;a&#34;, &#34;aa&#34;, &#34;aaa&#34;, ...
+a+          # &#34;a&#34;, &#34;aa&#34;, &#34;aaa&#34;, ... (not empty)
+a?          # &#34;&#34; or &#34;a&#34;
+a{3}        # &#34;aaa&#34; exactly
+a{2,4}      # &#34;aa&#34;, &#34;aaa&#34;, or &#34;aaaa&#34;
+</code></pre><h2 id="anchors">Anchors</h2>
+<h3 id="position-anchors">Position Anchors</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">^           # Start of string/line
+$           # End of string/line
+\b          # Word boundary
+\B          # Non-word boundary
+</code></pre><h3 id="examples-1">Examples</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">^hello      # &#34;hello&#34; at start of line
+world$      # &#34;world&#34; at end of line
+\bcat\b     # &#34;cat&#34; as whole word
+\Bcat\B     # &#34;cat&#34; not as whole word
+</code></pre><h2 id="groups-and-capturing">Groups and Capturing</h2>
+<h3 id="groups">Groups</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">(abc)       # Capture group
+(?:abc)     # Non-capturing group
+(?P&lt;name&gt;abc) # Named group (Python)
+(?&lt;name&gt;abc)  # Named group (C#, Java)
+</code></pre><h3 id="backreferences">Backreferences</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">(cat)\1     # Matches &#34;catcat&#34;
+(\w+)\s+\1  # Matches repeated words
+</code></pre><h2 id="common-patterns">Common Patterns</h2>
+<h3 id="email-validation">Email Validation</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$
+</code></pre><h3 id="phone-numbers">Phone Numbers</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">^\+?1?[-.\s]?\(?[0-9]{3}\)?[-.\s]?[0-9]{3}[-.\s]?[0-9]{4}$
+</code></pre><h3 id="urls">URLs</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&amp;//=]*)$
+</code></pre><h3 id="ipv4-address">IPv4 Address</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+</code></pre><h3 id="date-formats">Date Formats</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex"># MM/DD/YYYY
+^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$
+
+# YYYY-MM-DD
+^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$
+</code></pre><h3 id="credit-card-numbers">Credit Card Numbers</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex"># Visa
+^4[0-9]{12}(?:[0-9]{3})?$
+
+# MasterCard
+^5[1-5][0-9]{14}$
+
+# American Express
+^3[47][0-9]{13}$
+</code></pre><h2 id="language-specific-usage">Language-Specific Usage</h2>
+<h3 id="javascript">JavaScript</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">// Create regex
+</span></span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> regex <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#f85149">/pattern/flags;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff7b72">const</span> regex <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#ff7b72">new</span> RegExp(<span style="color:#a5d6ff">&#39;pattern&#39;</span>, <span style="color:#a5d6ff">&#39;flags&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">// Test match
+</span></span></span><span style="display:flex;"><span>regex.test(string);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic">// Find matches
+</span></span></span><span style="display:flex;"><span>string.match(regex);
+</span></span><span style="display:flex;"><span>string.search(regex);
+</span></span><span style="display:flex;"><span>string.replace(regex, replacement);
+</span></span></code></pre></div><h3 id="python">Python</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#ff7b72">import</span> <span style="color:#ff7b72">re</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Compile regex</span>
+</span></span><span style="display:flex;"><span>pattern <span style="color:#ff7b72;font-weight:bold">=</span> re<span style="color:#ff7b72;font-weight:bold">.</span>compile(<span style="color:#79c0ff">r</span><span style="color:#a5d6ff">&#39;regex_pattern&#39;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Match functions</span>
+</span></span><span style="display:flex;"><span>re<span style="color:#ff7b72;font-weight:bold">.</span><span style="color:#ff7b72">match</span>(pattern, string)    <span style="color:#8b949e;font-style:italic"># Match at beginning</span>
+</span></span><span style="display:flex;"><span>re<span style="color:#ff7b72;font-weight:bold">.</span>search(pattern, string)   <span style="color:#8b949e;font-style:italic"># Find first match</span>
+</span></span><span style="display:flex;"><span>re<span style="color:#ff7b72;font-weight:bold">.</span>findall(pattern, string)  <span style="color:#8b949e;font-style:italic"># Find all matches</span>
+</span></span><span style="display:flex;"><span>re<span style="color:#ff7b72;font-weight:bold">.</span>sub(pattern, replacement, string)  <span style="color:#8b949e;font-style:italic"># Replace</span>
+</span></span></code></pre></div><h3 id="bashgrep">Bash/grep</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Basic grep</span>
+</span></span><span style="display:flex;"><span>grep <span style="color:#a5d6ff">&#39;pattern&#39;</span> file.txt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Extended regex</span>
+</span></span><span style="display:flex;"><span>grep -E <span style="color:#a5d6ff">&#39;pattern&#39;</span> file.txt
+</span></span><span style="display:flex;"><span>egrep <span style="color:#a5d6ff">&#39;pattern&#39;</span> file.txt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Perl-compatible regex</span>
+</span></span><span style="display:flex;"><span>grep -P <span style="color:#a5d6ff">&#39;pattern&#39;</span> file.txt
+</span></span></code></pre></div><h3 id="sed">sed</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Replace with regex</span>
+</span></span><span style="display:flex;"><span>sed <span style="color:#a5d6ff">&#39;s/pattern/replacement/g&#39;</span> file.txt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Extended regex</span>
+</span></span><span style="display:flex;"><span>sed -E <span style="color:#a5d6ff">&#39;s/pattern/replacement/g&#39;</span> file.txt
+</span></span></code></pre></div><h2 id="flagsmodifiers">Flags/Modifiers</h2>
+<h3 id="common-flags">Common Flags</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">i           # Case insensitive
+g           # Global (find all matches)
+m           # Multiline (^ and $ match line breaks)
+s           # Dot matches newline
+x           # Extended (ignore whitespace)
+</code></pre><h3 id="examples-2">Examples</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-javascript" data-lang="javascript"><span style="display:flex;"><span><span style="color:#79c0ff">/hello/i</span>        <span style="color:#f85149">#</span> Case insensitive
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">/hello/g</span>        <span style="color:#f85149">#</span> Global search
+</span></span><span style="display:flex;"><span><span style="color:#79c0ff">/hello/gi</span>       <span style="color:#f85149">#</span> Case insensitive <span style="color:#ff7b72;font-weight:bold">+</span> global
+</span></span></code></pre></div><h2 id="advanced-features">Advanced Features</h2>
+<h3 id="lookaheadlookbehind">Lookahead/Lookbehind</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">(?=pattern)     # Positive lookahead
+(?!pattern)     # Negative lookahead
+(?&lt;=pattern)    # Positive lookbehind
+(?&lt;!pattern)    # Negative lookbehind
+</code></pre><h3 id="examples-3">Examples</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">\d+(?=px)       # Numbers followed by &#34;px&#34;
+\d+(?!px)       # Numbers not followed by &#34;px&#34;
+(?&lt;=\$)\d+      # Numbers preceded by &#34;$&#34;
+(?&lt;!\$)\d+      # Numbers not preceded by &#34;$&#34;
+</code></pre><h2 id="practical-examples">Practical Examples</h2>
+<h3 id="extract-domain-from-email">Extract Domain from Email</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})
+</code></pre><h3 id="find-html-tags">Find HTML Tags</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">&lt;\/?[a-zA-Z][^&gt;]*&gt;
+</code></pre><h3 id="match-quoted-strings">Match Quoted Strings</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">&#34;([^&#34;\\]|\\.)*&#34;
+</code></pre><h3 id="find-css-colors">Find CSS Colors</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">#[0-9a-fA-F]{3,6}
+</code></pre><h3 id="extract-urls-from-text">Extract URLs from Text</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">https?:\/\/[^\s]+
+</code></pre><h3 id="match-json-values">Match JSON Values</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">&#34;[^&#34;]*&#34;:\s*(&#34;[^&#34;]*&#34;|\d+|true|false|null)
+</code></pre><h2 id="testing-and-debugging">Testing and Debugging</h2>
+<h3 id="online-tools">Online Tools</h3>
+<ul>
+<li><a href="https://regex101.com">regex101.com</a> - Interactive regex tester</li>
+<li><a href="https://regexr.com">regexr.com</a> - Visual regex builder</li>
+<li><a href="https://regexpal.com">regexpal.com</a> - Simple regex tester</li>
+</ul>
+<h3 id="command-line-testing">Command Line Testing</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Test with grep</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#34;test string&#34;</span> | grep -E <span style="color:#a5d6ff">&#39;pattern&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Test with sed</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#34;test string&#34;</span> | sed <span style="color:#a5d6ff">&#39;s/pattern/replacement/&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Test with Python</span>
+</span></span><span style="display:flex;"><span>python3 -c <span style="color:#a5d6ff">&#34;import re; print(re.search(r&#39;pattern&#39;, &#39;test string&#39;))&#34;</span>
+</span></span></code></pre></div><h2 id="performance-tips">Performance Tips</h2>
+<h3 id="best-practices">Best Practices</h3>
+<ul>
+<li>Use specific characters instead of <code>.</code> when possible</li>
+<li>Avoid nested quantifiers like <code>(a+)+</code></li>
+<li>Use non-capturing groups <code>(?:...)</code> when you don&rsquo;t need the match</li>
+<li>Anchor patterns with <code>^</code> and <code>$</code> when appropriate</li>
+<li>Use word boundaries <code>\b</code> for word matching</li>
+</ul>
+<h3 id="common-pitfalls">Common Pitfalls</h3>
+<ul>
+<li><strong>Greedy vs Non-greedy</strong>: <code>.*</code> vs <code>.*?</code></li>
+<li><strong>Backtracking</strong>: Avoid complex nested patterns</li>
+<li><strong>Case sensitivity</strong>: Remember to use <code>i</code> flag when needed</li>
+<li><strong>Escaping</strong>: Don&rsquo;t forget to escape special characters</li>
+</ul>
+<h2 id="quick-reference">Quick Reference</h2>
+<h3 id="most-common-patterns">Most Common Patterns</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">\d+             # One or more digits
+\w+             # One or more word characters
+\s+             # One or more whitespace
+[a-zA-Z]+       # One or more letters
+\b\w+\b         # Whole words
+^.+$            # Entire line
+.*              # Any characters (greedy)
+.*?             # Any characters (non-greedy)
+</code></pre><h3 id="escape-sequences">Escape Sequences</h3>
+<pre tabindex="0"><code class="language-regex" data-lang="regex">\.              # Literal dot
+\*              # Literal asterisk
+\+              # Literal plus
+\?              # Literal question mark
+\\              # Literal backslash
+\(              # Literal parenthesis
+\[              # Literal bracket
+\{              # Literal brace
+\|              # Literal pipe
+</code></pre><h2 id="see-also">See Also</h2>
+<ul>
+<li><code>man grep</code> - Pattern matching in files</li>
+<li><code>man sed</code> - Stream editor with regex support</li>
+<li><code>man awk</code> - Pattern scanning and processing</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions">MDN Regex Guide</a></li>
+<li><a href="https://docs.python.org/3/library/re.html">Python re module</a></li>
+</ul>
+]]></content:encoded>
+    </item><item>
+      <title>Grep</title>
+      <link>http://localhost:54518/tools/grep/</link>
+      <guid isPermaLink="true">http://localhost:54518/tools/grep/</guid>
+      <pubDate>Sun, 01 Jan 2023 00:00:00 +0000</pubDate>
+      <category>tools</category>
+      <category>linux</category>
+      <category>cli</category>
+      <category>text</category>
+      <category>search</category>
+      <description>Text search and pattern matching utility for searching plain-text data sets for lines that match a regular expression.</description>
+      <content:encoded><![CDATA[<h2 id="overview">Overview</h2>
+<p>Grep is a command-line utility for searching plain-text data sets for lines that match a regular expression. It&rsquo;s one of the most powerful and frequently used tools in Unix/Linux systems.</p>
+<h2 id="basic-usage">Basic Usage</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep <span style="color:#a5d6ff">&#34;pattern&#34;</span> filename
+</span></span></code></pre></div><p><strong>Example:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Search for the word &#34;error&#34; in log file</span>
+</span></span><span style="display:flex;"><span>grep <span style="color:#a5d6ff">&#34;error&#34;</span> /var/log/system.log
+</span></span></code></pre></div><h2 id="common-options">Common Options</h2>
+<h3 id="case--matching">Case &amp; Matching</h3>
+<ul>
+<li><code>-i</code> - Ignore case</li>
+<li><code>-v</code> - Invert match (exclude)</li>
+<li><code>-w</code> - Match whole words</li>
+<li><code>-x</code> - Match whole lines</li>
+<li><code>-F</code> - Fixed strings (no regex)</li>
+<li><code>-E</code> - Extended regex</li>
+</ul>
+<h3 id="output-control">Output Control</h3>
+<ul>
+<li><code>-n</code> - Show line numbers</li>
+<li><code>-c</code> - Count matches</li>
+<li><code>-l</code> - List matching files</li>
+<li><code>-L</code> - List non-matching files</li>
+<li><code>-o</code> - Show only matches</li>
+<li><code>-q</code> - Quiet mode</li>
+</ul>
+<h2 id="context-options">Context Options</h2>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show 3 lines after match</span>
+</span></span><span style="display:flex;"><span>grep -A <span style="color:#a5d6ff">3</span> <span style="color:#a5d6ff">&#34;pattern&#34;</span> file
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show 3 lines before match</span>
+</span></span><span style="display:flex;"><span>grep -B <span style="color:#a5d6ff">3</span> <span style="color:#a5d6ff">&#34;pattern&#34;</span> file
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Show 3 lines around match</span>
+</span></span><span style="display:flex;"><span>grep -C <span style="color:#a5d6ff">3</span> <span style="color:#a5d6ff">&#34;pattern&#34;</span> file
+</span></span></code></pre></div><h2 id="regular-expressions">Regular Expressions</h2>
+<h3 id="basic-patterns">Basic Patterns</h3>
+<ul>
+<li><code>^</code> - Start of line</li>
+<li><code>$</code> - End of line</li>
+<li><code>.</code> - Any character</li>
+<li><code>*</code> - Zero or more</li>
+<li><code>+</code> - One or more (with -E)</li>
+<li><code>?</code> - Zero or one (with -E)</li>
+</ul>
+<h3 id="character-classes">Character Classes</h3>
+<ul>
+<li><code>[abc]</code> - Any of a, b, c</li>
+<li><code>[^abc]</code> - Not a, b, c</li>
+<li><code>[a-z]</code> - Any lowercase</li>
+<li><code>[0-9]</code> - Any digit</li>
+<li><code>\d</code> - Digit (with -P)</li>
+<li><code>\w</code> - Word character (with -P)</li>
+</ul>
+<h2 id="practical-examples">Practical Examples</h2>
+<h3 id="search-for-ip-addresses">Search for IP addresses:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -E <span style="color:#a5d6ff">&#34;[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}&#34;</span> file.txt
+</span></span></code></pre></div><h3 id="search-for-email-addresses">Search for email addresses:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -E <span style="color:#a5d6ff">&#34;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&#34;</span> file.txt
+</span></span></code></pre></div><h3 id="search-in-multiple-files">Search in multiple files:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -r <span style="color:#a5d6ff">&#34;TODO&#34;</span> /path/to/project
+</span></span></code></pre></div><h3 id="search-with-file-patterns">Search with file patterns:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -r --include<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;*.js&#34;</span> <span style="color:#a5d6ff">&#34;console.log&#34;</span> .
+</span></span></code></pre></div><h3 id="count-occurrences">Count occurrences:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -c <span style="color:#a5d6ff">&#34;error&#34;</span> /var/log/system.log
+</span></span></code></pre></div><h3 id="show-only-matching-part">Show only matching part:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -o <span style="color:#a5d6ff">&#34;[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}&#34;</span> access.log
+</span></span></code></pre></div><h2 id="file-operations">File Operations</h2>
+<h3 id="recursive-search">Recursive Search</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -r <span style="color:#a5d6ff">&#34;pattern&#34;</span> /path
+</span></span><span style="display:flex;"><span>grep -R <span style="color:#a5d6ff">&#34;pattern&#34;</span> /path
+</span></span></code></pre></div><h3 id="includeexclude-files">Include/Exclude Files</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -r --include<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;*.txt&#34;</span> <span style="color:#a5d6ff">&#34;pattern&#34;</span> .
+</span></span><span style="display:flex;"><span>grep -r --exclude<span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;*.log&#34;</span> <span style="color:#a5d6ff">&#34;pattern&#34;</span> .
+</span></span></code></pre></div><h2 id="useful-combinations">Useful Combinations</h2>
+<h3 id="search-for-functions-in-code">Search for functions in code:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -n <span style="color:#a5d6ff">&#34;function.*(&#34;</span> *.js
+</span></span></code></pre></div><h3 id="find-files-containing-pattern">Find files containing pattern:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -l <span style="color:#a5d6ff">&#34;pattern&#34;</span> *.txt
+</span></span></code></pre></div><h3 id="search-case-insensitive-with-line-numbers">Search case-insensitive with line numbers:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -in <span style="color:#a5d6ff">&#34;error&#34;</span> /var/log/system.log
+</span></span></code></pre></div><h3 id="exclude-binary-files">Exclude binary files:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -I <span style="color:#a5d6ff">&#34;pattern&#34;</span> *
+</span></span></code></pre></div><h3 id="search-for-multiple-patterns">Search for multiple patterns:</h3>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep -E <span style="color:#a5d6ff">&#34;error|warning|critical&#34;</span> /var/log/system.log
+</span></span></code></pre></div><h2 id="exit-codes">Exit Codes</h2>
+<ul>
+<li><strong>0</strong> - Match found</li>
+<li><strong>1</strong> - No match found</li>
+<li><strong>2</strong> - Error occurred</li>
+</ul>
+<h2 id="tips-and-tricks">Tips and Tricks</h2>
+<ul>
+<li>Use <code>grep --help</code> for complete option list</li>
+<li>Combine with other tools: <code>ps aux | grep process_name</code></li>
+<li>Use aliases for common patterns: <code>alias finderr='grep -r &quot;error&quot; .'</code></li>
+<li>For complex patterns, consider using <code>egrep</code> (equivalent to <code>grep -E</code>)</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><code>egrep</code> - Extended grep</li>
+<li><code>fgrep</code> - Fixed string grep</li>
+<li><code>rg</code> (ripgrep) - Faster alternative</li>
+<li><code>ag</code> (the silver searcher) - Another fast alternative</li>
+</ul>
+]]></content:encoded>
     </item>
   </channel>
 </rss>

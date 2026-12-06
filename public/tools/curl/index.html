@@ -1,83 +1,106 @@
+
 <!DOCTYPE html>
-<html lang="en-us">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Curl - QuickRef - Personal Developer Reference</title>
-    <meta name="description" content="Command-line tool for transferring data with URLs, essential for API testing, web scraping, and HTTP requests.">
-    
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    
-    
-    <link href="/css/styles.css" rel="stylesheet">
-    
-    
-    
+<html lang="en-us" data-theme="dark">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=54518&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curl · QuickRef · Eknath</title>
+  <meta name="description" content="Command-line tool for transferring data with URLs, essential for API testing, web scraping, and HTTP requests.">
+  <meta property="og:site_name" content="Eknath">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Curl">
+  <meta property="og:description" content="Command-line tool for transferring data with URLs, essential for API testing, web scraping, and HTTP requests.">
+  <meta property="og:url" content="http://localhost:54518/tools/curl/">
+  <meta property="og:image" content="http://localhost:54518/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@eknath_dev">
+  <meta name="twitter:title" content="Curl">
+  <meta name="twitter:description" content="Command-line tool for transferring data with URLs, essential for API testing, web scraping, and HTTP requests.">
+  <meta name="twitter:image" content="http://localhost:54518/social-card.png">
+  <meta name="author" content="Eganathan R (Eknath)">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="http://localhost:54518/tools/curl/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4">
+  <link rel="shortcut icon" href="/favicon.ico?v=4">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+  <meta name="theme-color" content="#0d1422" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+  <script src="/js/ek-theme-preference.js?v=5d5338f4"></script>
+  <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/ek-tokens.css?v=96de0a7b">
+  <link rel="stylesheet" href="/css/ek-theme.css?v=2e629e73">
+  <link rel="stylesheet" href="/css/site.css?v=0974cbb4">
+  <link rel="stylesheet" href="/css/ek-header.css?v=67e2c7d1">
+  
+  
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"https://*.eknath.dev/*"},"eagerness":"moderate"},{"where":{"href_matches":"https://eknath.dev/*"},"eagerness":"moderate"}]}</script>
+  <script src="/js/ek-theme.js?v=9bdf0b51" defer></script>
+  <script src="/js/app.js?v=a936a37a" defer></script>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
-            <a class="navbar-brand" href="http://localhost:1313/">
-                <i class="fas fa-code"></i> QuickRef - Personal Developer Reference
-            </a>
-            <div class="navbar-nav ms-auto d-flex align-items-center">
-                <button class="theme-toggle me-3" onclick="toggleTheme()" aria-label="Toggle theme">
-                    <i class="fas fa-sun" id="theme-icon"></i>
-                </button>
-                
-                <a class="nav-link" href="/" >
-                    <i class="fas fa-home"></i>
-                    
-                    Home
-                </a>
-                
-                <a class="nav-link" href="/links/" >
-                    
-                    
-                    Links
-                </a>
-                
-                <a class="nav-link" href="https://github.com/eganathan/quickref" target="_blank">
-                    
-                    <i class="fab fa-github"></i>
-                    GitHub
-                </a>
-                
-            </div>
-        </div>
+  
+<a class="ek-skip-link" href="#main">Skip to content</a>
+<header class="ek-site-header">
+  <div class="ek-header-inner">
+    <a class="ek-brand" href="https://eknath.dev/" aria-label="Eknath home">eknath<span aria-hidden="true">.</span></a>
+    <nav class="ek-site-nav" aria-label="Main navigation">
+      <a href="https://eknath.dev/" >Home</a>
+      <a href="https://md.eknath.dev/" >Blog</a>
+      <a href="https://projects.eknath.dev/" >Projects</a>
+      <a href="/" aria-current="page">QuickRef</a>
+      <a href="https://tools.eknath.dev/" >Tools</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg></button>
+  </div>
+</header>
 
-    <main>
-        
-<div class="ref-page">
-    <a href="http://localhost:1313/" class="back-link">
-        <i class="fas fa-arrow-left"></i> Back to QuickRef
+  <main id="main" class="shell">
+
+
+
+<nav class="ek-subnav" aria-label="QuickRef menu">
+  <a href="/tags/">Tags</a>
+  <a href="https://github.com/Eganathan/EK-quickRef/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute ↗</a>
+  <a href="https://github.com/Eganathan/EK-quickRef" target="_blank" rel="noopener">Source ↗</a>
+  <a href="/index.xml">RSS</a>
+</nav>
+
+
+<div class="ek-areabar">
+  <a class="ek-back" href="/" aria-label="All cheatsheets" title="All cheatsheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></a>
+  <nav class="ek-areas" aria-label="QuickRef areas">
+    <a class="ek-area" href="/" data-area="cheatsheets" aria-current="page">
+      <span class="ek-area-title">Cheatsheets<span class="ek-area-count">42</span></span>
     </a>
-    
-    <div class="ref-header">
-        <h1 class="ref-title">Curl</h1>
-        <p class="ref-description">Command-line tool for transferring data with URLs, essential for API testing, web scraping, and HTTP requests.</p>
-        <div class="ref-tags">
-            
-            <span class="ref-tag">curl</span>
-            
-            <span class="ref-tag">http</span>
-            
-            <span class="ref-tag">api</span>
-            
-            <span class="ref-tag">web</span>
-            
-            <span class="ref-tag">networking</span>
-            
-            <span class="ref-tag">cli</span>
-            
-        </div>
-    </div>
+    <a class="ek-area" href="/skills/" data-area="skills">
+      <span class="ek-area-title">Skills<span class="ek-area-count">4</span></span>
+    </a>
+    <a class="ek-area" href="/trove/" data-area="trove">
+      <span class="ek-area-title">Trove<span class="ek-area-count">3</span></span>
+    </a>
+  </nav>
+</div>
 
-    <div class="ref-content">
-        <h2 id="overview">Overview</h2>
+
+<article>
+  <header class="article-header panel">
+    <div class="article-actions" role="group" aria-label="Page actions">
+      <a class="ek-btn" href="/tools/curl/index.md" download="curl.md" title="Download this page as Markdown">Markdown</a>
+      <a class="ek-btn" href="https://raw.githubusercontent.com/Eganathan/EK-quickRef/master/content/tools/curl.md" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
+      <a class="ek-btn" href="https://github.com/Eganathan/EK-quickRef/edit/master/content/tools/curl.md" target="_blank" rel="noopener" title="Suggest a change to this page on GitHub">Edit ↗</a>
+    </div>
+    
+    <p class="eyebrow">Cheatsheet · Command-line tools</p><h1>Curl</h1><p class="description">Command-line tool for transferring data with URLs, essential for API testing, web scraping, and HTTP requests.</p><div class="tag-list"><a class="tag" href="/tags/curl/">curl</a><a class="tag" href="/tags/http/">http</a><a class="tag" href="/tags/api/">api</a><a class="tag" href="/tags/web/">web</a><a class="tag" href="/tags/networking/">networking</a><a class="tag" href="/tags/cli/">cli</a></div>
+  </header>
+  <div class="article-layout"><div class="article-body panel prose cheatsheet">
+  
+  
+  <h2 id="overview">Overview</h2>
 <p>Curl is a command-line tool for transferring data from or to servers using various protocols including HTTP, HTTPS, FTP, and more. It&rsquo;s essential for API testing, web scraping, downloading files, and debugging network requests.</p>
 <h2 id="installation">Installation</h2>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Ubuntu/Debian</span>
@@ -126,35 +149,35 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># POST with JSON data</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#39;{&#34;name&#34;:&#34;John&#34;,&#34;email&#34;:&#34;john@example.com&#34;}&#39;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/users
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#39;{&#34;name&#34;:&#34;John&#34;,&#34;email&#34;:&#34;john@example.com&#34;}&#39;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/users
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># POST with file data</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d @data.json <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/users
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d @data.json <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/users
 </span></span></code></pre></div><h3 id="put-requests">PUT Requests</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># PUT request</span>
 </span></span><span style="display:flex;"><span>curl -X PUT <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#39;{&#34;name&#34;:&#34;John Updated&#34;}&#39;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/users/123
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#39;{&#34;name&#34;:&#34;John Updated&#34;}&#39;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/users/123
 </span></span></code></pre></div><h3 id="delete-requests">DELETE Requests</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># DELETE request</span>
 </span></span><span style="display:flex;"><span>curl -X DELETE https://api.example.com/users/123
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># DELETE with authentication</span>
 </span></span><span style="display:flex;"><span>curl -X DELETE <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Authorization: Bearer token123&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/users/123
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Authorization: Bearer token123&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/users/123
 </span></span></code></pre></div><h3 id="patch-requests">PATCH Requests</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># PATCH request</span>
 </span></span><span style="display:flex;"><span>curl -X PATCH <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#39;{&#34;name&#34;:&#34;Partially Updated&#34;}&#39;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/users/123
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#39;{&#34;name&#34;:&#34;Partially Updated&#34;}&#39;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/users/123
 </span></span></code></pre></div><h2 id="headers-and-authentication">Headers and Authentication</h2>
 <h3 id="custom-headers">Custom Headers</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Add custom header</span>
@@ -162,9 +185,9 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Multiple headers</span>
 </span></span><span style="display:flex;"><span>curl -H <span style="color:#a5d6ff">&#34;Authorization: Bearer token123&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>     -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>     -H <span style="color:#a5d6ff">&#34;User-Agent: MyApp/1.0&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>     https://api.example.com
+</span></span></span><span style="display:flex;"><span>     -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>     -H <span style="color:#a5d6ff">&#34;User-Agent: MyApp/1.0&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>     https://api.example.com
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Remove default headers</span>
 </span></span><span style="display:flex;"><span>curl -H <span style="color:#a5d6ff">&#34;User-Agent:&#34;</span> https://api.example.com
@@ -194,45 +217,45 @@
 <h3 id="json-data">JSON Data</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># JSON POST</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#39;{&#34;key&#34;:&#34;value&#34;,&#34;number&#34;:42}&#39;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#39;{&#34;key&#34;:&#34;value&#34;,&#34;number&#34;:42}&#39;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># JSON from file</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d @data.json <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d @data.json <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com
 </span></span></code></pre></div><h3 id="form-data">Form Data</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># URL-encoded form data</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/x-www-form-urlencoded&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#34;name=John&amp;email=john@example.com&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/x-www-form-urlencoded&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#34;name=John&amp;email=john@example.com&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Form data (automatic content-type)</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#34;name=John&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#34;email=john@example.com&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#34;name=John&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#34;email=john@example.com&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com
 </span></span></code></pre></div><h3 id="multipart-form-data">Multipart Form Data</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># File upload</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -F <span style="color:#a5d6ff">&#34;file=@document.pdf&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/upload
+</span></span></span><span style="display:flex;"><span>  -F <span style="color:#a5d6ff">&#34;file=@document.pdf&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/upload
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Mixed form data</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -F <span style="color:#a5d6ff">&#34;name=John&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -F <span style="color:#a5d6ff">&#34;email=john@example.com&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -F <span style="color:#a5d6ff">&#34;avatar=@profile.jpg&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/users
+</span></span></span><span style="display:flex;"><span>  -F <span style="color:#a5d6ff">&#34;name=John&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -F <span style="color:#a5d6ff">&#34;email=john@example.com&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -F <span style="color:#a5d6ff">&#34;avatar=@profile.jpg&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/users
 </span></span></code></pre></div><h3 id="xml-data">XML Data</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># XML POST</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/xml&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#39;&lt;user&gt;&lt;name&gt;John&lt;/name&gt;&lt;email&gt;john@example.com&lt;/email&gt;&lt;/user&gt;&#39;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/xml&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#39;&lt;user&gt;&lt;name&gt;John&lt;/name&gt;&lt;email&gt;john@example.com&lt;/email&gt;&lt;/user&gt;&#39;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com
 </span></span></code></pre></div><h2 id="output-and-formatting">Output and Formatting</h2>
 <h3 id="output-control">Output Control</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Save response to file</span>
@@ -307,8 +330,8 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Proxy authentication</span>
 </span></span><span style="display:flex;"><span>curl --proxy-user username:password <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>     --proxy http://proxy.example.com:8080 <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>     https://api.example.com
+</span></span></span><span style="display:flex;"><span>     --proxy http://proxy.example.com:8080 <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>     https://api.example.com
 </span></span></code></pre></div><h2 id="ssltls-options">SSL/TLS Options</h2>
 <h3 id="ssl-verification">SSL Verification</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Skip SSL verification (insecure)</span>
@@ -329,31 +352,31 @@
 <h3 id="rest-api-testing">REST API Testing</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Test API endpoint</span>
 </span></span><span style="display:flex;"><span>curl -X GET <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Accept: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/v1/users
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Accept: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/v1/users
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Test with authentication</span>
 </span></span><span style="display:flex;"><span>curl -X GET <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Authorization: Bearer token123&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Accept: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/v1/users/me
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Authorization: Bearer token123&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Accept: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/v1/users/me
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Test error handling</span>
 </span></span><span style="display:flex;"><span>curl -X GET <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Accept: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/v1/nonexistent
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Accept: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/v1/nonexistent
 </span></span></code></pre></div><h3 id="graphql-api-testing">GraphQL API Testing</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># GraphQL query</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#39;{&#34;query&#34;:&#34;query { users { id name email } }&#34;}&#39;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/graphql
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#39;{&#34;query&#34;:&#34;query { users { id name email } }&#34;}&#39;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/graphql
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># GraphQL mutation</span>
 </span></span><span style="display:flex;"><span>curl -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#39;{&#34;query&#34;:&#34;mutation { createUser(name: \&#34;John\&#34;, email: \&#34;john@example.com\&#34;) { id name } }&#34;}&#39;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  https://api.example.com/graphql
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#39;{&#34;query&#34;:&#34;mutation { createUser(name: \&#34;John\&#34;, email: \&#34;john@example.com\&#34;) { id name } }&#34;}&#39;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  https://api.example.com/graphql
 </span></span></code></pre></div><h3 id="health-checks">Health Checks</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Simple health check</span>
 </span></span><span style="display:flex;"><span>curl -f https://api.example.com/health
@@ -377,7 +400,7 @@
 </span></span><span style="display:flex;"><span>curl -s https://api.example.com/data | jq <span style="color:#a5d6ff">&#39;.results[]&#39;</span>
 </span></span></code></pre></div><h3 id="api-testing-script">API Testing Script</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">#!/bin/bash
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic"></span><span style="color:#79c0ff">API_BASE</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;https://api.example.com&#34;</span>
+</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff">API_BASE</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;https://api.example.com&#34;</span>
 </span></span><span style="display:flex;"><span><span style="color:#79c0ff">TOKEN</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;your-token-here&#34;</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Test authentication</span>
@@ -391,10 +414,10 @@
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Test POST endpoint</span>
 </span></span><span style="display:flex;"><span>echo <span style="color:#a5d6ff">&#34;Testing POST endpoint...&#34;</span>
 </span></span><span style="display:flex;"><span>curl -s -X POST <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Authorization: Bearer </span><span style="color:#79c0ff">$TOKEN</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  -d <span style="color:#a5d6ff">&#39;{&#34;name&#34;:&#34;Test User&#34;,&#34;email&#34;:&#34;test@example.com&#34;}&#39;</span> <span style="color:#79c0ff">\
-</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff"></span>  <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$API_BASE</span><span style="color:#a5d6ff">/users&#34;</span> | jq <span style="color:#a5d6ff">&#39;.&#39;</span>
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Authorization: Bearer </span><span style="color:#79c0ff">$TOKEN</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -H <span style="color:#a5d6ff">&#34;Content-Type: application/json&#34;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  -d <span style="color:#a5d6ff">&#39;{&#34;name&#34;:&#34;Test User&#34;,&#34;email&#34;:&#34;test@example.com&#34;}&#39;</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex;"><span>  <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$API_BASE</span><span style="color:#a5d6ff">/users&#34;</span> | jq <span style="color:#a5d6ff">&#39;.&#39;</span>
 </span></span></code></pre></div><h3 id="web-scraping">Web Scraping</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># Download webpage</span>
 </span></span><span style="display:flex;"><span>curl -s https://example.com | grep -o <span style="color:#a5d6ff">&#39;&lt;title&gt;.*&lt;/title&gt;&#39;</span>
@@ -414,7 +437,7 @@
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># 500 - Server Error</span>
 </span></span></code></pre></div><h3 id="error-handling-in-scripts">Error Handling in Scripts</h3>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic">#!/bin/bash
-</span></span></span><span style="display:flex;"><span><span style="color:#8b949e;font-weight:bold;font-style:italic"></span><span style="color:#79c0ff">response</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">$(</span>curl -s -w <span style="color:#a5d6ff">&#34;%{http_code}&#34;</span> https://api.example.com<span style="color:#ff7b72">)</span>
+</span></span></span><span style="display:flex;"><span><span style="color:#79c0ff">response</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#ff7b72">$(</span>curl -s -w <span style="color:#a5d6ff">&#34;%{http_code}&#34;</span> https://api.example.com<span style="color:#ff7b72">)</span>
 </span></span><span style="display:flex;"><span><span style="color:#79c0ff">status_code</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">${</span><span style="color:#79c0ff">response</span>: -3<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>
 </span></span><span style="display:flex;"><span><span style="color:#79c0ff">body</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;</span><span style="color:#a5d6ff">${</span><span style="color:#79c0ff">response</span>%???<span style="color:#a5d6ff">}</span><span style="color:#a5d6ff">&#34;</span>
 </span></span><span style="display:flex;"><span>
@@ -494,38 +517,108 @@
 <li><code>jq</code> - JSON processor for formatting responses</li>
 </ul>
 
-    </div>
+  
+  
 
-    
-    <div class="mt-4">
-        <h5>Categories:</h5>
-        
-        <a href="/categories/tools" class="badge bg-secondary text-decoration-none me-2">tools</a>
-        
-    </div>
-    
+  </div><details class="toc" open><summary>On this page</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#installation">Installation</a></li>
+    <li><a href="#basic-usage">Basic Usage</a>
+      <ul>
+        <li><a href="#simple-get-request">Simple GET Request</a></li>
+        <li><a href="#download-files">Download Files</a></li>
+      </ul>
+    </li>
+    <li><a href="#http-methods">HTTP Methods</a>
+      <ul>
+        <li><a href="#get-requests">GET Requests</a></li>
+        <li><a href="#post-requests">POST Requests</a></li>
+        <li><a href="#put-requests">PUT Requests</a></li>
+        <li><a href="#delete-requests">DELETE Requests</a></li>
+        <li><a href="#patch-requests">PATCH Requests</a></li>
+      </ul>
+    </li>
+    <li><a href="#headers-and-authentication">Headers and Authentication</a>
+      <ul>
+        <li><a href="#custom-headers">Custom Headers</a></li>
+        <li><a href="#authentication">Authentication</a></li>
+      </ul>
+    </li>
+    <li><a href="#data-formats">Data Formats</a>
+      <ul>
+        <li><a href="#json-data">JSON Data</a></li>
+        <li><a href="#form-data">Form Data</a></li>
+        <li><a href="#multipart-form-data">Multipart Form Data</a></li>
+        <li><a href="#xml-data">XML Data</a></li>
+      </ul>
+    </li>
+    <li><a href="#output-and-formatting">Output and Formatting</a>
+      <ul>
+        <li><a href="#output-control">Output Control</a></li>
+        <li><a href="#response-information">Response Information</a></li>
+        <li><a href="#pretty-print-json">Pretty Print JSON</a></li>
+      </ul>
+    </li>
+    <li><a href="#advanced-features">Advanced Features</a>
+      <ul>
+        <li><a href="#follow-redirects">Follow Redirects</a></li>
+        <li><a href="#cookies">Cookies</a></li>
+        <li><a href="#timeouts-and-retries">Timeouts and Retries</a></li>
+        <li><a href="#proxy-support">Proxy Support</a></li>
+      </ul>
+    </li>
+    <li><a href="#ssltls-options">SSL/TLS Options</a>
+      <ul>
+        <li><a href="#ssl-verification">SSL Verification</a></li>
+        <li><a href="#ssl-information">SSL Information</a></li>
+      </ul>
+    </li>
+    <li><a href="#testing-apis">Testing APIs</a>
+      <ul>
+        <li><a href="#rest-api-testing">REST API Testing</a></li>
+        <li><a href="#graphql-api-testing">GraphQL API Testing</a></li>
+        <li><a href="#health-checks">Health Checks</a></li>
+      </ul>
+    </li>
+    <li><a href="#practical-examples">Practical Examples</a>
+      <ul>
+        <li><a href="#download-and-extract">Download and Extract</a></li>
+        <li><a href="#api-testing-script">API Testing Script</a></li>
+        <li><a href="#web-scraping">Web Scraping</a></li>
+      </ul>
+    </li>
+    <li><a href="#error-handling">Error Handling</a>
+      <ul>
+        <li><a href="#common-http-status-codes">Common HTTP Status Codes</a></li>
+        <li><a href="#error-handling-in-scripts">Error Handling in Scripts</a></li>
+      </ul>
+    </li>
+    <li><a href="#configuration">Configuration</a>
+      <ul>
+        <li><a href="#config-file-curlrc">Config File (~/.curlrc)</a></li>
+        <li><a href="#environment-variables">Environment Variables</a></li>
+      </ul>
+    </li>
+    <li><a href="#quick-reference">Quick Reference</a>
+      <ul>
+        <li><a href="#common-options">Common Options</a></li>
+        <li><a href="#format-strings">Format Strings</a></li>
+      </ul>
+    </li>
+    <li><a href="#tips-and-tricks">Tips and Tricks</a>
+      <ul>
+        <li><a href="#performance-testing">Performance Testing</a></li>
+        <li><a href="#debugging">Debugging</a></li>
+      </ul>
+    </li>
+    <li><a href="#see-also">See Also</a></li>
+  </ul>
+</nav></details></div>
+</article>
+</main>
+  
+<footer class="site-footer shell"><p>© 2026 Eknath<span class="footer-dot">/</span>QuickRef</p><div><a class="thanks" href="https://www.buymeacoffee.com/eknath" target="_blank" rel="noopener noreferrer" title="Support my work: everything here is free. Opens Buy Me a Coffee." aria-label="Support my work, via Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5 17.8 5 19.7 8.4 18.1 11.8 16 16.4 12 21 12 21z" fill="currentColor"/></svg><span>Support my work</span></a><a href="/index.xml">RSS</a><a href="https://eknath.dev/">Around the web ↗</a><a href="https://github.com/Eganathan/EK-quickRef">Source ↗</a></div></footer>
 
-    <div class="mt-4">
-        <small class="text-muted">
-            Last updated: January 1, 2023
-        </small>
-    </div>
-</div>
-
-    </main>
-
-    <footer class="bg-dark text-white text-center py-4 mt-5">
-        <div class="container">
-            <p class="mb-0">&copy; 2025 QuickRef - Personal Developer Reference. Built with <i class="fas fa-heart text-danger"></i> for developers.</p>
-        </div>
-    </footer>
-
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    
-    <script src="/js/app.js"></script>
-    
-    
 </body>
 </html>

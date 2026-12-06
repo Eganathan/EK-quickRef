@@ -101,18 +101,30 @@ An approved action that does not listen to events becomes a Claude Code slash co
 
 ## Telegram for Claude Code (set up once, every project)
 
+When Claude Code stops, needs you or fails, a message arrives on your phone, and a reply continues the same session. The setup lives on your machine, so every project, new ones too, uses it. Use a bot of its own (make one with @BotFather): a bot's messages can be read by one program at a time.
+
 ```bash
-keel extensions add telegram          # asks for the bot token, waits for your first message, installs hooks
-keel extensions status                # what is connected, what happens after a stop, other Telegram hooks
-keel extensions set telegram --listen-when always --listen-minutes 30 --detail full
-keel extensions set telegram --permissions on     # Allow / Deny buttons for permission prompts
+keel extensions add telegram          # asks for the bot token (hidden), waits for your first message, sends a test, installs hooks
+keel extensions status                # what is connected, what happens after a stop, whether you count as away
+keel extensions set telegram --detail full --listen-minutes 30   # ping with Claude's reply; how long a stop waits for you
+keel extensions set telegram --listen-when always                # test at your desk: waits after every stop, for one hour only
+keel extensions set telegram --permissions on                    # Allow / Deny buttons for permission prompts while you are away
 keel extensions off telegram --here   # mute this project (on --here undoes it)
 keel extensions pause                 # stop everything on this machine (resume undoes it)
-keel extensions disable-others telegram   # switch off another tool's Telegram hooks (backup kept)
-keel extensions remove telegram
+keel extensions disable-others telegram   # optional: switch off another tool's Telegram hooks (backup kept)
+keel extensions remove telegram       # take the hooks out and forget the setup
 ```
 
-From the phone: reply to a message, or start with `@project`; `/help`, `/status`, `/todos`, `/keep`, or `/name` to run a project's action or command.
+By default it waits for your reply only while you are away from the keyboard, stops the moment you are back, and does not wait while background work runs. Pressing Esc always ends it.
+
+From the phone, Keel takes only what is meant for it: a reply to one of its messages, `@project text`, one of its commands, or a plain message while a session waits or just pinged. Your message gets 👀 when it arrives and 👌 when it reaches Claude, and the chat shows "typing" while Claude works.
+
+| You send | What happens |
+|---|---|
+| a reply to a ping | goes to that project's session as its next instruction |
+| `@hub do the docs` | goes to the project `hub` |
+| `/status`, `/todos`, `/help`, `/keep` | answered by Keel at once, without waking Claude |
+| `/name args` | runs the project's approved action `name`, or its `.claude/commands/name.md` |
 
 ## When something looks wrong
 
@@ -122,7 +134,7 @@ keel doctor --deep                    # file checks plus probes of every read to
 keel secrets                          # every secret the workspace refers to, set or not (never the value)
 keel upgrade --dry-run                # after upgrading Keel: what would change (then run keel upgrade)
 keel feedback search "words"          # look for a similar issue first
-keel feedback add                     # report a problem; shows what would be sent, sends only with --submit
+keel feedback add --title T --body B  # report a problem or idea; shows what would be sent, sends only with --submit
 keel ui                               # the local web page
 ```
 
