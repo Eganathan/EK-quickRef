@@ -26,7 +26,7 @@ sudo dnf install podman
 sudo pacman -S podman
 
 # From source
-git clone https://github.com/containers/podman.git
+git clone https://github.com/podman-container-tools/podman.git
 cd podman
 make
 sudo make install
@@ -664,8 +664,8 @@ podman network disconnect # Disconnect container
 ## See Also
 
 - [Podman Documentation](https://docs.podman.io/) - Official documentation
-- [Podman GitHub](https://github.com/containers/podman) - Source code
-- [Podman Tutorials](https://github.com/containers/podman/tree/main/docs/tutorials) - Official tutorials
+- [Podman GitHub](https://github.com/podman-container-tools/podman) - Source code
+- [Podman Tutorials](https://github.com/podman-container-tools/podman/tree/main/docs/tutorials) - Official tutorials
 - [Buildah](https://buildah.io/) - Container image builder
-- [Skopeo](https://github.com/containers/skopeo) - Container image operations
+- [Skopeo](https://github.com/podman-container-tools/skopeo) - Container image operations
 - `man podman` - Manual pages
