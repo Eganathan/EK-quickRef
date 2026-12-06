@@ -258,3 +258,23 @@
 .sponsor-link { display:flex;flex-direction:column;gap:2px;color:var(--ek-text); }
 .sponsor-link span { color:var(--ek-muted); }
 .sponsor-link:hover strong { color:var(--ek-accent); }
+
+/* Cheatsheet pages: a light header, a row of section links, and cards in columns */
+.sheet-page .article-header { padding:22px 28px; }
+.sheet-page .article-header h1 { font-size:var(--ek-fs-h1-article);font-weight:800;margin-bottom:6px; }
+.sheet-page .article-header .description { margin:0 0 10px;max-width:70ch; }
+.sheet-chips { display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px; }
+.sheet-chips a { padding:5px 12px;border:1px solid var(--ek-border);border-radius:999px;font-size:12px;font-weight:600;color:var(--ek-muted);background:var(--ek-panel); }
+.sheet-chips a:hover { color:var(--ek-text);border-color:var(--ek-accent);text-decoration:none; }
+.sheet-body { margin-top:18px; }
+.sheet-body:not([data-enhanced]) { max-width:860px; }
+.sheet-grid { column-width:320px;column-gap:16px; }
+.sheet-band { column-span:all;margin:30px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--ek-border);font-size:22px;letter-spacing:-.02em; }
+.sheet-grid > .sheet-band:first-child { margin-top:0; }
+.sheet-intro { column-span:all;max-width:80ch;margin:0 0 16px; }
+.sheet-card { break-inside:avoid;margin:0 0 16px;padding:14px 16px 6px;border:1px solid var(--ek-border);border-radius:var(--ek-radius-card,12px);background:var(--ek-panel); }
+.sheet-card > .sheet-card-title { margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:0;line-height:1.3;color:var(--ek-text); }
+.sheet-card p,.sheet-card li { font-size:14px;line-height:1.5; }
+.sheet-card pre { margin:8px 0 12px;padding:30px 12px 10px;font-size:12.5px;line-height:1.55;overflow-x:auto; }
+.sheet-card table { font-size:13px; }
+.sheet-card > :last-child { margin-bottom:10px; }

@@ -1,13 +1,13 @@
 # Contributing to QuickRef
 
-QuickRef has three areas, by Eganathan R. **Cheat sheets** are short pages you scan (commands and syntax). **Skills** are procedures you run, one step at a time. **References** are links worth keeping, each with a reason. Fixes, corrections and new pages are welcome.
+QuickRef has three areas, by Eganathan R. **Cheatsheets** are short pages you scan (commands and syntax). **Skills** are procedures you run, one step at a time. **Trove** is a shelf of other people's work worth coming back to (talks, playlists, fonts, palettes, tools), each with a reason. Fixes, corrections and new pages are welcome.
 
 ## Where things live
 
 ```text
-content/<section>/<name>.md     a cheat sheet (programming, tools, ai, math)
+content/<section>/<name>.md     a cheatsheet (programming, tools, ai, math)
 content/skills/<name>.md        a skill: a procedure with a check on every step
-content/references/<name>.md    a saved link, with the reason it is here
+content/trove/<name>.md         an entry in the Trove, with the reason it is useful
 themes/quickref/                layouts, styles and scripts
 hugo.toml                       site config
 ```
@@ -73,22 +73,22 @@ A `## Worked Example: ...` section may hold a text block with one line per step:
 
 Before opening a pull request, read the page in the order a reader meets it, and make sure no step number, term or section is mentioned before it has been introduced.
 
-## Adding a reference
+## Adding to the Trove
 
-A reference is a link to something on another site that is worth coming back to. One small file in `content/references/`; `hugo new references/<name>.md` starts it. These front matter keys are needed:
+An entry is a link to something on another site that is worth coming back to, such as a talk, a playlist, a font or a palette. One small file in `content/trove/`; `hugo new trove/<name>.md` starts it. These front matter keys are needed:
 
 ```yaml
 title: "Name of the thing"
 description: "One short sentence: what it is."
-refkind: "article"        # collection, article, spec, inspiration, tool, font or palette
+refkind: "talk"           # talk, video, playlist, article, tool, font, palette or collection
 link: "https://example.com/"
-why: "One or two sentences: why it is here. An entry without a reason does not belong."
+why: "One or two sentences: why it is useful. An entry without a reason does not belong."
 added: 2026-12-06
 ```
 
-`tags` are optional; use words that already exist. Do not name a key `kind` or `url`: Hugo reserves both. Pages are grouped on the home page by `refkind`.
+`tags` are optional; use words that already exist, for example the speaker's name. Do not name a key `kind` or `url`: Hugo reserves both. Pages are grouped on the home page by `refkind`.
 
-A cheat sheet can name its group on the home page with `group: "Platforms and bots"`; without it, the group comes from its folder.
+A cheatsheet can name its group on the home page with `group: "Platforms and bots"`; without it, the group comes from its folder.
 
 ## Check it locally
 

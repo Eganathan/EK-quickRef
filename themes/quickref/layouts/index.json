@@ -1,4 +1,4 @@
-{{- /* Search index of references only: skills are a separate area. */ -}}
+{{- /* Search index of the cheatsheets only: skills are a separate area. */ -}}
 {{- $pages := slice -}}
 {{- range (where .Site.RegularPages "Section" "ne" "skills").ByTitle -}}
   {{- $pages = $pages | append (dict "title" .Title "description" .Description "url" .RelPermalink "section" .Section "tags" (.Params.tags | default slice)) -}}

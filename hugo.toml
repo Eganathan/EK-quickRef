@@ -5,8 +5,8 @@ title = "QuickRef"
 theme = "quickref"
 
 [params]
-  description = "Cheat sheets, skills and saved references, kept in one place by Eganathan R (Eknath)."
-  homeTitle = "QuickRef · Cheat sheets, skills and references by Eknath"
+  description = "Cheatsheets, skills and a trove of worth-keeping links, kept in one place by Eganathan R (Eknath)."
+  homeTitle = "QuickRef · Cheatsheets, skills and a trove by Eknath"
   author = "Eganathan R (Eknath)"
   siteid = "quickref"
   repository = "EK-quickRef"

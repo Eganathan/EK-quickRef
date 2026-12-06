@@ -3,11 +3,11 @@ title: "Android Development"
 date: 2026-12-05T00:00:00Z
 draft: false
 description: "Android links plus the Android CLI, Android skills, headless emulators and official sample repos like Now in Android."
-categories: ["references"]
+categories: ["trove"]
 tags: ["android", "android-cli", "agents", "skills", "mobile", "development"]
 external_url: "https://developer.android.com"
 refkind: "collection"
-aliases: ["/links/android/"]
+aliases: ["/links/android/", "/references/android/"]
 ---
 
 ## Overview

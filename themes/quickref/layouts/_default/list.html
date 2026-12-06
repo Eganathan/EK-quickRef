@@ -3,10 +3,10 @@
 {{ if eq .Section "skills" }}
 {{- /* /skills/ is the landing page with the Skills panel open (partials/landing.html). */ -}}
 {{ partial "landing.html" (dict "page" . "active" "skills") }}
-{{ else if eq .Section "references" }}
-{{ partial "landing.html" (dict "page" . "active" "references") }}
+{{ else if eq .Section "trove" }}
+{{ partial "landing.html" (dict "page" . "active" "trove") }}
 {{ else }}
-<section class="hero list-hero"><p class="eyebrow">{{ if eq .Kind "taxonomy" }}QuickRef tags{{ else }}Cheat sheets{{ end }}</p><h1>{{ .Title }}</h1><p class="hero-description">{{ len .Pages }} {{ if eq .Kind "taxonomy" }}topics to explore.{{ else }}cheat sheets, ready when you need them.{{ end }}</p></section>
+<section class="hero list-hero"><p class="eyebrow">{{ if eq .Kind "taxonomy" }}QuickRef tags{{ else }}Cheatsheets{{ end }}</p><h1>{{ .Title }}</h1><p class="hero-description">{{ len .Pages }} {{ if eq .Kind "taxonomy" }}topics to explore.{{ else }}cheatsheets, ready when you need them.{{ end }}</p></section>
 <div class="library-toolbar" data-enhanced hidden><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input data-search type="search" aria-label="Search this collection" placeholder="Search this collection…"><kbd>/</kbd></label><p class="result-count" data-results aria-live="polite"></p></div>
 <section class="reference-group"><div class="reference-grid">{{ range .Pages.ByTitle }}{{ partial "reference-card.html" . }}{{ end }}</div></section>
 <div class="empty-state" data-empty hidden><h2>Nothing found.</h2><p>Try a different title, topic, or tag.</p><button class="ek-btn ek-btn-quiet ek-btn-sm" data-reset type="button">Clear search →</button></div>
