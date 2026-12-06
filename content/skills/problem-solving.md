@@ -94,7 +94,7 @@ Work through the steps in order. Each one ends with a check before you move on.
 - Name the type: search, count, optimise, construct, decide, order, schedule, path, string, tree or graph.
 - Derive the complexity you need from the limits (use the table below).
 
-Find how big your input can get in the table, and the row shows the running time you can afford. As a rough guide, a computer does about 10^8 simple steps per second.
+Find how big your input can get in the table, and the row shows the running time you can afford. The same table works as a [small tool](https://tools.eknath.dev/tools/running-time/) where you type the number. As a rough guide, a computer does about 10^8 simple steps per second.
 
 | Limit on n | Target running time |
 |---|---|
@@ -130,7 +130,7 @@ Find how big your input can get in the table, and the row shows the running time
 - Ask what removes the bottleneck (use the table below).
 - Prefer the lever that matches a property of the input: order, repetition, monotonicity, structure.
 
-Find what you notice about the problem in the table. The row shows techniques to try.
+Find what you notice about the problem in the table. The row shows techniques to try. The [technique finder](https://tools.eknath.dev/tools/technique-finder/) ranks them for you when you tick several.
 
 | If you notice | Try |
 |---|---|
