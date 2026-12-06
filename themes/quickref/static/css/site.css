@@ -243,94 +243,9 @@
 /* Slim secondary menu above the area bar */
 .ek-subnav + .ek-areabar { margin-top: 22px; }
 
-/* Journey: a skill's steps as a roadmap with checkpoints (built from the article by app.js) */
-.journey-toggle { margin:0 0 14px; cursor:pointer; }
-.journey { margin:6px 0 30px; }
-.journey-top { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:0 0 16px; }
-.journey-progress { flex:1; min-width:140px; height:8px; border-radius:999px; background:var(--soft); overflow:hidden; }
-.journey-progress span { display:block; height:100%; border-radius:999px; background:var(--accent); transition:width .25s ease; }
-.journey-count { font-size:12px; color:var(--muted); }
-.journey-body { display:grid; grid-template-columns:230px minmax(0,1fr); gap:24px; align-items:start; }
-.journey-rail { list-style:none; margin:0; padding:0; position:relative; }
-.journey-rail::before { content:""; position:absolute; left:15px; top:14px; bottom:14px; width:2px; background:var(--border); }
-.journey-rail li { position:relative; margin:0; }
-.journey-node { display:flex; align-items:center; gap:12px; width:100%; padding:6px 8px 6px 0; border:0; background:none; color:var(--muted); font:inherit; font-size:13px; text-align:left; cursor:pointer; }
-.journey-node:hover .journey-name { color:var(--text); }
-.journey-dot { position:relative; z-index:1; flex:none; display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; border:2px solid var(--border); background:var(--panel-solid, var(--panel)); color:var(--muted); font-size:12px; font-weight:700; }
-.journey-node[data-done="true"] .journey-dot { background:var(--accent); border-color:var(--accent); color:var(--button-text, #0b1325); }
-.journey-node[aria-current="step"] .journey-dot { border-color:var(--accent); color:var(--text); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
-.journey-node[aria-current="step"][data-done="true"] .journey-dot { color:var(--button-text, #0b1325); }
-.journey-node[aria-current="step"] .journey-name { color:var(--text); font-weight:700; }
-.journey-node:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:8px; }
-.journey-card { padding:22px 24px; border:1px solid var(--border); border-radius:12px; background:var(--panel); }
-.journey-kicker { margin:0 0 4px; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
-.journey-kicker span { font-weight:500; letter-spacing:0; text-transform:none; color:var(--muted); }
-.journey-card h3 { margin:0 0 12px; font-size:22px; letter-spacing:-.02em; border:0; }
-.journey-do ul { margin:0 0 14px; padding-left:20px; }
-.journey-do li { margin:6px 0; }
-.journey-field, .journey-guard { display:block; margin:14px 0 0; padding:12px 14px; border-radius:10px; }
-.journey-help { margin:0 0 14px; font-size:13px; line-height:1.5; color:var(--muted); }
-.journey-guard p { margin:0 0 10px; }
-.journey-pass { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:600; cursor:pointer; }
-.journey-field { border:1px dashed var(--border); }
-.journey-guard { border:1px solid var(--accent); background:color-mix(in srgb, var(--accent) 8%, transparent); }
-.journey-guard input { width:18px; height:18px; accent-color:var(--accent); flex:none; }
-.journey-label { display:inline-block; margin-right:6px; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
-.journey-field .journey-label { display:block; margin:0 0 2px; }
-.journey-hint { display:block; margin:0 0 8px; font-size:13px; color:var(--muted); }
-.journey-field textarea { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--panel-solid, var(--panel)); color:var(--text); font:inherit; font-size:14px; resize:vertical; }
-.journey-field textarea:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
-.journey-fail { margin:12px 0 0; font-size:13px; color:var(--muted); }
-.journey-loop { margin:8px 0 0; }
-.journey-nav { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0 0; }
-.journey-next { background:var(--accent); border-color:var(--accent); color:var(--button-text, #0b1325); }
-.journey-next:hover { background:var(--accent); filter:brightness(1.08); }
-.journey .article-action:disabled { opacity:.45; cursor:not-allowed; }
-.journey-gate { font-size:12px; color:var(--muted); }
-.journey-note { max-height:340px; overflow:auto; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--panel-solid, var(--panel)); white-space:pre-wrap; font-size:13px; }
-@media (max-width:760px) {
-  .journey-body { grid-template-columns:1fr; }
-  .journey-rail { display:flex; gap:6px; overflow-x:auto; padding:4px 2px 10px; }
-  .journey-rail::before { display:none; }
-  .journey-node { padding:0; } .journey-name { display:none; }
-  .journey-card { padding:18px 16px; }
-}
-@media (prefers-reduced-motion: reduce) { .journey-progress span { transition:none; } }
-
 /* Install this skill */
 .skill-install { margin:0 0 18px; padding:12px 20px; border-radius:10px; }
 .skill-install summary { cursor:pointer; font-weight:700; font-size:14px; }
 .skill-install p { margin:10px 0 0; font-size:13px; color:var(--muted); }
 .skill-install pre { margin:10px 0 0; padding:10px 12px; overflow-x:auto; border-radius:8px; font-size:12px; }
 .skill-install .article-action { margin-right:10px; }
-
-/* Route map: every step at a glance, with its plain question */
-.route-wrap { margin:4px 0 18px; }
-.route { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:10px; }
-.route-stop { margin:0; }
-.route-stop button { display:flex; flex-direction:column; align-items:flex-start; gap:4px; width:100%; height:100%; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:var(--panel); color:var(--text); font:inherit; text-align:left; cursor:pointer; transition:border-color .15s ease, background-color .15s ease; }
-.route-stop button:hover { border-color:var(--accent); background:var(--soft); }
-.route-stop button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-.route-num { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--soft); border:1px solid var(--border); font-size:12px; font-weight:800; }
-.route-title { font-size:14px; font-weight:700; letter-spacing:-.01em; line-height:1.25; }
-.route-q { font-size:12px; line-height:1.4; color:var(--muted); }
-.route-flag { margin-top:2px; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
-.route-key button { border-color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, transparent); }
-.route-key .route-num { background:var(--accent); border-color:var(--accent); color:var(--button-text, #0b1325); }
-.route-note { margin:10px 0 0; font-size:12px; color:var(--muted); }
-.journey-question { margin:-6px 0 14px; font-size:15px; font-style:italic; color:var(--muted); }
-
-/* Help and examples inside a journey step */
-.journey-example { margin:14px 0 0; padding:10px 14px; border-left:3px solid var(--accent); border-radius:0 8px 8px 0; background:var(--soft); }
-.journey-example p { margin:2px 0 0; font-size:14px; }
-.journey-helpers { margin:10px 0 0; }
-.journey-helper { margin:8px 0 0; border:1px solid var(--border); border-radius:10px; background:var(--panel-solid, var(--panel)); }
-.journey-helper summary { padding:9px 14px; cursor:pointer; font-size:13px; font-weight:700; }
-.journey-helper-body { padding:2px 14px 12px; font-size:14px; overflow-x:auto; }
-.journey-helper-body table { margin:8px 0; }
-.journey-helper-body pre { margin:8px 0; }
-
-/* Why a step matters, and the words it introduces */
-.journey-why { margin:0 0 14px; padding:10px 14px; border-left:3px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--accent) 9%, transparent); font-size:14px; }
-.journey-why .journey-label { display:block; margin:0 0 2px; }
-.journey-words { margin:12px 0 0; padding:10px 14px; border:1px dashed var(--border); border-radius:8px; font-size:13px; color:var(--muted); }

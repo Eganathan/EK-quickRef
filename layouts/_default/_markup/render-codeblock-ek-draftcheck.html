@@ -1,7 +1,0 @@
-{{- /* Generated from Command Center shared/hugo/_markup. Do not edit the copy. The fenced block holds YAML data; the markup inside the element is the fallback shown without JavaScript. Component: shared/site-theme/ek-components.js. A fixed first line makes Hugo's format guess always pick YAML on every Hugo version. */ -}}
-{{- $d := (printf "component: %s\n%s" "draftcheck" .Inner) | transform.Unmarshal -}}
-<ek-draftcheck data-config="{{ $d | jsonify }}">
-  {{ with $d.title }}<p class="ek-tool-title">{{ . }}</p>{{ end }}
-  <p>With JavaScript on, you can paste a Markdown draft here and it checks these things:</p>
-  <ul>{{ range $d.rules }}<li>{{ . }}</li>{{ end }}</ul>
-</ek-draftcheck>

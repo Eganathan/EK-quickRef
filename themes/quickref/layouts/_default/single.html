@@ -2,7 +2,7 @@
 {{ $isSkill := eq .Section "skills" }}
 {{ $name := .Params.name | default .File.ContentBaseName }}
 {{ partial "scope-switch.html" . }}
-<article{{ if and $isSkill .Params.journey }} data-journey{{ with .Params.key_steps }} data-key-steps="{{ delimit . "," }}"{{ end }}{{ with .Params.step_helpers }} data-step-helpers="{{ . | jsonify }}"{{ end }}{{ end }}>
+<article>
   <header class="article-header panel">
     {{- /* Every article is also a skill file: same page, served from this site (stable, one hop) and from GitHub raw. */ -}}
     {{ with .OutputFormats.Get "skill" }}
