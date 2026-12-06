@@ -23,10 +23,9 @@
   {{ $cheatGroups = $cheatGroups | append (dict "id" .id "title" .title "pages" .pages) }}
 {{ end }}{{ end }}
 
-{{- /* Trove: grouped by what it is. refkind in front matter: mentor, talk, video, playlist, article, tool, font, palette or collection. */ -}}
+{{- /* Trove: grouped by what it is. refkind in front matter: channel, talk, video, playlist, article, tool, font, palette or collection. */ -}}
 {{ $refDefs := slice
-  (dict "id" "elders" "title" "Elders" "symbol" "✦" "kinds" (slice "mentor"))
-  (dict "id" "talks-and-videos" "title" "Talks and videos" "symbol" "▶" "kinds" (slice "talk" "video" "playlist"))
+  (dict "id" "talks-and-videos" "title" "Talks and videos" "symbol" "▶" "kinds" (slice "channel" "talk" "video" "playlist"))
   (dict "id" "articles" "title" "Articles" "symbol" "¶" "kinds" (slice "article"))
   (dict "id" "fonts" "title" "Fonts" "symbol" "Aa" "kinds" (slice "font"))
   (dict "id" "palettes" "title" "Palettes" "symbol" "◐" "kinds" (slice "palette"))
