@@ -5,6 +5,7 @@ date: 2026-12-06T00:00:00Z
 draft: false
 description: "How to design an automation, integration or small system before you build it: 11 steps, a check at each."
 skill_description: "Design an automation flow, an integration between tools, a data pipeline or a small system at a high level before building it. Use when the user asks how to design, architect or plan such a thing, or to compare approaches: state requirements with numbers, prove who can call whom, estimate capacity, shape the flow, define states and idempotent contracts, walk the failure modes, security and operations, and record the decision. Every step has an output to write down and a guard to pass before moving on."
+journey: true
 key_steps: [2, 7]
 step_helpers: {"5": ["Integration Styles", "Diagram Template"], "7": ["Reliability and Safety Checklist"], "10": ["One-Page HLD Template"]}
 categories: ["skills"]

@@ -1,0 +1,19 @@
+{{- /* Generated from Command Center shared/hugo/_markup. Do not edit the copy.
+       A fenced block with the language ek-lookup becomes <ek-lookup>. The block's content is YAML data; the table below is the
+       fallback that stays visible without JavaScript. Component: shared/site-theme/ek-components.js. */ -}}
+{{- /* A fixed first line makes Hugo's format guess (first of : { < = or a comma) always pick YAML, on every Hugo version. */ -}}
+{{- $d := (printf "component: %s\n%s" "lookup" .Inner) | transform.Unmarshal -}}
+<ek-lookup data-config="{{ $d | jsonify }}">
+  {{ with $d.title }}<p class="ek-tool-title">{{ . }}</p>{{ end }}
+  <table>
+    <thead><tr>{{ range ($d.headers | default (slice "Limit" "Answer")) }}<th>{{ . }}</th>{{ end }}</tr></thead>
+    <tbody>
+      {{- range $d.rows }}
+      <tr><td>{{ .limit }}</td><td>{{ .answer }}{{ with .note }}, {{ . }}{{ end }}</td></tr>
+      {{- end }}
+      {{- with $d.above }}
+      <tr><td>{{ $d.aboveLabel | default "Above that" }}</td><td>{{ .answer }}{{ with .note }}, {{ . }}{{ end }}</td></tr>
+      {{- end }}
+    </tbody>
+  </table>
+</ek-lookup>

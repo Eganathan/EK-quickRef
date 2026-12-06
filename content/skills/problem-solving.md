@@ -5,6 +5,7 @@ date: 2026-12-05T00:00:00Z
 draft: false
 description: "A 10-step method for solving algorithm questions, bugs and slow code: understand, try, improve, prove, test."
 skill_description: "Run a fixed ten-step process for any problem that must be solved correctly: algorithm and data-structure questions, designing a solution, a bug that resists, or a vague request to make something faster. Use when the user asks to solve, optimise, debug or analyse something: frame the problem, pin down inputs, limits and promises, set a complexity target, write the brute force, find the lever, design and prove it, implement, test the edge cases and compare approaches. Every step has an output to write down and a guard to pass before moving on."
+journey: true
 step_helpers: {"2": ["Complexity Targets"], "4": ["Signals to Techniques", "When Stuck"], "8": ["Edge Case Checklist"], "9": ["Solution Note Template"]}
 categories: ["skills"]
 tags: ["skill", "problem-solving", "dsa", "algorithms", "debugging"]
@@ -160,34 +161,49 @@ Work through the steps in order. Each one ends with a check before you move on.
 
 ## Complexity Targets
 
-Rule of thumb: about 10^8 simple operations per second.
+Type how big your input can get, and the row for that size shows the running time you can afford. As a rough guide, a computer does about 10^8 simple steps per second.
 
-| Limit on n | Target |
-|---|---|
-| up to 10 to 12 | `O(n!)`, permutations |
-| up to 20 to 25 | `O(2^n)`, subsets, bitmask |
-| up to 500 | `O(n^3)` |
-| up to 5,000 | `O(n^2)` |
-| up to 10^5 to 10^6 | `O(n log n)` or `O(n)` |
-| 10^9 or more | `O(log n)` or `O(1)`, usually a formula or binary search |
+```ek-lookup
+title: What running time can I afford?
+label: How big can n get?
+placeholder: for example 100000 or 10^5
+hint: Type a number to see which row it falls in.
+headers: ["Limit on n", "Target running time"]
+rows:
+  - {limit: "up to 12", max: 12, answer: "O(n!)", note: "permutations"}
+  - {limit: "up to 25", max: 25, answer: "O(2^n)", note: "subsets, bitmask"}
+  - {limit: "up to 500", max: 500, answer: "O(n^3)"}
+  - {limit: "up to 5,000", max: 5000, answer: "O(n^2)"}
+  - {limit: "up to 10^6", max: 1000000, answer: "O(n log n) or O(n)"}
+  - {limit: "up to 10^8", max: 100000000, answer: "O(n)", note: "one simple pass, nothing heavier"}
+above: {answer: "O(log n) or O(1)", note: "usually a formula or a binary search"}
+aboveLabel: "More than 10^8"
+```
 
 ## Signals to Techniques
 
-| Signal in the problem | Try |
-|---|---|
-| Same subproblem solved again and again | Memoisation, dynamic programming |
-| Order matters or helps | Sort first |
-| Need fast "have I seen this" | Hash set or map |
-| Sum or count over ranges | Prefix sums, difference array |
-| Pairs in a sorted or two-ended structure | Two pointers |
-| Contiguous subarray with a condition | Sliding window |
-| Answer is monotone (feasible, then never) | Binary search on the answer |
-| Locally best choice seems safe | Greedy, then check the exchange argument |
-| Links, dependencies, reachability | Graph model: BFS, DFS, topological sort, union-find |
-| Nested or hierarchical structure | Tree, recursion, stack |
-| Small n with choices | Backtracking, bitmask |
-| Always need the min or max so far | Heap, monotonic stack or queue |
-| Problem splits into independent halves | Divide and conquer |
+Tick what you notice about the problem. The techniques that fit best appear first.
+
+```ek-finder
+title: What do you notice?
+legend: Tick everything that applies.
+empty: Suggestions appear here once you tick something.
+resultTitle: "Try these, best match first:"
+signals:
+  - {label: "The same smaller problem comes up again and again", try: ["Memoisation", "Dynamic programming"]}
+  - {label: "The order of the items matters or could help", try: ["Sort first"]}
+  - {label: "I keep asking \"have I seen this before?\"", try: ["Hash set or map"]}
+  - {label: "I need sums or counts over ranges", try: ["Prefix sums", "Difference array"]}
+  - {label: "I am looking for pairs in sorted data", try: ["Two pointers"]}
+  - {label: "I am looking at a run of items that must meet a condition", try: ["Sliding window"]}
+  - {label: "The answer is feasible up to a point and never after", try: ["Binary search on the answer"]}
+  - {label: "The locally best choice seems safe", try: ["Greedy, then check the exchange argument"]}
+  - {label: "There are links, dependencies or reachability", try: ["Graph model", "BFS or DFS", "Topological sort", "Union-find"]}
+  - {label: "The structure is nested or hierarchical", try: ["Tree", "Recursion", "Stack"]}
+  - {label: "n is small and there are choices to make", try: ["Backtracking", "Bitmask"]}
+  - {label: "I always need the smallest or largest so far", try: ["Heap", "Monotonic stack or queue"]}
+  - {label: "The problem splits into independent halves", try: ["Divide and conquer"]}
+```
 
 ## When Stuck
 

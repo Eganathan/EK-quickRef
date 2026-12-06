@@ -5,6 +5,7 @@ date: 2026-12-06T00:00:00Z
 draft: false
 description: "How to write a technical article readers can follow: reader first, right order, checked facts, easy for agents."
 skill_description: "Plan, write and review a technical article, tutorial, how-to guide, reference page or README so a newcomer can follow it and an AI agent can use it. Use when the user asks to write, rewrite or review documentation, or says a page is hard to follow: name the reader and the goal, choose one page type, gather and verify real material with sources, outline in reader order so nothing is used before it is introduced, write the opening, body and a worked example, make it easy for agents, connect it to related articles, verify everything, then read it as a stranger and list every point where the reader gets lost. Every step has an output to write down and a guard to pass before moving on."
+journey: true
 key_steps: [3, 10]
 step_helpers: {"1": ["Page Types"], "2": ["Source Note Template"], "4": ["Opening Template"], "5": ["Plain Writing Rules"], "7": ["Agent-Friendly Checklist"], "8": ["Connection Checklist"], "10": ["Junction Check"]}
 categories: ["skills"]
