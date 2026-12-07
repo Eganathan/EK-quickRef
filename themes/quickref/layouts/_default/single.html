@@ -11,13 +11,11 @@
       <button type="button" class="ek-btn" data-copy-link title="Copy the link to this page as a skill file">Copy link</button>
       <a class="ek-btn" href="{{ .RelPermalink }}" download="{{ $name }}.md" title="Download as a skill file; save it as .claude/skills/{{ $name }}/SKILL.md">Download</a>
       <a class="ek-btn" href="https://raw.githubusercontent.com/Eganathan/{{ $.Site.Params.repository }}/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
-      <a class="ek-btn" href="https://github.com/Eganathan/{{ $.Site.Params.repository }}/edit/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="Suggest a change to this page on GitHub">Edit ↗</a>
     </div>
     {{ else }}
     <div class="article-actions" role="group" aria-label="Page actions">
       {{ with .OutputFormats.Get "markdown" }}<a class="ek-btn" href="{{ .RelPermalink }}" download="{{ $name }}.md" title="Download this page as Markdown">Markdown</a>{{ end }}
       <a class="ek-btn" href="https://raw.githubusercontent.com/Eganathan/{{ $.Site.Params.repository }}/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
-      <a class="ek-btn" href="https://github.com/Eganathan/{{ $.Site.Params.repository }}/edit/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="Suggest a change to this page on GitHub">Edit ↗</a>
     </div>
     {{ end }}
     <p class="eyebrow">{{ if $isSkill }}Skill{{ else if $isRef }}Trove{{ with .Params.refkind }} · {{ . | humanize }}{{ end }}{{ else }}Cheatsheet · {{ .Params.group | default (index (dict "ai" "AI" "programming" "Languages" "tools" "Command-line tools" "platforms" "Platforms and bots" "math" "Mathematics") .Section) | default (.Section | title) }}{{ end }}</p><h1>{{ .Title }}</h1><p class="description">{{ .Description }}</p><div class="tag-list">{{ range .Params.tags }}<a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</div>
