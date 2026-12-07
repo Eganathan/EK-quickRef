@@ -65,27 +65,11 @@
 (() => {
   const group = document.querySelector('[data-article-actions]');
   const button = group?.querySelector('[data-copy-link]');
-  if (!button) return;
-  const label = button.textContent;
-  button.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(new URL(group.dataset.path, window.location.href).href);
-      button.textContent = 'Copied ✓';
-    } catch (error) {
-      button.textContent = 'Copy failed';
-    }
-    setTimeout(() => { button.textContent = label; }, 2200);
-  });
+  button?.addEventListener('click', () => window.ekCopy(new URL(group.dataset.path, window.location.href).href, { button, done: 'Link to the skill file copied' }));
 })();
 
-
 // "Copy command": the install one-liner of a skill.
-document.querySelector('[data-copy-install]')?.addEventListener('click', async event => {
-  const button = event.currentTarget;
-  try { await navigator.clipboard.writeText(document.querySelector('[data-install-command]').textContent); button.textContent = 'Copied ✓'; }
-  catch { button.textContent = 'Copy failed'; }
-  setTimeout(() => { button.textContent = 'Copy command'; }, 2200);
-});
+document.querySelector('[data-copy-install]')?.addEventListener('click', event => window.ekCopy(document.querySelector('[data-install-command]').textContent, { button: event.currentTarget, done: 'Install command copied' }));
 
 // Trove embeds: the video is loaded from YouTube only when the reader presses play.
 document.addEventListener('click', event => {
