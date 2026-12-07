@@ -52,15 +52,7 @@ You don't have to begin at step 0. Find the row that sounds like you, and it poi
 
 The first three steps set things up. Steps 3 to 8 are a loop: if the answer is wrong or too slow, you go round again. Step 9 is the way out.
 
-```text
-0 Frame -> 1 Understand -> 2 Classify
-                              |
-              +--------------> 3 Brute force -> 4 Find the lever -> 5 Design
-              |                                                        |
-              +-- not right, or too slow? -- 8 Verify <- 7 Implement <- 6 Prove
-                                              |
-                                              +--> 9 Compare (when it holds)
-```
+The steps, in order: 0 Frame, 1 Understand, 2 Classify, 3 Brute force, 4 Find the lever, 5 Design, 6 Prove, 7 Implement, 8 Verify, 9 Compare. If the answer is not right or too slow after step 8, go back to step 3. Step 9 comes only when it holds.
 
 ## The Steps
 

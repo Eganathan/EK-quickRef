@@ -239,6 +239,9 @@ Content shown: the Now in Android series (developer.android.com/series/now-in-an
 
 ## See Also
 
+- [Maestro](/tools/maestro/) - YAML commands, selectors, state property assertions, and CLI flags
+- [Android Testing with Maestro](/platforms/android-testing/) - Maestro setup, emulators, flows, and Android debugging
+- [Android Testing (Skill)](/skills/android-testing/) - Step-by-step emulator test runbook
 - [Kotlin Programming](/programming/kotlin)
 - [ADB Tools](/tools/adb)
 - [Android CLI documentation](https://developer.android.com/tools/agents/android-cli)

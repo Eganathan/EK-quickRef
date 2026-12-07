@@ -24,14 +24,7 @@ Every step has three parts:
 - **Output**: what to write down.
 - **Guard**: a check. If it fails, don't go on. Go back to the step it names.
 
-Here are the steps at a glance.
-
-```text
-0 Frame -> 1 Requirements -> 2 Constraints and reach -> 3 Actors and data -> 4 Capacity
-       -> 5 Options and shape -> 6 State and contracts -> 7 Failure modes
-       -> 8 Security -> 9 Operate -> 10 Decide and record
-   ^---------------- guard fails or new fact: back to the step it names ----------------|
-```
+The steps, in order: 0 Frame, 1 Requirements, 2 Constraints and reach, 3 Actors and data, 4 Capacity, 5 Options and shape, 6 State and contracts, 7 Failure modes, 8 Security, 9 Operate, 10 Decide and record. When a guard fails or you learn a new fact, go back to the step it names.
 
 Two steps are where designs most often go wrong: **Constraints and reach** (can the parts really talk to each other?) and **Failure modes** (what happens when something goes wrong?).
 

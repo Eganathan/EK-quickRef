@@ -29,13 +29,14 @@
   {{- /* A video or playlist on YouTube. Nothing is loaded from YouTube until the reader presses play (privacy-enhanced domain). */ -}}
   {{ $embed := "" }}{{ with .Params.video }}{{ $embed = printf "https://www.youtube-nocookie.com/embed/%s?rel=0&autoplay=1" (. | urlquery) }}{{ with $.Params.start }}{{ $embed = printf "%s&start=%d" $embed (int .) }}{{ end }}{{ end }}{{ with .Params.playlist }}{{ $embed = printf "https://www.youtube-nocookie.com/embed/videoseries?list=%s&rel=0&autoplay=1" (. | urlquery) }}{{ end }}
   {{ if and $isRef $embed }}<div class="embed" data-embed="{{ $embed }}" data-title="{{ .Title }}"><button type="button" class="ek-btn ek-btn-primary" data-load-embed>▶ Play here</button><p class="embed-note">Loads YouTube only when you press play.</p></div>{{ end }}
+  {{- /* The tool embed is the second thing on the page, not the first: after the first section (before the second heading), or at the end when a page has fewer headings. */ -}}
+  {{ $embedHTML := "" }}
   {{ with .Params.tool_embed }}
-  <section class="tool-embed" aria-label="{{ $.Params.tool_embed_title | default "Walk through it" }}">
-    <div class="tool-embed-head"><strong>{{ $.Params.tool_embed_title | default "Walk through it" }}</strong><a class="ek-btn ek-btn-sm" href="{{ . | replaceRE "&mode=present$" "" }}" target="_blank" rel="noopener">Open in Tools ↗</a></div>
-    <iframe src="{{ . }}" title="{{ $.Params.tool_embed_title | default "Walk through it" }}" loading="lazy"></iframe>
-  </section>
+  {{ $title := $.Params.tool_embed_title | default "Walk through it" }}
+  {{ $embedHTML = printf `<section class="tool-embed" aria-label="%[1]s"><div class="tool-embed-head"><strong>%[1]s</strong><a class="ek-btn ek-btn-sm" href="%[2]s" target="_blank" rel="noopener">Open in Tools ↗</a></div><iframe src="%[3]s" title="%[1]s" loading="lazy"></iframe></section>` ($title | htmlEscape) (. | replaceRE "&mode=present$" "" | htmlEscape) (. | htmlEscape) | safeHTML }}
   {{ end }}
-  {{ .Content }}
+  {{ $h2 := "<h2" | safeHTML }}{{ $parts := split .Content "<h2" }}
+  {{ if and $embedHTML (gt (len $parts) 2) }}{{ index $parts 0 | safeHTML }}{{ $h2 }}{{ index $parts 1 | safeHTML }}{{ $embedHTML }}{{ range after 2 $parts }}{{ $h2 }}{{ . | safeHTML }}{{ end }}{{ else }}{{ .Content }}{{ $embedHTML }}{{ end }}
   {{ if $isSkill }}{{ with .OutputFormats.Get "skill" }}
   <details class="skill-install">
     <summary>Use this skill with an AI agent</summary>

@@ -24,13 +24,7 @@ Every step has three parts:
 - **Output**: what you have afterwards.
 - **Guard**: a check. If it fails, do not go on. Go back to the step it names.
 
-Here are the steps at a glance:
-
-```text
-0 Orient -> 1 Find or add the item -> 2 Start it -> 3 Work and note -> 4 Finish it
-       -> 5 Confirm it -> 6 Save repeated work -> 7 When something is refused or stuck
-   ^------------- a guard fails: go back to the step it names -------------|
-```
+The steps, in order: 0 Orient, 1 Find or add the item, 2 Start it, 3 Work and note, 4 Finish it, 5 Confirm it, 6 Save repeated work, 7 When something is refused or stuck. When a guard fails or you learn a new fact, go back to the step it names.
 
 ## Before You Begin
 

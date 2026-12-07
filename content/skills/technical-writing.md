@@ -32,13 +32,7 @@ Every step has three parts:
 - **Output**: what to write down.
 - **Guard**: a check. If it fails, don't go on. Go back to the step it names.
 
-Here are the steps at a glance:
-
-```text
-0 Reader and goal -> 1 Page type -> 2 Gather and verify -> 3 Order -> 4 Opening -> 5 Body
-       -> 6 Example and checks -> 7 Ease for agents -> 8 Connections -> 9 Verify -> 10 Stranger pass
-   ^---------------- guard fails or new fact: back to the step it names ----------------|
-```
+The steps, in order: 0 Reader and goal, 1 Page type, 2 Gather and verify, 3 Order, 4 Opening, 5 Body, 6 Example and checks, 7 Ease for agents, 8 Connections, 9 Verify, 10 Stranger pass. When a guard fails or you learn a new fact, go back to the step it names.
 
 Got a draft already? Use the checklist below. About to write? Start at step 0.
 
