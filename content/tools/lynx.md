@@ -38,7 +38,7 @@ lynx https://example.com
 # Open a local HTML file
 lynx page.html
 
-# Open with no starting page, then press g to type an address
+# Open your start page (set by lynx.cfg or -homepage), then press g to type an address
 lynx
 ```
 
@@ -146,8 +146,47 @@ lynx -source https://example.com > page.html
 lynx -dump -nolist https://example.com | less
 lynx -dump -nolist https://example.com | grep -i "keyword"
 
+# Show the links inline with the text instead of a list at the end
+lynx -dump -list_inline https://example.com
+
 # Read HTML from standard input
 curl -s https://example.com | lynx -dump -stdin -force_html -nolist
+```
+
+## Get the Links
+
+```bash
+# Only the numbered list of links, without the page text
+lynx -dump -listonly https://example.com
+
+# The same without repeated links
+lynx -dump -listonly -unique_urls https://example.com
+
+# Just the addresses, one per line
+lynx -dump -listonly -unique_urls https://example.com | awk '/^ *[0-9]+\./ {print $2}'
+```
+
+## Headers and Status
+
+```bash
+# The response headers; the first line is the status
+lynx -dump -mime_header https://example.com | sed '/^[[:space:]]*$/q'
+
+# A HEAD request: add -dump, or Lynx opens its screen and waits for keys
+lynx -dump -head http://example.com
+```
+
+## Search, Forms and Scripts
+
+```bash
+# Search the web from the terminal (DuckDuckGo Lite works in Lynx)
+lynx "https://lite.duckduckgo.com/lite/?q=text+browser"
+
+# Send a form: the data comes from standard input and ends with a line that starts with ---
+printf 'q=lynx&lang=en\n---\n' | lynx -dump -nolist -post_data https://httpbin.org/post
+
+# Send a different User-Agent
+lynx -dump -nolist -useragent="Lynx/2.9.3 my-test" https://httpbin.org/user-agent
 ```
 
 ## Command-Line Options
@@ -158,6 +197,7 @@ curl -s https://example.com | lynx -dump -stdin -force_html -nolist
 - `-vikeys` - Use vi-style movement keys
 - `-number_links` - Number every link
 - `-number_fields` - Number form fields as well as links
+- `-display_charset=NAME` - Character set for the screen, for example `utf-8`
 - `-width=NUMBER` - Columns for formatting a dump (default 80)
 - `-justify` - Justify the text
 - `-nomargins` - No left and right margins in the default style
@@ -177,8 +217,11 @@ curl -s https://example.com | lynx -dump -stdin -force_html -nolist
 - `-dump` - Print the formatted page and exit
 - `-source` - Print the HTML source and exit
 - `-nolist` - No list of links at the end of a dump
-- `-head` - Send a HEAD request and show the MIME headers
-- `-mime_header` - Include the headers and force a source dump
+- `-listonly` - With `-dump`, only the list of links
+- `-list_inline` - With `-dump`, show links inline with the text
+- `-unique_urls` - With `-listonly`, leave out repeated links
+- `-head` - Send a HEAD request (use it with `-dump`)
+- `-mime_header` - Print the response headers, then the source
 - `-stdin` - Read the page from standard input
 - `-force_html` - Treat the first document as HTML
 - `-post_data` - Read form data from standard input (ends at a line starting with `---`) and POST it
@@ -205,6 +248,8 @@ curl -s https://example.com | lynx -dump -stdin -force_html -nolist
 | Cookie prompts on every page | Lynx asks before accepting cookies | Use `-accept_all_cookies` for the session |
 | Dump lines wrap in the wrong place | The default width is 80 columns | Use `-width=NUMBER` |
 | A script prints the link list too | `-dump` adds the list of links | Add `-nolist` |
+| Strange characters such as `�` instead of `·` or quotes | Lynx is not using UTF-8 for the screen | Start with `-display_charset=utf-8`, or set the display character set in `o` |
+| `lynx -head URL` seems to hang | `-head` only sets the request type; Lynx still opens its screen | Add `-dump`: `lynx -dump -head URL` |
 | The page text is the HTML source | You pressed `\` | Press `\` again |
 | Keys behave oddly | A terminal or multiplexer is capturing them | Press `k` to see the key mappings, or use `-vikeys` |
 
@@ -215,7 +260,8 @@ curl -s https://example.com | lynx -dump -stdin -force_html -nolist
 | Open a page | `lynx URL` |
 | Page as text | `lynx -dump -nolist URL` |
 | HTML source | `lynx -source URL` |
-| Headers only | `lynx -head URL` |
+| Headers | `lynx -dump -mime_header URL` |
+| Links only | `lynx -dump -listonly -unique_urls URL` |
 | Numbered links | `lynx -number_links URL` |
 | Follow, back | Right arrow or Enter, Left arrow |
 | Go to an address | `g` |
