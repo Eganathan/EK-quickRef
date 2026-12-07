@@ -1,0 +1,41 @@
+{{- /* llms.txt: a plain-text index of QuickRef for AI agents. Every link goes to the page's Markdown copy where there is one. */ -}}
+# {{ .Site.Title }} (qref.eknath.dev)
+
+> {{ .Site.Params.description }}
+
+QuickRef has three areas. **Cheatsheets** are short refreshers (commands and syntax). **Skills** are step-by-step procedures; each is also a SKILL.md file an agent can use. The **Trove** is a shelf of other people's work worth coming back to, each entry with the reason it is there.
+
+Every page is also served as Markdown: add `index.md` to its address. The links below already point to the Markdown copies.
+{{ define "pages" }}
+{{- range .pages }}
+{{- $md := .OutputFormats.Get "markdown" }}
+- [{{ .Title }}]({{ if $md }}{{ $md.Permalink }}{{ else }}{{ .Permalink }}{{ end }}): {{ .Description | plainify | truncate 160 }}
+{{- end }}
+{{- end }}
+## Cheatsheets: languages
+{{ template "pages" (dict "pages" (where .Site.RegularPages "Section" "programming").ByTitle) }}
+
+## Cheatsheets: command-line tools
+{{ template "pages" (dict "pages" (where .Site.RegularPages "Section" "tools").ByTitle) }}
+
+## Cheatsheets: platforms and bots
+{{ template "pages" (dict "pages" (where .Site.RegularPages "Section" "platforms").ByTitle) }}
+
+## Cheatsheets: AI
+{{ template "pages" (dict "pages" (where .Site.RegularPages "Section" "ai").ByTitle) }}
+
+## Cheatsheets: mathematics
+{{ template "pages" (dict "pages" (where .Site.RegularPages "Section" "math").ByTitle) }}
+
+## Skills
+
+Each skill is a page and a SKILL.md: add `skill.md` to the skill's address (for example `{{ "skills/working-with-keel/skill.md" | absURL }}`).
+{{ template "pages" (dict "pages" (where .Site.RegularPages "Section" "skills").ByTitle) }}
+
+## Trove
+{{ template "pages" (dict "pages" (where .Site.RegularPages "Section" "trove").ByTitle) }}
+
+## Optional
+
+- [Site index as JSON]({{ "index.json" | absURL }}): every page with its title, description and tags
+- [RSS feed]({{ "index.xml" | absURL }})

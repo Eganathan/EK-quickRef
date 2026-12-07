@@ -43,6 +43,7 @@
 
 <div data-area-panel="cheatsheets" data-title="{{ $page.Site.Params.homeTitle }}"{{ if ne $active "cheatsheets" }} hidden{{ end }}>
 {{ partial "library.html" (dict
+  "headingTag" (cond (eq $active "cheatsheets") "h1" "h2")
   "eyebrow" "The developer's cheatsheet shelf"
   "headline" "Less searching.<br><span class=\"gradient-text\">More building.</span>"
   "description" "A quick way to refresh what you know about Docker, Go, C or anything else you use. Short, scannable and always one lookup away."
@@ -56,6 +57,7 @@
 
 <div data-area-panel="skills" data-title="Skills · {{ $page.Site.Title }} · Eknath"{{ if ne $active "skills" }} hidden{{ end }}>
 {{ partial "library.html" (dict
+  "headingTag" (cond (eq $active "skills") "h1" "h2")
   "eyebrow" "The developer's skill shelf"
   "headline" "Run the steps.<br><span class=\"gradient-text\">Skip nothing.</span>"
   "description" "Procedures you run, not facts you look up. Each skill is a short sequence of steps with an output and a check at every step, and each one is a file your agent can use."
@@ -70,6 +72,7 @@
 
 <div data-area-panel="trove" data-title="Trove · {{ $page.Site.Title }} · Eknath"{{ if ne $active "trove" }} hidden{{ end }}>
 {{ partial "library.html" (dict
+  "headingTag" (cond (eq $active "trove") "h1" "h2")
   "eyebrow" "Worth coming back to"
   "headline" "Good things,<br><span class=\"gradient-text\">kept in one place.</span>"
   "description" "Talks, playlists, fonts, palettes and tools from other people, saved because they were useful. Each one says why."

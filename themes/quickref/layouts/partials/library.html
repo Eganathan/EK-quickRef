@@ -4,7 +4,8 @@
        railNote (dict: title, text, link, href), groups (slice of dict: id, title, pages). */ -}}
 <section class="hero">
   <p class="eyebrow">{{ .eyebrow }}</p>
-  <h1>{{ .headline | safeHTML }}</h1>
+  {{- /* One h1 per page: the area that is showing uses h1; the other areas on the home page use h2 so a search engine sees a single main heading. */ -}}
+  {{ if eq (.headingTag | default "h1") "h1" }}<h1 class="hero-title">{{ .headline | safeHTML }}</h1>{{ else }}<h2 class="hero-title">{{ .headline | safeHTML }}</h2>{{ end }}
   <p class="hero-description">{{ .description }}</p>
   <p class="hero-meta">{{ range .meta }}<span>{{ . }}</span>{{ end }}</p>
 </section>

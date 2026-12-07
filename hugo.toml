@@ -25,7 +25,7 @@ theme = "quickref"
   tag = "tags"
 
 [outputs]
-  home = ["HTML", "RSS", "JSON", "RECENT"]
+  home = ["HTML", "RSS", "JSON", "RECENT", "LLMS"]
   section = ["HTML", "RSS"]
   page = ["HTML", "Markdown"]
 
@@ -41,6 +41,12 @@ theme = "quickref"
 [outputFormats.Skill]
   mediaType = "text/markdown"
   baseName = "SKILL"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
   isPlainText = true
   notAlternative = true
 
