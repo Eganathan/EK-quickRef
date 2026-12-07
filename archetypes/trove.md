@@ -6,6 +6,7 @@ draft: false
 refkind: "talk"   # channel, talk, video, playlist, article, tool, font, palette or collection
 link: "https://"
 # video: ""      # a YouTube video id, to play it on the page
+# start: 0       # seconds to start the video at
 # cta: ""        # an optional second link, shown as the main button
 # cta_label: ""  # its label, for example "Read the guide"
 # playlist: ""   # or a YouTube playlist id

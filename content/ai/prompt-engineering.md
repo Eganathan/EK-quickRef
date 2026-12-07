@@ -494,6 +494,7 @@ Solution: Request citations, use chain-of-thought reasoning
 ## See Also
 
 - [Managing AI Agents with AGENT.MD](/ai/managing-ai-agents)
+- [Working with AI: 7 Durable Skills](/ai/working-with-ai/) - Habits that outlast any one tool
 - [OpenAI Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)
 - [Anthropic Prompt Engineering](https://docs.anthropic.com/claude/docs/prompt-engineering)
 - [Google AI Prompt Design](https://ai.google.dev/docs/prompt_best_practices)

@@ -27,7 +27,7 @@
     {{ with .Params.cta }}<a class="ek-btn ek-btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.cta_label | default "Read more" }} ↗</a> {{ end }}<a class="ek-btn{{ if not .Params.cta }} ek-btn-primary{{ end }}" href="{{ .Params.link }}" target="_blank" rel="noopener noreferrer">Open {{ (urls.Parse .Params.link).Host }} ↗</a>
   </aside>{{ end }}
   {{- /* A video or playlist on YouTube. Nothing is loaded from YouTube until the reader presses play (privacy-enhanced domain). */ -}}
-  {{ $embed := "" }}{{ with .Params.video }}{{ $embed = printf "https://www.youtube-nocookie.com/embed/%s?rel=0&autoplay=1" (. | urlquery) }}{{ end }}{{ with .Params.playlist }}{{ $embed = printf "https://www.youtube-nocookie.com/embed/videoseries?list=%s&rel=0&autoplay=1" (. | urlquery) }}{{ end }}
+  {{ $embed := "" }}{{ with .Params.video }}{{ $embed = printf "https://www.youtube-nocookie.com/embed/%s?rel=0&autoplay=1" (. | urlquery) }}{{ with $.Params.start }}{{ $embed = printf "%s&start=%d" $embed (int .) }}{{ end }}{{ end }}{{ with .Params.playlist }}{{ $embed = printf "https://www.youtube-nocookie.com/embed/videoseries?list=%s&rel=0&autoplay=1" (. | urlquery) }}{{ end }}
   {{ if and $isRef $embed }}<div class="embed" data-embed="{{ $embed }}" data-title="{{ .Title }}"><button type="button" class="ek-btn ek-btn-primary" data-load-embed>▶ Play here</button><p class="embed-note">Loads YouTube only when you press play.</p></div>{{ end }}
   {{ .Content }}
   {{ if $isSkill }}{{ with .OutputFormats.Get "skill" }}
