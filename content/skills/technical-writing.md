@@ -8,6 +8,8 @@ description: "How to write a technical article readers can follow: reader first,
 skill_description: "Plan, write and review a technical article, tutorial, how-to guide, reference page or README so a newcomer can follow it and an AI agent can use it. Use when the user asks to write, rewrite or review documentation, or says a page is hard to follow: name the reader and the goal, choose one page type, gather and verify real material with sources, outline in reader order so nothing is used before it is introduced, write the opening, body and a worked example, make it easy for agents, connect it to related articles, verify everything, then read it as a stranger and list every point where the reader gets lost. Every step has an output to write down and a guard to pass before moving on."
 categories: ["skills"]
 tags: ["skill", "writing", "documentation", "technical-writing", "agents", "review"]
+tool_embed: "https://tools.eknath.dev/tools/journey/#preset=technical-writing&mode=present"
+tool_embed_title: "Walk through Writing a Technical Article, one step at a time"
 ---
 
 ## Overview

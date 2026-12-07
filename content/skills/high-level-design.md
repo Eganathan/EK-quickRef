@@ -8,6 +8,8 @@ description: "How to design an automation, integration or small system before yo
 skill_description: "Design an automation flow, an integration between tools, a data pipeline or a small system at a high level before building it. Use when the user asks how to design, architect or plan such a thing, or to compare approaches: state requirements with numbers, prove who can call whom, estimate capacity, shape the flow, define states and idempotent contracts, walk the failure modes, security and operations, and record the decision. Every step has an output to write down and a guard to pass before moving on."
 categories: ["skills"]
 tags: ["skill", "hld", "architecture", "automation", "integration", "design"]
+tool_embed: "https://tools.eknath.dev/tools/journey/#preset=hld&mode=present"
+tool_embed_title: "Walk through High-Level Design, one step at a time"
 ---
 
 ## Overview

@@ -8,6 +8,8 @@ description: "A 10-step method for solving algorithm questions, bugs and slow co
 skill_description: "Run a fixed ten-step process for any problem that must be solved correctly: algorithm and data-structure questions, designing a solution, a bug that resists, or a vague request to make something faster. Use when the user asks to solve, optimise, debug or analyse something: frame the problem, pin down inputs, limits and promises, set a complexity target, write the brute force, find the lever, design and prove it, implement, test the edge cases and compare approaches. Every step has an output to write down and a guard to pass before moving on."
 categories: ["skills"]
 tags: ["skill", "problem-solving", "dsa", "algorithms", "debugging"]
+tool_embed: "https://tools.eknath.dev/tools/journey/#preset=problem-solving&mode=present"
+tool_embed_title: "Walk through Problem Solving, one step at a time"
 ---
 
 ## Overview
