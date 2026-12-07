@@ -82,6 +82,8 @@ title: "Name of the thing"
 description: "One short sentence: what it is."
 refkind: "talk"           # channel, talk, video, playlist, article, tool, font, palette or collection
 video: "D3jloL-birg"      # optional: a YouTube video id, played on the page when the reader presses play
+cta: "https://"           # optional: a second link, shown as the main button
+cta_label: "Read the guide"
 # playlist: "PL..."       # or a YouTube playlist id
 link: "https://example.com/"
 why: "One or two sentences: why it is useful. An entry without a reason does not belong."

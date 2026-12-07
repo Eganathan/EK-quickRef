@@ -26,7 +26,7 @@
   {{ if and $isRef .Params.link }}<aside class="ref-card" aria-label="About this link">
     {{ with .Params.why }}<p class="ref-why"><strong>Why it is here.</strong> {{ . }}</p>{{ end }}
     <p class="ref-meta">{{ .Params.refkind | humanize }}{{ with .Params.added }} · added {{ dateFormat "2 Jan 2006" . }}{{ end }}</p>
-    <a class="ek-btn ek-btn-primary" href="{{ .Params.link }}" target="_blank" rel="noopener noreferrer">Open {{ (urls.Parse .Params.link).Host }} ↗</a>
+    {{ with .Params.cta }}<a class="ek-btn ek-btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.cta_label | default "Read more" }} ↗</a> {{ end }}<a class="ek-btn{{ if not .Params.cta }} ek-btn-primary{{ end }}" href="{{ .Params.link }}" target="_blank" rel="noopener noreferrer">Open {{ (urls.Parse .Params.link).Host }} ↗</a>
   </aside>{{ end }}
   {{- /* A video or playlist on YouTube. Nothing is loaded from YouTube until the reader presses play (privacy-enhanced domain). */ -}}
   {{ $embed := "" }}{{ with .Params.video }}{{ $embed = printf "https://www.youtube-nocookie.com/embed/%s?rel=0&autoplay=1" (. | urlquery) }}{{ end }}{{ with .Params.playlist }}{{ $embed = printf "https://www.youtube-nocookie.com/embed/videoseries?list=%s&rel=0&autoplay=1" (. | urlquery) }}{{ end }}
