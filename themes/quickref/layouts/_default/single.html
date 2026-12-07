@@ -33,7 +33,7 @@
   {{ $embedHTML := "" }}
   {{ with .Params.tool_embed }}
   {{ $title := $.Params.tool_embed_title | default "Walk through it" }}
-  {{ $embedHTML = printf `<section class="tool-embed" aria-label="%[1]s"><div class="tool-embed-head"><strong>%[1]s</strong><a class="ek-btn ek-btn-sm" href="%[2]s" target="_blank" rel="noopener">Open in Tools ↗</a></div><iframe src="%[3]s" title="%[1]s" loading="lazy"></iframe></section>` ($title | htmlEscape) (. | replaceRE "&mode=present$" "" | htmlEscape) (. | htmlEscape) | safeHTML }}
+  {{ $embedHTML = partial "ek-tool-embed.html" (dict "url" . "title" $title "height" 560) }}
   {{ end }}
   {{ $h2 := "<h2" | safeHTML }}{{ $parts := split .Content "<h2" }}
   {{ if and $embedHTML (gt (len $parts) 2) }}{{ index $parts 0 | safeHTML }}{{ $h2 }}{{ index $parts 1 | safeHTML }}{{ $embedHTML }}{{ range after 2 $parts }}{{ $h2 }}{{ . | safeHTML }}{{ end }}{{ else }}{{ .Content }}{{ $embedHTML }}{{ end }}

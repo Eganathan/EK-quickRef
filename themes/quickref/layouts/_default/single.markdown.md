@@ -7,7 +7,7 @@
 
 {{ with $.Params.why }}Why it is here: {{ . }}
 
-{{ end }}{{ end }}{{ .RawContent }}
+{{ end }}{{ end }}{{ .RawContent | replaceRE `\{\{<\s*tool\s+([^>]*?)\s*>\}\}` "> Interactive tool (on the web page): $1" | replaceRE `\{\{<\s*/tool\s*>\}\}` "" }}
 
 ---
 Source: {{ .Permalink }}
