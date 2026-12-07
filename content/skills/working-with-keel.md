@@ -48,6 +48,7 @@ The steps, in order: 0 Orient, 1 Find or add the item, 2 Start it, 3 Work and no
 
 - Read the briefing: `keel briefing` (add `--project <name>` to focus). A session hook may already have loaded it.
 - If this is your first time here, read `keel agent-guide` once: it lists the collections, states and commands of this workspace.
+- Not sure which Keel tool does something? Call `find_tool` with the task in plain words ("confirm that work is live"): it returns the best three to five tools and saved actions with their arguments.
 
 **Output:** you can say what is in progress, what is waiting, and anything the briefing says needs a decision.
 **Guard:** do not start work before you have read the briefing. If a setup or health line asks for a decision, tell the user before going on.
@@ -120,6 +121,7 @@ The steps, in order: 0 Orient, 1 Find or add the item, 2 Start it, 3 Work and no
 - Read the refusal: it names the rule and what is allowed instead.
 - No Keel tools in the session? Claude Code may be waiting for the user to approve the server: ask them to run `/mcp`. Meanwhile use the `keel` command.
 - Check the workspace: `keel doctor`. See what Keel recorded about itself: `keel log --level warn`.
+- Docs missing or stale? `keel docs` lists them with the prompt to refresh them. Permission prompts in the way? `keel permissions` lists the exact rules Keel's features need; only the user can allow them.
 
 **Output:** the cause, or a clear report of what you tried.
 **Guard:** do not edit `.keel/` by hand to get past a refusal. If you cannot fix it, stop and report where and why.

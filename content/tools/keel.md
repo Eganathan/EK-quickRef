@@ -36,6 +36,9 @@ cd your-project
 keel init --preset tracker          # todos, RCAs, releases, changelog, projects, docs
 keel init --preset command-center   # also Now (work by stage) and a changelog with statuses
 keel setup                          # what is left to set up, and how agents treat it
+keel setup --guided                 # the questions that are yours (Telegram, permission rules), once, at a terminal
+keel permissions                    # the permission rules Keel's features need, and where each stands (add: allow them)
+keel docs                           # missing and stale docs, with the prompt to refresh them
 keel init-agent --write all         # AGENTS.md block and skills for agents (--write hooks | mcp as well)
 keel doctor                         # check the workspace files; --fix repairs safely, --undo reverts
 ```
@@ -109,6 +112,10 @@ keel extensions status                # what is connected, what happens after a 
 keel extensions set telegram --detail full --listen-minutes 30   # ping with Claude's reply; how long a stop waits for you
 keel extensions set telegram --listen-when always                # test at your desk: waits after every stop, for one hour only
 keel extensions set telegram --permissions on                    # Allow / Deny buttons for permission prompts while you are away
+keel extensions set telegram --midturn off --progress off        # messages while Claude works (default on) and the progress message (default on)
+keel extensions set telegram --awake-minutes 10                  # hold the Mac awake while a reply is awaited (macOS; 0 = never)
+keel extensions link telegram         # a topic per project: prints a one-time code, you send /link CODE in a group with Topics on
+keel extensions unlink telegram       # back to one private chat
 keel extensions off telegram --here   # mute this project (on --here undoes it)
 keel extensions pause                 # stop everything on this machine (resume undoes it)
 keel extensions disable-others telegram   # optional: switch off another tool's Telegram hooks (backup kept)
@@ -123,8 +130,19 @@ From the phone, Keel takes only what is meant for it: a reply to one of its mess
 |---|---|
 | a reply to a ping | goes to that project's session as its next instruction |
 | `@hub do the docs` | goes to the project `hub` |
-| `/status`, `/todos`, `/help`, `/keep` | answered by Keel at once, without waking Claude |
+| a message in a project's topic | goes to that project, no @name (after `keel extensions link telegram`) |
+| `/stop` | halts the project that is working, at its next step |
+| `/status`, `/todos`, `/help`, `/keep`, `/projects` | answered by Keel at once, without waking Claude |
 | `/name args` | runs the project's approved action `name`, or its `.claude/commands/name.md` |
+
+## Finding the right tool
+
+```bash
+keel registry add https://tools.eknath.dev/index.json   # a list of tools published elsewhere; fetched once, on purpose
+keel registry list                    # what is remembered and when it was fetched (refresh, remove)
+```
+
+An agent calls `find_tool` with the task in plain words ("confirm that work is live") and gets the three to five best Keel tools and saved actions, plus the registry's tools as suggestions. It searches only what the server offers and never goes online.
 
 ## When something looks wrong
 
@@ -152,7 +170,10 @@ keel ui                               # the local web page
 | Confirm testing work | `keel confirm "keyword"` |
 | Run a saved script | `keel run id` |
 | Check health | `keel doctor` |
+| One-sitting setup | `keel setup --guided` |
 | Phone pings and replies | `keel extensions add telegram` |
+| A topic per project | `keel extensions link telegram` |
+| Which tool does this | `find_tool` (agents), `keel registry add URL` |
 | See what went wrong | `keel log --level warn` |
 | What an agent sees | `keel agent-guide` |
 
