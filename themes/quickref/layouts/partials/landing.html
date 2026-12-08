@@ -49,7 +49,7 @@
   "description" "A quick way to refresh what you know about Docker, Go, C or anything else you use. Short, scannable and always one lookup away."
   "meta" (slice (printf "%d cheatsheets" (len $cheatPages)) (printf "%d groups" (len $cheatGroups)) "Always a quick lookup away")
   "noun" "cheatsheets" "nounOne" "cheatsheet" "total" (len $cheatPages)
-  "placeholder" "Search cheatsheets, topics or tags…"
+  "placeholder" "Filter these cheatsheets…"
   "railLabel" "Groups" "railItems" $cheatRail
   "railNote" (dict "title" "A little less to remember." "text" "Pick a group or search for exactly what you need." "link" "Suggest an improvement ↗" "href" $repo)
   "groups" $cheatGroups) }}
@@ -63,7 +63,7 @@
   "description" "Procedures you run, not facts you look up. Each skill is a short sequence of steps with an output and a check at every step, and each one is a file your agent can use."
   "meta" (slice (printf "%d %s" (len $skillPages) (cond (eq (len $skillPages) 1) "skill" "skills")) "Steps, outputs and checks" "Copy the link into your agent")
   "noun" "skills" "nounOne" "skill" "total" (len $skillPages)
-  "placeholder" "Search skills, topics or tags…"
+  "placeholder" "Filter these skills…"
   "railLabel" "Skills"
   "railItems" (slice (dict "title" "All skills" "href" ("/skills/" | relURL) "symbol" "⇢" "count" (len $skillPages) "current" true))
   "railNote" (dict "title" "Read it, run it." "text" "Open a skill and follow its steps in order, or copy its link into your agent." "link" "Suggest a skill ↗" "href" (printf "%s/skills" $repo))
@@ -78,7 +78,7 @@
   "description" "Talks, playlists, fonts, palettes and tools from other people, saved because they were useful. Each one says why."
   "meta" (slice (printf "%d %s" (len $refPages) (cond (eq (len $refPages) 1) "entry" "entries")) "Each with a reason" "Added as they are found")
   "noun" "entries" "nounOne" "entry" "total" (len $refPages)
-  "placeholder" "Search the Trove: a name, a topic, a tag…"
+  "placeholder" "Filter the Trove…"
   "railLabel" "Kinds" "railItems" $refRail
   "railNote" (dict "title" "Found something good?" "text" "Every entry needs one sentence on why it is worth keeping." "link" "Suggest an entry ↗" "href" (printf "%s/trove" $repo))
   "groups" $refGroups
