@@ -11,7 +11,7 @@ tags: ["aliasly", "cli", "shell", "alias", "git", "productivity"]
 
 Aliasly gives long terminal commands short names. The command is `al`. Aliases can take parameters with defaults, are grouped into profiles, and can be kept in your own git repository. It runs on macOS and Linux, and works with Zsh, Bash and Fish.
 
-This page describes version 0.2.0.
+This page describes version 0.3.0.
 
 ## Installation
 
@@ -39,7 +39,34 @@ al remove gs           # delete one (asks first)
 al config              # edit in the browser; Ctrl+C stops it
 al gs                  # run an alias
 gs                     # the same, once shell integration is on
+al                     # search your aliases and run one
+al show gp feature-x   # print the command without running it
 ```
+
+## Bring in your existing aliases
+
+Import turns the aliases you already have into Aliasly ones.
+
+```bash
+al import --shell              # reads your shell config files, shows what it found, asks
+al import --shell ~/my.zsh     # a file of your choice
+al import --shell -p work      # into a profile
+```
+
+The files are only read. Aliases that change the current shell, such as `cd`, stay where they are.
+
+## For AI agents
+
+These tell an agent which aliases exist and how to use them.
+
+```bash
+al agent                       # the instructions for an agent
+al agent --write CLAUDE.md     # or AGENTS.md; writing again replaces only its block
+al list --brief                # one line per alias
+al list --json                 # every detail
+```
+
+An alias can run any command, so do not auto-approve `al *` in your agent. Approve the ones you trust.
 
 ## Parameters
 
@@ -91,6 +118,7 @@ al push                      # shows the changes, asks, then publishes
 # on another computer
 al source add git@github.com:you/aliases.git
 al sync                      # shows every new or changed command, then asks
+al sync --check              # only show what would change
 
 al source                    # which repository is set
 al source remove             # forget it; local profiles stay
@@ -100,7 +128,7 @@ Keep these limits in mind:
 
 - Only profiles are published, never your default aliases.
 - Nothing syncs by itself.
-- Deleting a profile on one computer does not delete it elsewhere.
+- Removing a profile is shared by `al push` and `al sync`, after you review it.
 - Do not put passwords or tokens in commands you push.
 
 The file format is in the [profile specification](https://github.com/Eganathan/aliasly/blob/master/docs/profile-spec.md).
@@ -131,7 +159,7 @@ The most likely problems and their fixes:
 | It does not work in a script or an AI agent's shell | Use `al gs`; the short form needs an interactive shell. |
 | A shell alias with the same name runs instead | Remove it with `unalias gs`, or rename yours. |
 | `al push` says there are changes to sync | Run `al sync` first, then push. |
-| An alias named `sync`, `use` or `update` will not run as `al <name>` | Those are Aliasly commands. Rename the alias. |
+| An alias named `sync`, `ls` or `show` runs something else as `al <name>` | Those are Aliasly commands. Type the alias name on its own. |
 
 ## Quick Reference
 
@@ -140,6 +168,9 @@ The commands you will use most:
 | Task | Command |
 |---|---|
 | Add an alias | `al add` |
+| Import shell aliases | `al import --shell` |
+| Preview a command | `al show <name>` |
+| Set up an AI agent | `al agent --write CLAUDE.md` |
 | List aliases | `al list` |
 | Edit in the browser | `al config` |
 | New profile | `al profile new work` |
