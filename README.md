@@ -24,7 +24,7 @@ Generated files are committed here so standalone Hugo builds do not require the 
 
 `.github/workflows/main.yml` builds with Hugo 0.141.0 and publishes to GitHub Pages on pushes to `master`. Review child changes before publishing. A parent Command Center push does not deploy this site.
 
-The root `css/`, `js/`, `pages/`, and structure generators are an older static prototype, outside the active Hugo theme. They are retained for reference.
+The older static prototype (root `css/`, `js/`, `pages/` and structure generators) was removed on 8 December 2026; it is in git history.
 
 Some older `public/` output is tracked. Use memory rendering for previews and a temporary `--destination` for validation builds to avoid unrelated generated diffs.
 
