@@ -90,7 +90,7 @@ document.addEventListener('click', event => {
   // Rules: "R-12." at the start of a list item becomes its address, so a rule can be cited and linked.
   let rules = 0;
   spec.querySelectorAll('li > strong:first-child').forEach(strong => {
-    const match = /^([RT])-(\d+)\.$/.exec(strong.textContent.trim());
+    const match = /^([RTP])-(\d+)\.$/.exec(strong.textContent.trim());
     if (!match) return;
     const item = strong.parentElement, link = document.createElement('a');
     const id = `${match[1]}-${match[2]}`;
