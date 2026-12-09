@@ -16,19 +16,20 @@ It is not tied to a language, a framework or a platform. It applies to a phone a
 **How to use it.**
 
 1. Read the principles (section 1).
-2. Make each decision in section 2. Take the recommended default or write your own, and say why.
-3. Copy the skeleton (section 6) into your project and fill it in. That document is **your** data-layer spec.
-4. Test it against the rules (section 3) and the checklist (section 4).
+2. Read the operations (section 3) to see what the layer offers.
+3. Make each decision in section 2. Take the recommended default or write your own, and say why.
+4. Copy the skeleton (section 7) into your project and fill it in. That document is **your** data-layer spec.
+5. Test it against the rules (section 4) and the checklist (section 5).
 
 **How to read this spec.**
 
-- Every rule has an ID (`P-17`) so you can cite it in a review, link to it, and tick it off. IDs never change, even when rules are added.
+- Every rule has an ID (`P-22`) so you can cite it in a review, link to it, and tick it off. IDs never change, even when rules are added.
 - **MUST** means required. **SHOULD** means expected unless you write down why not. **MAY** means optional.
 - Words you may not know are explained in plain language in Appendix B.
 
 **Using it with an AI agent.** Give the agent this page as Markdown (the **Markdown** button under the title) and this instruction:
 
-> Design the data layer for the app described below using this spec. Go through section 2 and take the recommended default unless the app needs otherwise, saying why in one line. Fill in the skeleton in section 6 completely. Then test the result against every rule and checklist item and list each rule you could not meet, with the reason. Do not invent requirements the app did not state: ask instead.
+> Design the data layer for the app described below using this spec. Go through section 2 and take the recommended default unless the app needs otherwise, saying why in one line. Fill in the skeleton in section 7 completely. Then test the result against every rule and checklist item and list each rule you could not meet, with the reason. Do not invent requirements the app did not state: ask instead.
 
 ## 1. The principles
 
@@ -70,12 +71,141 @@ Every data layer decides these, on purpose or by accident. Decide them on purpos
 | **Memory tier** | Off | On for a few hot keys, with immutable values. |
 | **Result type** | A result of success or failure for calls, and a separate observed state with loading | One type for both, simpler but it mixes jobs. |
 | **Failure causes** | Offline, timed out, not allowed, not found, refused, server, unknown outcome | A shorter list, if the app never reacts differently. |
+| **Validation** | The layer validates stored data (freshness, page size, the shape of an answer). Input checks stay in the screen or domain layer. | Also validate input in the layer, only where one data layer serves several screens that must agree. |
 | **Retries of a create** | An idempotency key on every create | Never retry automatically. |
 | **Leaving a session** | One wipe path that ends the session first, then clears storage, runs every step and is safe to run twice | Keep other accounts' data, if keys and rows are scoped. |
 | **Processes** | One process owns the storage | Several, only if locks and marks are shared. |
 | **Logging** | Off cost-free, no personal data | A sampled diagnostic mode. |
 
-## 3. The rules
+## 3. The operations
+
+The layer offers a small set of **shared callers**. A repository does not implement reads and writes itself: it describes a resource, and picks the caller that fits. The names below are the pattern's own vocabulary; spell them the way your language prefers.
+
+| Caller | Use it for | The repository supplies | What comes back |
+|---|---|---|---|
+| `singleGet` | One resource, kept by key | The key, the remote call, a local read, a local write, two mappers, an optional memory flag | A result of the resource |
+| `singleWrite` | A create or an update | The remote call, a step that builds the stored row from the response, a local write, the item's key, the keys the write makes stale | A result of the stored row |
+| `singleDelete` | Removing something | The item's key, the remote call, a local delete, the keys the delete makes stale | A result with nothing in it |
+| `command` | Remote work with nothing to store: a check, a code to verify | The remote call | A result |
+| `singleObserve` | A screen that follows stored data and wants it checked | The stored data as a stream, and a validate step (a `singleGet` of the same data) | A stream of results |
+| `bulkGet` | One page of a list kept locally | The key, a cursor, a direction, a page size, a remote call that takes a cursor, a local read and write, two mappers, and a way to read the next and previous cursors | A page: data, cursors, and whether it came from storage |
+| `bulkPager` | A screen list that is drawn from local storage | The key, a paging configuration, the stored list as a paging source, and a load-page step (a `bulkGet`) | A stream of paged data |
+| `networkPager` | A list only the server has, such as search results | A call that reads one page from a start position, and optionally how to tell two rows are the same | A stream of paged data |
+
+Everything below is behaviour that every caller shares, so it is written once. A repository that needs one of these to be different has found a gap in a caller, not a reason to write its own (P-5 and P-6).
+
+### 3.1 `singleGet`: one cached read
+
+It runs inside the session (P-46), takes the key's call so that concurrent readers share it (P-41), and then decides where to answer from.
+
+| Condition | Where it answers first |
+|---|---|
+| The memory flag is off, or the read is forced | The remote |
+| The device is believed offline | Storage, then the remote if nothing is stored |
+| No tracker for the key | The remote |
+| The tracker is dirty | The remote |
+| The tracker belongs to an earlier launch, or its time limit has passed | The remote |
+| The tracker is fresh | Storage |
+
+Then, in order:
+
+1. **From storage.** A stored value is returned through the mapper that builds what callers receive. An empty collection with no tracker is not an answer (P-22), so it falls through to the remote.
+2. **From the remote.** On success the answer is mapped, stored and the tracker marked fresh in one step (P-23, P-20), and the remote answer is returned.
+3. **On failure.** If storage has a copy, answer from it as a fallback and say so, with the cause (P-24). An authoritative failure such as removed access is returned instead (P-25). With nothing stored, the failure is returned.
+4. **Cancellation** is never an answer: it is rethrown (P-65).
+
+### 3.2 `singleWrite` and `singleDelete`
+
+A write and a delete share one shape:
+
+1. The remote call runs first, outside any lock (P-34).
+2. On success, the layer takes the locks for every key involved, in one fixed order: the item's key and every key the write declared stale (P-44).
+3. Under those locks, in one step: build the stored row from the response (merging a partial response with what is stored), store it, mark the item's key fresh only when the response was complete, and mark every declared key dirty (P-35, P-36). A delete removes the row and the item's own tracker instead (P-40).
+4. If the local step fails after the remote accepted, the failure is reported and the keys are marked dirty (P-38). If the caller was cancelled after the remote accepted, the local step still finishes (P-37).
+
+The write is where invalidation lives: a repository that forgets to list a dependent key has a list that does not change after a save.
+
+### 3.3 `command`
+
+Remote work with nothing to store. It runs inside the session, so a sign-out or account switch cancels it and its answer never reaches the next account. It has no key, so it is not shared: two identical commands both reach the remote (P-7).
+
+### 3.4 `singleObserve`
+
+The reactive form of `singleGet`. The repository supplies the stored data as a stream and a validate step.
+
+- Each stored value arrives as a success.
+- The validate step runs **once per observation**, alongside the stream, and it is an ordinary `singleGet` of the same key (P-31). If it fails, one failure is sent as well, and the stored values keep coming (P-68).
+- A stored list that is **empty before validation finishes** is not an answer yet. It arrives as a loading state carrying the empty list, then as a success once checked, so a screen can tell "nothing yet" from "nothing there" (P-69).
+- A screen that handles refresh errors itself can take just the stored values.
+
+### 3.5 Lists and pagination
+
+A list is read **in order**. That one rule removes a whole class of corrupted state.
+
+**The terms.**
+
+- **Cursor:** the marker for where a page starts. A list that pages by number uses the number as its cursor.
+- **Direction:** *refresh* (start the list over), *append* (the page after the last one), *prepend* (the page before the first).
+- **Frontier:** the cursor at an end of what is stored: the next-page cursor at the bottom, the previous-page cursor at the top.
+- **List tracker:** one record per list key holding the page size, the two frontier cursors, the launch mark and the dirty flag (P-56).
+
+**`bulkGet` decides like this:**
+
+| Direction | Goes to the remote when | The list tracker is updated |
+|---|---|---|
+| Refresh | The list was not already fetched in this launch with this page size, or it is dirty, or the read is forced, or storage has nothing | Reset: cursors, launch mark, page size |
+| Append | The cursor is the stored frontier (or the read is forced, or it is a new launch) | Only if it is the frontier: the next cursor moves forward |
+| Prepend | The cursor is the frontier at the top | Only if it is the frontier: the previous cursor moves back |
+
+Further details:
+
+- **Any other stored cursor** is answered from storage, never fetched. A forced fetch of one stores its rows but does not move the frontier (P-57).
+- A **dirty list blocks only a refresh**. Older pages stay served from storage (P-58).
+- A **refresh replaces** the stored list, and a later page is added to it. The caller tells the repository's local write which it is (P-52).
+- A page fetched **without a current tracker** is stored but not tracked, so it cannot make older data look fresh (P-53).
+- A **different page size** is a different list (P-56), and a changed filter or sort is a different key (P-30).
+- A refresh the user asks for **must be forced**, or it is answered from storage when the list was already loaded this launch (P-28).
+
+**`bulkPager`** puts a paging component on top of `bulkGet`. The list a screen draws comes from storage; every page that fills it is one `bulkGet`, so a list brings no paging rules of its own. Its adapter asks only for the first page and for the cursor the previous page returned. It never asks for an earlier page, and a list with no next cursor is at its end (P-59). A refresh answered from storage still hands back the frontier, so an adapter built after a rotation or a restart learns where the list ends (P-54). A failure reaches the pager with its cause (P-61).
+
+{{< tool name="sequence" title="Scrolling a stored list to its next page" >}}
+Screen -> Pager: reached the end of the stored list
+Pager -> bulkGet: append, with the cursor the last page returned
+bulkGet -> Tracker: is this cursor the frontier?
+Tracker --> bulkGet: yes
+bulkGet -> Remote: fetch the page after the cursor
+Remote --> bulkGet: the page and its next cursor
+bulkGet -> Storage: add the page
+bulkGet -> Tracker: move the frontier forward
+bulkGet --> Pager: success, with the new cursor
+Pager --> Screen: the stored list now has more rows
+{{< /tool >}}
+
+**`networkPager`** serves a list with no table behind it, such as search results (P-55). It reads one page from the server's own next start, not "last start plus the size I asked for", because servers trim requests to their own maximum. A row the server moved between two reads is shown once, by its id (P-60). A refresh starts again from the first page. It does not claim to be cached.
+
+### 3.6 Validation
+
+"Validation" means two different things, and the layer does only one of them.
+
+| Kind | What it checks | Where it lives |
+|---|---|---|
+| **Validating stored data** | Is what is stored still good to show? | The data layer: the freshness check (P-18), the unconfirmed-empty check (P-22), the page size and key of a list (P-29, P-30), an observed read's validate step (P-31), and the shape of a remote answer before it is stored (P-32). |
+| **Validating input** | Is what the user typed acceptable? | The screen or domain layer, not the data layer (P-33). |
+
+When the **server** refuses a write because of invalid fields, the layer passes that on as a typed failure with the detail per field, so a screen can show it next to the field (P-33, and the REST API Spec's R-10).
+
+### 3.7 The helpers every caller uses
+
+Callers lean on a few shared capabilities that a repository receives by being part of the layer:
+
+- **Key calls:** one lock or shared call per key, and an ordered way to take several for a write (P-41, P-44).
+- **Mark fresh and mark dirty:** the only places that write a tracker.
+- **Invalidate from outside a write:** for a push message or a change made elsewhere (P-9).
+- **The failure classifier and the safe call:** turn any exception from a remote call into a typed failure, and rethrow cancellation (P-65, P-66).
+- **Timing and logging around each step**, free when off (P-75).
+- **The launch mark and the clock**, read through an interface so tests can control them (P-74).
+
+## 4. The rules
 
 These are what a data layer following this spec must do, whatever choices it made above. The words MUST, SHOULD and MAY mean what they mean in standards: required, expected unless you have a written reason, and a choice.
 
@@ -94,22 +224,30 @@ Shared callers -> Tracker: reads freshness
 - **P-3.** A repository MUST describe each resource: its key, the remote call, the local read, the local write and the mappers. It MUST NOT contain freshness, locking, session or retry logic, which belongs to the shared callers.
 - **P-4.** A repository MUST receive app-wide state (current account, role) as a parameter or an interface. It MUST NOT read it from hidden global state.
 
+**Operations**
+
+- **P-5.** The layer MUST offer one shared caller for each kind of work: a cached single read, a paged read, a write, a delete, a command (remote work with nothing to store), an observed read, and a pager adapter for a stored list and for a list only the server has. A repository MUST use them as they are.
+- **P-6.** A repository MUST NOT wrap a caller or re-implement one. If a caller cannot express a need, the caller MUST be changed once, for everyone.
+- **P-7.** A command MUST still run inside the session. It does not share a call: two identical commands both reach the remote.
+- **P-8.** Each caller MUST carry its contract as a comment on the function itself (what a mapper must do, what a lock may hold). That comment is the specification of record, and a separate document MUST NOT contradict it.
+- **P-9.** The layer MUST offer a way to mark a key dirty from outside a write, such as a push message or a change made elsewhere. It MUST take the key's lock while doing so.
+
 **Keys**
 
-- **P-5.** Every resource MUST have a key that names it and every parameter that changes its content: scope, parent ids, the item's id, filter, sort, language.
-- **P-6.** A key MUST include the account and tenant scope.
-- **P-7.** Keys MUST be built by one function per kind of resource, used by reads, writes and invalidation. A repository MUST NOT type a key by hand.
-- **P-8.** Key parts MUST be encoded so that two different sets of parts cannot give the same key. Joining parts with a separator that can appear in a part is not enough.
-- **P-9.** One key MUST NOT name two stored types. When a key's meaning changes, its text MUST change too (a version part), so old marks are not trusted.
+- **P-10.** Every resource MUST have a key that names it and every parameter that changes its content: scope, parent ids, the item's id, filter, sort, language.
+- **P-11.** A key MUST include the account and tenant scope.
+- **P-12.** Keys MUST be built by one function per kind of resource, used by reads, writes and invalidation. A repository MUST NOT type a key by hand.
+- **P-13.** Key parts MUST be encoded so that two different sets of parts cannot give the same key. Joining parts with a separator that can appear in a part is not enough.
+- **P-14.** One key MUST NOT name two stored types. When a key's meaning changes, its text MUST change too (a version part), so old marks are not trusted.
 
 **Freshness**
 
-- **P-10.** Freshness MUST be recorded per key in persistent storage. "Never fetched" MUST be distinguishable from "fetched and empty".
-- **P-11.** A freshness mark MUST be written only after the data it describes is stored. A failed attempt MUST NOT mark a key "not fresh" while a good local copy exists.
-- **P-12.** A tracker SHOULD hold only what a rule reads. A field nothing reads MUST NOT be persisted.
-- **P-13.** A key is fresh when its tracker belongs to the current launch, is not dirty, and, if a time limit is set, is younger than it.
-- **P-14.** A time limit MAY be set per key. It SHOULD be set for data that other people or devices change.
-- **P-15.** A failure or a stop between any two storage steps MUST NOT leave a stale key marked fresh. Dirty marks MUST be written before the data they concern, and the fresh mark after it. Where the store allows, the steps SHOULD be one transaction.
+- **P-15.** Freshness MUST be recorded per key in persistent storage. "Never fetched" MUST be distinguishable from "fetched and empty".
+- **P-16.** A freshness mark MUST be written only after the data it describes is stored. A failed attempt MUST NOT mark a key "not fresh" while a good local copy exists.
+- **P-17.** A tracker SHOULD hold only what a rule reads. A field nothing reads MUST NOT be persisted.
+- **P-18.** A key is fresh when its tracker belongs to the current launch, is not dirty, and, if a time limit is set, is younger than it.
+- **P-19.** A time limit MAY be set per key. It SHOULD be set for data that other people or devices change.
+- **P-20.** A failure or a stop between any two storage steps MUST NOT leave a stale key marked fresh. Dirty marks MUST be written before the data they concern, and the fresh mark after it. Where the store allows, the steps SHOULD be one transaction.
 
 **Reads**
 
@@ -128,78 +266,92 @@ Stored copy exists? -> Answer as a fallback: yes (says so, with the cause)
 Stored copy exists? -> Return the failure: no
 {{< /tool >}}
 
-- **P-16.** A read MUST answer from storage when its key is fresh, or when the device is believed offline. Otherwise it MUST ask the remote.
-- **P-17.** An empty stored collection with no tracker MUST NOT be returned as an answer.
-- **P-18.** A successful remote answer MUST be mapped, stored and marked fresh before the read returns.
-- **P-19.** When the remote fails and stored data exists, a read MAY answer from storage, and the result MUST say it is a fallback and carry the failure's cause.
-- **P-20.** A fallback MUST NOT hide an authoritative failure such as removed access or a deleted resource. Such a failure MUST be returned, and the stored copy MAY be removed.
-- **P-21.** Connectivity MUST be treated as a hint. A read that believes it is online MUST have a time budget, after which stored data is used.
-- **P-22.** A read SHOULD be able to answer from storage at once and refresh in the background, for screens that prefer old data to waiting.
-- **P-23.** A forced read MUST skip the freshness check and go to the remote. A refresh the user asks for MUST be forced.
+- **P-21.** A read MUST answer from storage when its key is fresh, or when the device is believed offline. Otherwise it MUST ask the remote.
+- **P-22.** An empty stored collection with no tracker MUST NOT be returned as an answer.
+- **P-23.** A successful remote answer MUST be mapped, stored and marked fresh before the read returns.
+- **P-24.** When the remote fails and stored data exists, a read MAY answer from storage, and the result MUST say it is a fallback and carry the failure's cause.
+- **P-25.** A fallback MUST NOT hide an authoritative failure such as removed access or a deleted resource. Such a failure MUST be returned, and the stored copy MAY be removed.
+- **P-26.** Connectivity MUST be treated as a hint. A read that believes it is online MUST have a time budget, after which stored data is used.
+- **P-27.** A read SHOULD be able to answer from storage at once and refresh in the background, for screens that prefer old data to waiting.
+- **P-28.** A forced read MUST skip the freshness check and go to the remote. A refresh the user asks for MUST be forced.
+
+**Validation**
+
+- **P-29.** Stored data MUST be validated before it is trusted: the freshness check (P-18), the unconfirmed-empty check, and, for a list, the page size and parameters it was fetched with.
+- **P-30.** A change of page size, filter or sort MUST give a different key, or invalidate the list, so a list fetched with other parameters is never served as current.
+- **P-31.** An observed read's validation MUST be an ordinary cached read of the same key, not a separate path, so there is one set of freshness rules.
+- **P-32.** A remote answer MUST be checked to have the shape its mapper needs. A malformed answer MUST become a failure and MUST NOT store half a row.
+- **P-33.** A write refused because of invalid fields MUST come back as a typed failure with the detail per field (see the REST API Spec, R-10). Input checks that need no server MUST stay in the screen or domain layer, not in the data layer.
 
 **Writes**
 
-- **P-24.** A write MUST ask the remote first. Storage MUST change only after the remote accepts.
-- **P-25.** A write MUST declare every key it makes stale (lists, counts, parent summaries) at the write itself, and MUST mark them dirty in the same step that stores its result.
-- **P-26.** After an accepted write with a complete response, the item's key MAY be marked fresh. After a partial or empty response, the merged row MUST be stored and the key marked dirty.
-- **P-27.** Once the remote has accepted a write, the local step MUST finish even if the caller is cancelled.
-- **P-28.** A local failure after the remote accepted a write MUST be reported and the affected keys marked dirty. The user MUST NOT be told that an accepted change failed.
-- **P-29.** A create SHOULD carry an idempotency key, and an update SHOULD carry the revision it is based on. See the REST API Spec, R-25 to R-28.
-- **P-30.** A delete MUST remove the row and the item's own tracker, and mark dependents dirty.
+- **P-34.** A write MUST ask the remote first. Storage MUST change only after the remote accepts.
+- **P-35.** A write MUST declare every key it makes stale (lists, counts, parent summaries) at the write itself, and MUST mark them dirty in the same step that stores its result.
+- **P-36.** After an accepted write with a complete response, the item's key MAY be marked fresh. After a partial or empty response, the merged row MUST be stored and the key marked dirty.
+- **P-37.** Once the remote has accepted a write, the local step MUST finish even if the caller is cancelled.
+- **P-38.** A local failure after the remote accepted a write MUST be reported and the affected keys marked dirty. The user MUST NOT be told that an accepted change failed.
+- **P-39.** A create SHOULD carry an idempotency key, and an update SHOULD carry the revision it is based on. See the REST API Spec, R-25 to R-28.
+- **P-40.** A delete MUST remove the row and the item's own tracker, and mark dependents dirty.
 
 **Concurrency**
 
-- **P-31.** Concurrent reads of one key MUST share one remote call. The others MUST receive its result, including a failure.
-- **P-32.** A per-key version, raised by every write, MUST settle the order of a read and a write. A response that started before a write MUST NOT mark the key fresh after it.
-- **P-33.** A layer MUST NOT hold a lock across a remote call in a way that blocks writers to that key for the length of the call.
-- **P-34.** Locks taken together MUST be taken in one fixed order.
-- **P-35.** A resource's own steps MUST NOT request the same key again, and MUST NOT wait for another resource's lock while holding one.
+- **P-41.** Concurrent reads of one key MUST share one remote call. The others MUST receive its result, including a failure.
+- **P-42.** A per-key version, raised by every write, MUST settle the order of a read and a write. A response that started before a write MUST NOT mark the key fresh after it.
+- **P-43.** A layer MUST NOT hold a lock across a remote call in a way that blocks writers to that key for the length of the call.
+- **P-44.** Locks taken together MUST be taken in one fixed order.
+- **P-45.** A resource's own steps MUST NOT request the same key again, and MUST NOT wait for another resource's lock while holding one.
 
 **Sessions**
 
-- **P-36.** Every call MUST run inside a session (one account, one tenant). Ending the session MUST cancel its calls.
-- **P-37.** A call ended by its session MUST end with a signal that callers can tell apart from their own cancellation.
-- **P-38.** A storage write MUST check, inside its own transaction, that its session is still current. Work that cannot be cancelled MUST NOT write into the next account.
-- **P-39.** Leaving a session MUST use one wipe path that is safe to run twice and runs every step even if one fails.
-- **P-40.** Isolation between accounts MUST NOT rest on keys alone. Every stored row's identity MUST include its scope, or the stores MUST be separate.
+- **P-46.** Every call MUST run inside a session (one account, one tenant). Ending the session MUST cancel its calls.
+- **P-47.** A call ended by its session MUST end with a signal that callers can tell apart from their own cancellation.
+- **P-48.** A storage write MUST check, inside its own transaction, that its session is still current. Work that cannot be cancelled MUST NOT write into the next account.
+- **P-49.** Leaving a session MUST use one wipe path that is safe to run twice and runs every step even if one fails.
+- **P-50.** Isolation between accounts MUST NOT rest on keys alone. Every stored row's identity MUST include its scope, or the stores MUST be separate.
 
 **Lists**
 
-- **P-41.** A list MUST be read in order: the first page, then the page after the last cursor returned. A request for any other cursor MUST be refused or treated as a restart.
-- **P-42.** A refresh of the first page MUST replace the stored list. A later page MUST be added to it.
-- **P-43.** A page stored without a current tracker MUST NOT make older data look fresh.
-- **P-44.** A refresh answered from storage MUST still tell the pager where the list ends.
-- **P-45.** A result the server owns, with no local table (search results), MAY be read straight through, and MUST NOT claim to be cached.
+- **P-51.** A list MUST be read in order: the first page, then the page after the last cursor returned. A request for any other cursor MUST be refused or treated as a restart.
+- **P-52.** A refresh of the first page MUST replace the stored list. A later page MUST be added to it.
+- **P-53.** A page stored without a current tracker MUST NOT make older data look fresh.
+- **P-54.** A refresh answered from storage MUST still tell the pager where the list ends.
+- **P-55.** A result the server owns, with no local table (search results), MAY be read straight through, and MUST NOT claim to be cached.
+- **P-56.** A list's tracker MUST record the page size it was fetched with. A different page size MUST be treated as a different list.
+- **P-57.** The remote MUST be asked only for the page after the stored frontier. A request for any other stored cursor MUST be answered from storage, and a forced fetch of one MUST store its rows without moving the frontier.
+- **P-58.** A dirty list MUST block only a refresh. Older pages stay served from storage, because fetching them out of order would scramble the stored positions.
+- **P-59.** A pager adapter MUST ask only for the first page and for the cursor the previous page returned. It MUST NOT ask for an earlier page, and a list with no next cursor is at its end.
+- **P-60.** A list only the server has MUST be read one page at a time from the server's own next start, MUST show a row the server moved between two reads only once (by id), and a refresh MUST start from the first page.
+- **P-61.** A failure on a page MUST reach the pager with its cause, not only a message, so a list can tell "offline" from "not allowed".
 
 **Results and errors**
 
-- **P-46.** A call MUST return a success or a failure. A loading state belongs to what a screen observes, not to what a call returns.
-- **P-47.** A result MUST say where it came from: memory, storage, the remote, or a fallback.
-- **P-48.** A failure MUST carry a cause the caller can act on, and whether retrying a create is safe: refused, no answer, or outcome unknown.
-- **P-49.** Cancellation MUST never be turned into a failure. Only recoverable exceptions are caught.
-- **P-50.** Failures MUST be classified by one function, with one value for "unknown" and no side effect on the screen or the account.
-- **P-51.** An empty result MUST be a success with an empty value, not a failure.
+- **P-62.** A call MUST return a success or a failure. A loading state belongs to what a screen observes, not to what a call returns.
+- **P-63.** A result MUST say where it came from: memory, storage, the remote, or a fallback.
+- **P-64.** A failure MUST carry a cause the caller can act on, and whether retrying a create is safe: refused, no answer, or outcome unknown.
+- **P-65.** Cancellation MUST never be turned into a failure. Only recoverable exceptions are caught.
+- **P-66.** Failures MUST be classified by one function, with one value for "unknown" and no side effect on the screen or the account.
+- **P-67.** An empty result MUST be a success with an empty value, not a failure.
 
 **Observed reads**
 
-- **P-52.** An observed read MUST emit stored values as they change, and validate against the remote once per observation. A failed validation MUST be reported alongside the stored values, not instead of them.
-- **P-53.** An observed list that is empty and not yet validated MUST be distinguishable from one that is empty and checked.
+- **P-68.** An observed read MUST emit stored values as they change, and validate against the remote once per observation. A failed validation MUST be reported alongside the stored values, not instead of them.
+- **P-69.** An observed list that is empty and not yet validated MUST be distinguishable from one that is empty and checked.
 
 **Memory tier (if used)**
 
-- **P-54.** A memory tier MUST NOT decide freshness. A hit MUST require the same tracker state as storage.
-- **P-55.** Stored values MUST be immutable, or copied on the way out. A caller MUST NOT receive a value shared with the cache.
-- **P-56.** A change made outside the owner MUST invalidate the memory tier.
+- **P-70.** A memory tier MUST NOT decide freshness. A hit MUST require the same tracker state as storage.
+- **P-71.** Stored values MUST be immutable, or copied on the way out. A caller MUST NOT receive a value shared with the cache.
+- **P-72.** A change made outside the owner MUST invalidate the memory tier.
 
 **Testing and operation**
 
-- **P-57.** The decision tables MUST be tested against fakes of the clock, connectivity, storage and remote, with a fault injected between every pair of storage steps.
-- **P-58.** The clock, the scheduler and connectivity MUST be injectable.
-- **P-59.** Logging MUST cost nothing when off and MUST NOT include personal data, or keys that embed it.
-- **P-60.** A caught failure that is not returned to the caller MUST be reported.
-- **P-61.** The pattern assumes one process owns the storage. Where several do, marks and locks MUST be shared or the data kept apart. Background work that touches the data MUST run inside the session.
+- **P-73.** The decision tables MUST be tested against fakes of the clock, connectivity, storage and remote, with a fault injected between every pair of storage steps.
+- **P-74.** The clock, the scheduler and connectivity MUST be injectable.
+- **P-75.** Logging MUST cost nothing when off and MUST NOT include personal data, or keys that embed it.
+- **P-76.** A caught failure that is not returned to the caller MUST be reported.
+- **P-77.** The pattern assumes one process owns the storage. Where several do, marks and locks MUST be shared or the data kept apart. Background work that touches the data MUST run inside the session.
 
-## 4. Conformance checklist
+## 5. Conformance checklist
 
 Test a data layer against these. A box left unticked is a gap, not necessarily a failure: write down why.
 
@@ -227,8 +379,16 @@ Test a data layer against these. A box left unticked is a gap, not necessarily a
 - [ ] C-22 Cancellation is never reported as a failure
 - [ ] C-23 A result says where it came from, and a failure says what caused it
 - [ ] C-24 Every decision table has a test for each row, with faults injected between storage steps
+- [ ] C-25 Every kind of work uses a shared caller, and no repository wraps one
+- [ ] C-26 A list fetched with a new page size, filter or sort is never served as the old list
+- [ ] C-27 Asking for a stored cursor that is not the frontier never moves the frontier
+- [ ] C-28 A malformed remote answer becomes a failure and stores nothing
+- [ ] C-29 An observed read shows stored data at once, and reports a failed validation alongside it
+- [ ] C-30 A list only the server has shows a moved row once
+- [ ] C-31 A push message or outside change marks its key dirty, under the key's lock
+- [ ] C-32 A write refused for invalid fields returns the detail per field
 
-## 5. Appendix A: where the pattern meets a platform
+## 6. Appendix A: where the pattern meets a platform
 
 The rules do not change between platforms, but the pressure points do. Say how your platform handles each in your skeleton.
 
@@ -236,13 +396,13 @@ The rules do not change between platforms, but the pressure points do. Say how y
 |---|---|---|
 | **How long the app lives** | On a phone the system can stop the app at any time, so a "launch" is short and every key is checked often. On a desktop or a web tab it can stay open for days, so a time limit matters more. | The freshness choice (section 2) and the time limits. |
 | **Connectivity signal** | Platform flags say "a network exists", not "the server is reachable". | The time budget for a read that thinks it is online. |
-| **Threads and main thread** | Storage and network work must not run on the thread that draws the screen. | Where the callers run, and that the dispatcher is injectable (P-58). |
-| **Background work** | A worker started by the system can finish after the user signed out. | That it runs inside the session (P-61). |
-| **Several processes** | A second process, such as an extension or a service, cannot share in-memory locks. | The one process that owns storage (P-61). |
-| **Storage capabilities** | Not every store has transactions, or can hold the tracker next to the data. | How P-15 is met: one transaction, or an order that makes a crash harmless. |
-| **Cancellation model** | Platforms differ in how a stopped task is signalled. | How a session end differs from a caller's own cancellation (P-37). |
+| **Threads and main thread** | Storage and network work must not run on the thread that draws the screen. | Where the callers run, and that the dispatcher is injectable (P-74). |
+| **Background work** | A worker started by the system can finish after the user signed out. | That it runs inside the session (P-77). |
+| **Several processes** | A second process, such as an extension or a service, cannot share in-memory locks. | The one process that owns storage (P-77). |
+| **Storage capabilities** | Not every store has transactions, or can hold the tracker next to the data. | How P-20 is met: one transaction, or an order that makes a crash harmless. |
+| **Cancellation model** | Platforms differ in how a stopped task is signalled. | How a session end differs from a caller's own cancellation (P-47). |
 
-## 6. The skeleton: your own data-layer spec
+## 7. The skeleton: your own data-layer spec
 
 Copy this into your project and fill it in. The decisions come from section 2; write the default or your own choice, and one line of reasoning.
 
@@ -264,6 +424,7 @@ Lists (paging style, refresh behaviour):
 Memory tier (off or on, which keys):
 Result types (call result, observed state):
 Failure causes:
+Validation (what the layer checks, what stays outside):
 Retries of a create (idempotency key):
 Leaving a session (wipe path):
 Processes and background work:
@@ -283,7 +444,7 @@ Platform limits and how this design copes:
 The decision tables covered, and the faults injected:
 ```
 
-## 7. Appendix B: plain meanings
+## 8. Appendix B: plain meanings
 
 - **Resource:** one thing the app reads from a server and keeps a copy of: a profile, one note, the list of labels, one page of results.
 - **Key:** a text that names one resource and everything that changes it. The same key always means the same stored data.
@@ -302,7 +463,7 @@ The decision tables covered, and the faults injected:
 - **Idempotency key:** a label on a create so that sending it twice makes one record.
 - **Immutable:** cannot be changed once made.
 
-## 8. Appendix C: a worked example
+## 9. Appendix C: a worked example
 
 A filled-in skeleton for an invented notes service with labels and notes. The sketch shows decisions and rows, not code, so it reads the same on any platform.
 
@@ -360,7 +521,7 @@ Repository -> Storage: replace the stored list, mark it fresh
 Repository --> Screen: success (the new list)
 {{< /tool >}}
 
-## 9. References
+## 10. References
 
 Where an idea comes from, so you can check it and disagree with it.
 
@@ -370,7 +531,7 @@ Where an idea comes from, so you can check it and disagree with it.
 - **RFC 5861, HTTP Cache-Control Extensions for Stale Content**: the origin of stale-while-revalidate. https://www.rfc-editor.org/rfc/rfc5861.txt
 - **RFC 9111, HTTP Caching**: how freshness and validation work on the wire. https://www.rfc-editor.org/rfc/rfc9111.txt
 - **REST API Spec** (this site): idempotency keys and revisions for writes, R-25 to R-28. See [REST API Spec](/specs/rest-api/).
-- **Table Spec** (this site): the guarantees a store can make, T-34 to T-40, which P-15 and P-38 lean on. See [Table Spec](/specs/table-spec/).
+- **Table Spec** (this site): the guarantees a store can make, T-34 to T-40, which P-20 and P-48 lean on. See [Table Spec](/specs/table-spec/).
 
 Where a spec departs from a standard it says so, in its decisions table. Standards change, so check the current version before you rely on one.
 
@@ -380,4 +541,4 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.1 (draft) | 2026-12-09 | First draft. Working title. |
+| 0.1 (draft) | 2026-12-09 | First draft. Working title. Added the operations (single get, write, delete, command, observe, bulk get and the two pagers), pagination, validation and the shared helpers. |
