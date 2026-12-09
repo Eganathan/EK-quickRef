@@ -27,7 +27,7 @@
     {{- range $index, $group := .groups }}
     <section class="reference-group" id="{{ $group.id }}">
       <div class="section-heading"><span class="section-index">{{ printf "%02d" (add $index 1) }}</span><h2>{{ $group.title }}</h2><span class="count" data-group-count>{{ len $group.pages }} {{ if eq (len $group.pages) 1 }}{{ $.nounOne }}{{ else }}{{ $.noun }}{{ end }}</span></div>
-      <div class="reference-grid">{{ range $group.pages.ByTitle }}{{ partial "reference-card.html" . }}{{ end }}</div>
+      <div class="reference-grid">{{ range (cond $.ordered $group.pages.ByWeight $group.pages.ByTitle) }}{{ partial "reference-card.html" . }}{{ end }}</div>
     </section>
     {{- end }}
     {{- if eq (len .groups) 0 }}<div class="empty-state"><h2>{{ .emptyTitle | default "Nothing here yet." }}</h2>{{ with .emptyText }}<p>{{ . }}</p>{{ end }}</div>{{ end }}

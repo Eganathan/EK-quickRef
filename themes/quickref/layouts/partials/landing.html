@@ -78,7 +78,7 @@
   "headline" "Build it right.<br><span class=\"gradient-text\">Check it twice.</span>"
   "description" "Standards to build to and check against. Each spec has numbered rules, a checklist and a template to fill in for your own product, and the same text is served as Markdown so an agent can follow it too."
   "meta" (slice (printf "%d %s" (len $specPages) (cond (eq (len $specPages) 1) "spec" "specs")) "Numbered rules" "A checklist for each")
-  "noun" "specs" "nounOne" "spec" "total" (len $specPages)
+  "noun" "specs" "nounOne" "spec" "total" (len $specPages) "ordered" true
   "placeholder" "Filter these specs…"
   "railLabel" "Specs"
   "railItems" (slice (dict "title" "All specs" "href" ("/specs/" | relURL) "symbol" "§" "count" (len $specPages) "current" true))

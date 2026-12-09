@@ -90,13 +90,14 @@ document.addEventListener('click', event => {
   // Rules: "R-12." at the start of a list item becomes its address, so a rule can be cited and linked.
   let rules = 0;
   spec.querySelectorAll('li > strong:first-child').forEach(strong => {
-    const match = /^R-(\d+)\.$/.exec(strong.textContent.trim());
+    const match = /^([RT])-(\d+)\.$/.exec(strong.textContent.trim());
     if (!match) return;
     const item = strong.parentElement, link = document.createElement('a');
-    item.id = `r-${match[1]}`; item.classList.add('rule');
-    link.className = 'rule-id'; link.href = `#r-${match[1]}`; link.textContent = `R-${match[1]}`;
-    link.setAttribute('aria-label', `Link to rule R-${match[1]}`);
-    link.addEventListener('click', () => window.ekCopy?.(new URL(link.href).href, { done: `Link to R-${match[1]} copied` }));
+    const id = `${match[1]}-${match[2]}`;
+    item.id = id.toLowerCase(); item.classList.add('rule');
+    link.className = 'rule-id'; link.href = `#${id.toLowerCase()}`; link.textContent = id;
+    link.setAttribute('aria-label', `Link to rule ${id}`);
+    link.addEventListener('click', () => window.ekCopy?.(new URL(link.href).href, { done: `Link to ${id} copied` }));
     strong.replaceWith(link);
     rules++;
   });

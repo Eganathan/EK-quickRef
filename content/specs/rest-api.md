@@ -1,292 +1,277 @@
 ---
 title: "REST API Spec"
-description: "How to design a REST API for any product and check it afterwards: eleven principles, 56 numbered rules, a conformance checklist and two profiles."
+description: "How to design the REST API of any service and check it afterwards: principles, the decisions every API makes, numbered rules, a checklist and a skeleton to fill in. Builds on the Table Spec."
 date: 2026-12-09
+weight: 2
 spec_version: "0.1"
 spec_status: "draft"
-tags: ["rest", "api", "spec", "design", "nocoderest"]
+tags: ["rest", "api", "http", "spec", "principles"]
 categories: ["specs"]
 ---
 
+A guide for designing the **REST API** of any new project or service, and for writing the design down so it can be reviewed and checked. **It builds on the [Table Spec](/specs/table-spec/):** the tables, types, constraints, abilities and versions are defined there. This spec says how a caller reaches them over HTTP. Define the tables first.
 
-A spec for designing a REST API for any product, and for checking one afterwards. It carries the promises of NoCodeREST, written so that anyone can follow them without knowing that project. Where this spec adds something NoCodeREST did not say, the rule is marked **(new)**.
+It is not the spec of any one product. It gives you the principles, the decisions you have to make, and a skeleton to fill in for your own service. [NoCodeREST](/projects/nocoderest/) is shown at the end as one worked example, not as the standard.
 
-**How to use it.** Read the principles, fill in the API card at the end for your own product, then test it against the conformance checklist. The words MUST, SHOULD and MAY are used in the usual sense: MUST is required, SHOULD is expected unless you have a written reason, and MAY is a choice.
+**How to use it.**
+
+1. Read the principles (section 1).
+2. Make each decision in section 2. Take the recommended default or write your own, and say why.
+3. Copy the skeleton (section 6) into your own project and fill it in. That document is **your** API spec.
+4. Test it against the rules (section 3) and the checklist (section 4).
 
 ## 1. The principles
 
-Everything below follows from these eleven promises: ten from NoCodeREST, and one new. When a rule is unclear, the principle decides.
+Each one holds whatever the service is. When a rule is unclear, the principle decides.
 
-| # | Principle | In one line |
+| # | Principle | What it means for your API | Why it matters |
+|---|---|---|---|
+| RP1 | **Callers ask, they never instruct** | A request names what it wants. It never carries code, expressions or a query language | The service stays safe and predictable |
+| RP2 | **Readable addresses** | An address says what it is, in words a person understands | People and agents can guess and check it |
+| RP3 | **One shape in, one shape out** | Every answer has the same envelope, and every error the same shape | A client is written once |
+| RP4 | **Safe to retry** | A request that is sent twice because the answer was lost makes one change | Networks fail, so clients must be able to retry |
+| RP5 | **Safe to change together** | A change says which version it is based on, so two people cannot silently overwrite each other | Lost updates are silent and hard to find |
+| RP6 | **Honest paging** | A page cursor is tied to its query and its data, and fails loudly if either changed | A reader never gets a quietly wrong list |
+| RP7 | **Compatible by default** | A version in use does not change under a client. Breaking changes are explicit | Clients you do not control keep working |
+| RP8 | **Least privilege** | Access is the intersection of every grant, and the default is no | One mistake does not expose everything |
+| RP9 | **Say what you are** | The API describes itself in a form a program or an AI agent can read | Nothing has to be guessed or copied by hand |
+| RP10 | **Say your limits** | Every bound (page size, request size, rate) is documented, and going over one gives a clear error | Surprises become outages |
+| RP11 | **Be traceable** | Every request has an ID, and every change is recorded | A failure can be found and explained |
+| RP12 | **Fail clearly and truthfully** | Real statuses, one error shape, and clients that pass the truth on | A hidden failure is worse than a visible one |
+
+## 2. Decisions to make
+
+Every API decides these, on purpose or by accident. Decide them on purpose, and write the answers in your skeleton. The default is what I recommend if you have no reason to choose otherwise.
+
+| Decision | Recommended default | Other options, and when |
 |---|---|---|
-| P1 | **Definitions are data, not code** | A table, its fields and its access are declared and interpreted. Callers never send code or query language |
-| P2 | **Readable, stable names** | URLs use human names. Internal IDs stay internal |
-| P3 | **Declared, not assumed** | A field can be searched, filtered or sorted only if it was declared so. Anything else is refused |
-| P4 | **One shape in, one shape out** | Every answer has the same envelope, and every error has the same shape |
-| P5 | **Safe to retry** | A create that is sent twice makes one record |
-| P6 | **Safe to change together** | An update says which version it is based on, so two people cannot silently overwrite each other |
-| P7 | **Honest paging** | A page cursor is tied to its query and its data, and fails loudly if either changed |
-| P8 | **Compatible by default** | Published versions do not change under a client. Breaking changes are explicit |
-| P9 | **Least privilege** | Access is the intersection of every grant, and the default is no |
-| P10 | **Describe yourself** | The API explains itself in a form an AI agent can read |
-| P11 | **Limits are written down (new)** | Every bound (page size, field size, request rate) is documented, and exceeding one gives a clear error |
+| **Address and version** | `/api/v1/{resource}`, the version in the address | A version header, if addresses must stay fixed |
+| **Resource names** | Plural nouns in your naming style; nesting no deeper than two levels | Singular for a one-off resource such as `/me` |
+| **Operations** | create `POST`, read `GET`, change `PATCH`, remove `DELETE`. `GET` never changes anything | `PUT` if you replace whole records |
+| **Answer envelope** | `{ "data": … }` for one record; `{ "data": […], "page": {…} }` for a list | A bare record, if clients are few and you control them |
+| **Error shape** | `{ "error": { "code", "message", "details", "request_id", "retryable" } }` | `application/problem+json` as a second form (RFC 9457) |
+| **Status codes** | `201` created, `200` otherwise, `400` malformed, `401` no credential, `403` not allowed, `404` not found, `409` conflict, `412` version mismatch, `422` invalid value, `428` version missing, `429` too many, `5xx` server | `400` for invalid values too, if you prefer one code |
+| **Retrying** | An `Idempotency-Key` on creates, remembered at least 24 hours | A client-chosen record ID |
+| **Concurrent changes** | A record `revision` sent as `ETag` and required as `If-Match` on change and delete | Last write wins, only if overwrites are acceptable |
+| **Paging** | Cursor paging, with a documented default and maximum page size | Offset paging, for small stable lists |
+| **Search, filter, sort** | `q`, `filter.<field>`, `sort_by` and `sort_order`, only for declared abilities (see the Table Spec) | `sort=-created_at` style, if you prefer one parameter |
+| **Partial change** | `PATCH` merges: fields sent change, fields left out stay, `null` clears only where allowed | JSON Patch, for list edits |
+| **Long work** | `202` with an operation record to poll | Webhooks or events, when polling is too slow |
+| **Bulk** | Not in version 1 | A separate operation, never an overload of the five |
+| **Credentials** | Named keys, scoped to an operation set, shown once, stored as hashes, revocable | OAuth or OpenID Connect for users; sessions for a console |
+| **Browsers (CORS)** | A written list of allowed origins | Any origin, only for public read-only data |
+| **Rate limits** | A documented limit per credential, with `429` and `Retry-After` | None for a private API, written down |
+| **Retiring a version** | `Deprecation` and `Sunset` headers well before, then a clear `VERSION_RETIRED` | |
+| **Caching** | `ETag` on reads, `If-None-Match` answered with `304` | `Cache-Control` for public data |
+| **Description** | An OpenAPI description, and a capabilities call | |
+| **Tracing** | A request ID on every response, in a header | |
 
-## 2. Resources and names
+## 3. The rules
 
-A **resource** is a kind of record, such as `notes` or `orders`. It has typed fields.
+These are what an API following this spec must do, whatever choices it made above. The words MUST, SHOULD and MAY mean what they mean in standards: required, expected unless you have a written reason, and a choice.
 
 {{< tool name="diagram" title="How the parts relate" direction="lr" >}}
-Project -> Resource: has many
-Resource -> Version: published as
-Caller -> Version: calls
+Caller -> API: asks
+API -> Table: reads and changes
+Table -> Version: described by
 {{< /tool >}}
 
-- **R-1.** Resource and field names MUST be lowercase `snake_case`, start with a letter and be unique within their project. URLs use these names, never internal IDs.
-- **R-2.** Resource names in URLs SHOULD be plural nouns (`/notes`). Nesting SHOULD go no deeper than two levels.
-- **R-3.** Every record MUST have these fields, owned by the platform and never writable by a caller: `id`, `created_at`, `updated_at`, `revision`.
-- **R-4.** An `id` MUST be opaque to callers. It SHOULD be unique and not guessable in order. **(new)**
-- **R-5.** Timestamps MUST be RFC 3339 in UTC. Dates without a time MUST be calendar dates (`2026-12-09`).
-- **R-6.** Types come from a small fixed list: text, email, integer, decimal, boolean, date, and bounded objects. A value of the wrong type MUST be rejected, not converted. Unknown fields MUST be rejected.
-- **R-7.** Money and other exact numbers SHOULD be integers in the smallest unit, or decimals sent as strings. They MUST NOT be binary floating point. **(new)**
+**Addresses and operations**
 
-## 3. Operations and URLs
+- **R-1.** Every resource MUST have a stable, readable address. An address MUST NOT contain an internal ID where a name will do.
+- **R-2.** Operations MUST map to HTTP methods by one fixed rule. A `GET` MUST NOT change anything.
+- **R-3.** An operation that is not offered MUST answer "not allowed", not "not found", so a caller can tell the two apart.
+- **R-4.** Work that takes long SHOULD answer `202` with a link to a record that can be polled.
 
-The base is `/api/v{version}/{project}/{resource}`. Five operations exist. Each can be switched off per resource.
+**Requests and answers**
 
-| Operation | Request | Success | Notes |
-|---|---|---|---|
-| Create | `POST /` | `201` and the full record | Carries an `Idempotency-Key` |
-| Get | `GET /{id}` | `200` and the full record | Carries an `ETag` |
-| List | `GET /` | `200` and a page | Paging, sorting, search, filters |
-| Update | `PATCH /{id}` | `200` and the full record | Carries `If-Match` |
-| Delete | `DELETE /{id}` | `200` and `{ id, deleted: true }` | Carries `If-Match` |
+- **R-5.** Every successful answer MUST use the same envelope.
+- **R-6.** A list MUST carry its paging information in the envelope. It MUST NOT include a total count unless counting is cheap and documented.
+- **R-7.** A partial change MUST merge: what is sent changes, what is left out stays. `null` MUST clear a field only where the table allows it.
+- **R-8.** Deleting a record that is already gone SHOULD answer "not found".
+- **R-9.** A caller MUST NOT be able to write a field the system owns. An attempt MUST be refused, not ignored.
+- **R-10.** A value that breaks the table's types or constraints MUST be refused with `422` and a detail for each field. An unknown field MUST be refused the same way.
+- **R-11.** Exact numbers such as money MUST travel as integers in the smallest unit, or as strings. They MUST NOT travel as binary floating point.
 
-- **R-8.** A disabled operation MUST answer `403`, not `404`, so a caller can tell "not allowed" from "not there".
-- **R-9.** Bulk operations are not part of version 1. An API MAY add them later as their own operation, not by overloading these.
-- **R-10.** Work that takes long (a report, an import) SHOULD answer `202` with a link to an operation record that can be polled. **(new)**
+**Errors**
 
-## 4. Envelopes
+- **R-12.** Every error MUST use one shape with a stable `code` for programs, a plain `message` for people, optional `details` naming each field, a `request_id`, and whether it is `retryable`.
+- **R-13.** A client MUST branch on `code`, never on `message`.
+- **R-14.** A request ID MUST be on every error and SHOULD be on every response.
+- **R-15.** Statuses MUST mean the same everywhere. A client MUST be able to rely on the table in section 2.
+- **R-16.** A client MUST pass on the real status and error. It MUST NOT turn a failure into a success, or invent a record or an empty list, to hide it.
 
-- **R-11.** A single record is `{ "data": { ... } }`.
-- **R-12.** A list is `{ "data": [ ... ], "page": { "next_cursor", "has_more", "page_size" } }`.
-- **R-13.** A list MUST NOT include a total count unless counting is cheap and the API documents it. **(new)**
-- **R-14.** PATCH uses merge semantics: a field that is sent changes, a field that is left out stays. An explicit `null` clears a field only if the field allows null. **(new)**
-- **R-15.** Delete removes the record's values and MAY keep a tombstone. A second DELETE of the same record SHOULD answer `404`. **(new)**
+**Paging**
 
-## 5. Errors
+- **R-17.** Every list MUST be paged, with a documented default and maximum page size.
+- **R-18.** A cursor MUST be opaque, MUST be tied to the query and to the state of the data when the first page was read, and MUST NOT contain record values.
+- **R-19.** If the data changed since the first page, the next page MUST fail with a clear conflict, and the client restarts. The API MUST say that this is "restart on change" and not a snapshot.
+- **R-20.** A malformed or expired cursor, or a changed query on an old cursor, MUST fail with a clear error.
+- **R-21.** An ordering MUST always come out the same: the chosen sort, then a fixed tie-break.
 
-Every error uses one shape. NoCodeREST had only `code` and `message`; this spec adds what a client needs to act. **(new)**
+**Querying**
 
-```json
-{
-  "error": {
-    "code": "VALIDATION_FAILED",
-    "message": "Two fields are not valid.",
-    "details": [
-      { "field": "title", "reason": "too_long", "limit": 240 },
-      { "field": "due", "reason": "not_a_date" }
-    ],
-    "request_id": "req_01HZX...",
-    "retryable": false
-  }
-}
-```
+- **R-22.** Search, filter and sort MUST work only for abilities the table declares (see the Table Spec).
+- **R-23.** An unknown parameter MUST be refused, not ignored.
+- **R-24.** Query parameters MUST be documented and named consistently across every resource.
 
-- **R-16.** `code` is a stable, upper-case word for programs. `message` is plain English for people and MAY change. A client MUST branch on `code`, never on `message`.
-- **R-17.** `details` is optional. When a request fails because of specific fields, it MUST name each field and the reason.
-- **R-18.** `request_id` MUST be on every error and SHOULD be on every response, in a header as well. It is how a failure is traced.
-- **R-19.** `retryable` says whether the same request may succeed later without changes.
-- **R-20.** An API MAY also offer `application/problem+json` (RFC 9457) as a second form of the same error.
-
-The status codes mean the same everywhere.
-
-| Status | Meaning | Typical `code` |
-|---|---|---|
-| `400` | The request could not be understood | `MALFORMED_REQUEST` |
-| `401` | No valid credential | `UNAUTHENTICATED` |
-| `403` | A valid credential, but not allowed (including a disabled operation) | `FORBIDDEN` |
-| `404` | No such resource or record | `NOT_FOUND` |
-| `409` | A conflict with current data: duplicate value, or the result set changed | `UNIQUE_CONFLICT`, `RESULT_SET_CHANGED` |
-| `412` | `If-Match` does not match the record's current version | `REVISION_MISMATCH` |
-| `422` | Understood, but a value is not valid | `VALIDATION_FAILED` |
-| `428` | `If-Match` was required and missing | `PRECONDITION_REQUIRED` |
-| `429` | Too many requests | `RATE_LIMITED` |
-| `5xx` | The server failed, not the request | `INTERNAL_ERROR`, `UNAVAILABLE` |
-
-- **R-21.** A client MUST relay the real status and error. It MUST NOT turn a failure into a success, or invent a local record or an empty list, to hide it. **(from the NoCodeREST agent skill)**
-
-## 6. Paging
-
-- **R-22.** Every list MUST be paged. The default page size and the maximum MUST be documented (NoCodeREST: 20 and 50).
-- **R-23.** A cursor MUST be opaque and signed. It MUST bind the query (search, filters, sort), the data revision at the first page, and the last record. A cursor MUST NOT contain record values.
-- **R-24.** If the data changed since the first page, the next page MUST fail with `409 RESULT_SET_CHANGED`, and the client restarts. This is "restart on change", not a snapshot, and the API MUST say so.
-- **R-25.** A malformed or expired cursor MUST fail with a clear error. Changing the query while using a cursor MUST also fail.
-- **R-26.** Results MUST be ordered deterministically: the chosen sort, then the record `id` as the final tie-break. Nulls sort last.
-
-## 7. Query abilities
-
-- **R-27.** Each field is declared searchable, filterable or sortable. These are abilities, not permissions: declaring a field filterable does not let anyone see it.
-- **R-28.** Parameters are `q` (search), `filter.<field>` (equality), `sort_by` and `sort_order`. Search is a case-insensitive substring match across the searchable fields. Filters combine with AND.
-- **R-29.** An unknown parameter, an undeclared field or an unsupported sort MUST be rejected. There is no query language and no caller-supplied SQL.
-- **R-30.** Ranges, `in` lists and null checks MAY be added as declared abilities. **(new)**
-- **R-31.** An API MAY offer `fields=` to return fewer fields. **(new)**
-
-## 8. Retrying and changing together
+**Retrying and changing together**
 
 {{< tool name="sequence" title="Retrying and changing together" >}}
-Client -> API: POST create, Idempotency-Key K
-API --> Client: 201 and the record (answer is lost)
-Client -> API: POST create again, same key K
-API --> Client: 201 and the SAME record, nothing new made
-Client -> API: GET the record
-API --> Client: 200, ETag version 1
-Client -> API: PATCH with If-Match version 1
-API --> Client: 200, version 2
-Client -> API: PATCH again with If-Match version 1
-API --> Client: 412 REVISION_MISMATCH
+Client -> API: create, with a retry key K
+API --> Client: created (the answer is lost)
+Client -> API: create again, same key K
+API --> Client: the SAME record, nothing new made
+Client -> API: read the record
+API --> Client: the record, at version 1
+Client -> API: change it, based on version 1
+API --> Client: changed, now version 2
+Client -> API: change again, still based on version 1
+API --> Client: refused: version mismatch
 {{< /tool >}}
 
-- **R-32.** A create MUST accept an `Idempotency-Key`. Repeating a create with the same key and the same body MUST return the original result and MUST NOT make a second record.
-- **R-33.** The same key with a different body MUST fail with `422 IDEMPOTENCY_KEY_REUSED`. A key SHOULD be remembered for at least 24 hours. **(new)**
-- **R-34.** After an uncertain answer (a timeout), a client MUST check what exists before it retries, and MUST reuse the same key. It MUST NOT make a new key for the same logical create.
-- **R-35.** Every record carries a `revision` that starts at 1 and rises with each change, exposed as an `ETag`.
-- **R-36.** Update and delete MUST require `If-Match`. A missing header answers `428`. A mismatch answers `412`.
-- **R-37.** A read MAY accept `If-None-Match` and answer `304` when nothing changed. **(new)**
+- **R-25.** A create MUST be safe to retry. Repeating it with the same retry key and the same body MUST return the original result and MUST NOT make a second record.
+- **R-26.** The same key with a different body MUST be refused. A key SHOULD be remembered for at least 24 hours.
+- **R-27.** After an uncertain answer (a timeout), a client MUST check what exists before it retries, and MUST reuse the same key. It MUST NOT make a new key for the same logical create.
+- **R-28.** A change or a delete MUST say which version of the record it is based on. A missing version MUST be refused with "precondition required", and a stale one with "precondition failed".
+- **R-29.** A read MAY be conditional and answer "not modified" when nothing changed.
 
-## 9. Versions
+**Versions**
 
-- **R-38.** A published version is immutable. Drafts change freely. Publishing is a deliberate step, and the first version is reviewed like every later one.
-- **R-39.** Versions of one resource share one set of records. So a change that would make old and new versions disagree about the data is breaking.
-- **R-40.** These changes are compatible: a new optional field, a new label, a new query ability, a new operation. These are breaking: removing or renaming a field, changing a type, making a field required. A breaking change needs a new, explicit migration, never a silent one.
-- **R-41.** A version that is being retired SHOULD send `Deprecation` and `Sunset` headers well before it stops. After that it answers with a clear `VERSION_RETIRED`. **(new)**
+- **R-30.** The address MUST name one version of the table definitions. A version in use MUST NOT change under a client.
+- **R-31.** What counts as compatible or breaking comes from the Table Spec (T-30). A breaking change MUST be a new version.
+- **R-32.** A version that is being retired SHOULD announce it well before it stops, and after that MUST answer with a clear `VERSION_RETIRED`.
 
-## 10. Access
+**Access**
 
-- **R-42.** The answer to "may this call do this?" is the intersection of the credential, the project, the credential's own ceiling, the published version, the inherited policy, the row rule, and the limits. If any says no, the answer is no.
-- **R-43.** Policy narrows from the top down (platform, organization, project, folder, resource). A child MUST NOT restore what a parent removed.
-- **R-44.** Credentials are named, scoped to a project and an operation set, shown once, and stored only as hashes. They SHOULD be revocable at once and SHOULD be rotatable. **(new)**
-- **R-45.** There MUST NOT be an unrestricted master key for customers.
-- **R-46.** An API for the browser MUST state its CORS rules. It SHOULD allow only the origins it was given. **(new)**
-- **R-47.** Roles claimed by an outside identity provider MUST be ignored. The API owns its own roles.
+- **R-33.** Access MUST be refused unless something allows it. The effective permission MUST be the intersection of the credential, its own ceiling, the table's declared access and any inherited policy.
+- **R-34.** Credentials MUST be named, limited to what they need, shown once, stored only as hashes, revocable at once and SHOULD be rotatable.
+- **R-35.** There MUST NOT be an unrestricted master credential for customers.
+- **R-36.** An API used from a browser MUST state its CORS rules, and SHOULD allow only the origins it was given.
+- **R-37.** Roles claimed by an outside identity provider MUST be ignored. The API owns its own roles.
 
-## 11. Validation and limits
+**Limits and fairness**
 
-- **R-48.** Every bound MUST be written down: field count, text length, request size, page size, requests per period. **(new)**
-- **R-49.** A request over a bound MUST fail with a clear error that names the bound.
-- **R-50.** An API MUST rate limit and answer `429` with `Retry-After`. It MAY add limit headers. **(new)**
+- **R-38.** Every bound MUST be documented: page size, request size, field sizes, requests per period.
+- **R-39.** A request over a bound MUST fail with an error that names the bound.
+- **R-40.** An API MUST rate limit, and MUST answer `429` with `Retry-After`.
 
-## 12. Seeing what happened (new)
+**Seeing what happened**
 
-- **R-51.** Every response carries a request ID. Every change is recorded with who or what made it, when and on which record, and the log never holds secrets or whole payloads.
-- **R-52.** An API SHOULD have a health address that needs no credential and shows no data.
-- **R-53.** Usage SHOULD be countable per credential, so a runaway client is found.
+- **R-41.** Every change MUST be recorded with who or what made it, when, and on which record. The record MUST NOT hold secrets or whole payloads.
+- **R-42.** An API SHOULD have a health address that needs no credential and shows no data.
+- **R-43.** Usage SHOULD be countable per credential, so a runaway client is found.
 
-## 13. Describing itself
+**Describing itself**
 
-- **R-54.** An API MUST publish an OpenAPI description of exactly what it accepts and returns.
-- **R-55.** An API SHOULD answer a "capabilities" request that tells a caller, in one call, what this credential may do, which resources exist, and their declared abilities and limits.
-- **R-56.** Every rule that has an observable result SHOULD have an example request and response in the documentation. **(new)**
+- **R-44.** An API MUST publish a machine-readable description of exactly what it accepts and returns.
+- **R-45.** An API SHOULD answer a capabilities call: in one request, what this credential may do and which resources and limits apply.
+- **R-46.** Every rule with an observable result SHOULD have an example request and answer in the documentation.
 
-## 14. Conformance checklist
+## 4. Conformance checklist
 
-Test an API against these. A box left unchecked is a gap, not necessarily a failure: write down why.
+Test an API against these. A box left unticked is a gap, not necessarily a failure: write down why.
 
-- [ ] C-01 Names are snake_case and URLs use names, not IDs
-- [ ] C-02 Platform fields cannot be written by a caller
-- [ ] C-03 A value of the wrong type is rejected, not converted
-- [ ] C-04 Every answer uses the envelope; every error uses the one shape with code and request_id
-- [ ] C-05 A disabled operation answers 403
-- [ ] C-06 Lists are paged, with documented default and maximum
+- [ ] C-01 Addresses are readable and contain names, not internal IDs
+- [ ] C-02 System-owned fields cannot be written
+- [ ] C-03 A value of the wrong type is refused with `422` and the field named
+- [ ] C-04 Every answer uses the envelope, and every error uses the one shape with a code and a request ID
+- [ ] C-05 An operation that is not offered answers "not allowed"
+- [ ] C-06 Lists are paged, with a documented default and maximum
 - [ ] C-07 A changed query with an old cursor fails
-- [ ] C-08 Data changed between pages gives 409 RESULT_SET_CHANGED
-- [ ] C-09 An undeclared filter, sort or parameter is rejected
+- [ ] C-08 Data changed between pages gives a clear conflict
+- [ ] C-09 An undeclared filter, sort or parameter is refused
 - [ ] C-10 The same create twice with one key makes one record
 - [ ] C-11 The same key with another body is refused
-- [ ] C-12 Update and delete without If-Match give 428; a stale one gives 412
+- [ ] C-12 A change without a version is refused; a stale one is refused
 - [ ] C-13 A new optional field does not break an old client
-- [ ] C-14 A call with no credential gets 401; a credential without the right scope gets 403
-- [ ] C-15 One tenant cannot reach another's data by changing an ID in the URL
-- [ ] C-16 Every bound is documented and exceeding it gives a clear error
-- [ ] C-17 Rate limiting answers 429 with Retry-After
-- [ ] C-18 The OpenAPI description matches what the API really does
+- [ ] C-14 No credential gives `401`; a credential without the right scope gives `403`
+- [ ] C-15 One tenant cannot reach another's data by changing an ID in the address
+- [ ] C-16 Every bound is documented, and going over it names the bound
+- [ ] C-17 Rate limiting answers `429` with `Retry-After`
+- [ ] C-18 The machine-readable description matches what the API really does
 - [ ] C-19 Logs hold no secrets and no whole payloads
 
-## 15. Profiles
+## 5. Appendix A: when the platform is limited
 
-A **profile** says which rules an API keeps in full and which it keeps in a reduced form, and says so openly.
+Some platforms cannot keep every rule, such as an API built on a Google Sheet and a Google script (Sheetrest), which cannot set HTTP statuses or read request headers. This is fine if the design says so openly. Say it in your skeleton, and tell clients how to cope.
 
-- **Full.** Every rule above. This is what NoCodeREST aimed at.
-- **Lite.** For APIs that cannot set HTTP statuses or read request headers, such as one built on a Google Sheet and Google Apps Script (Sheetrest).
-
-How Lite differs, so nobody is surprised:
-
-| Rule | Full | Lite |
+| Rule | Full | On a script that cannot set statuses or read headers |
 |---|---|---|
-| Status codes (R-8, section 5) | Real HTTP statuses | Always `200`. The body says `ok: true` or `ok: false` with the error code. A client MUST check `ok`, not the status |
-| Headers (`Idempotency-Key`, `If-Match`, `ETag`) | Headers | Sent in the request body and returned in the answer body, because the script cannot read headers |
-| Update and delete | `PATCH` and `DELETE` | Not offered to outside callers. The owner edits records directly. A `POST` with a `method` field is the fallback |
-| Concurrency (R-36) | `If-Match` | Only on owner updates, using the `revision` field |
-| Paging (R-24) | Signed cursors | A cursor with a version stamp; same promise |
-| Rate limiting (R-50) | `429` | A daily cap and an `ok: false`, `RATE_LIMITED` answer |
-| Credentials (R-44) | Scoped keys | None. Public tables or owner-only tables, nothing between |
+| Statuses (R-15) | Real HTTP statuses | Always `200`. The body says `ok: true` or `ok: false` with the error code. A client MUST check `ok`, not the status |
+| Retry key and version (R-25, R-28) | Headers | Sent in the request body and returned in the answer body |
+| Change and delete (R-2) | `PATCH` and `DELETE` for any caller | Not offered to outside callers. The owner edits records directly |
+| Paging (R-19) | Signed cursors | A cursor with a version stamp; same promise |
+| Rate limiting (R-40) | `429` | A daily cap, and `ok: false` with `RATE_LIMITED` |
+| Credentials (R-34) | Scoped keys | None: tables are public, or owner-only |
 
-## 16. The API card
+## 6. The skeleton: your own API spec
 
-Copy this, fill it in for your product, and keep it with the API. It is the one page that says what your API promises.
+Copy this into your project and fill it in. The decisions come from section 2; write the default or your own choice, and one line of reasoning.
 
 ```text
-API CARD
-Name:
-Owner:
-Base address:                       /api/v1/{project}/{resource}
-Profile:                            Full or Lite
-Status of this version:             draft, stable, deprecated (date)
+API SPEC FOR: <service name>        Version:        Owner:        Date:
+Builds on the table spec at:
 
-RESOURCES
-| Name | Fields (name: type, required?) | Operations | Who may use it |
+1. DECISIONS
+Address and version:
+Resource names:
+Operations and methods:
+Answer envelope:
+Error shape:
+Status codes:
+Retrying (key, how long kept):
+Concurrent changes:
+Paging (style, default and maximum size):
+Search, filter, sort (parameters):
+Partial change:
+Long work:
+Bulk:
+Credentials:
+Browsers (CORS):
+Rate limits:
+Retiring a version:
+Caching:
+Description (and where it lives):
+Tracing:
+Platform limits and how this design copes:
 
-QUERY ABILITIES
-| Resource.field | Search | Filter | Sort |
+2. RESOURCES
+| Resource | Table | Operations | Who may use it |
 
-LIMITS
+3. LIMITS
 Page size default and maximum:
-Largest field:
 Largest request:
 Requests per minute, per day:
-Idempotency keys remembered for:
 
-ACCESS
-Credentials and scopes:
-Browser origins allowed (CORS):
-
-ERRORS SPECIFIC TO THIS API
+4. ERRORS SPECIFIC TO THIS API
 | Code | Status | When |
 
-CONTACT AND CHANGES
+5. CHANGES
 Where changes are announced:
 How long a retired version keeps answering:
 ```
 
-## 17. Where this came from, and what is new
+## 7. Appendix B: how NoCodeREST decided
 
-The ten principles and rules R-1 to R-47 come from the NoCodeREST API standard, its decisions register and its agent skill, with the product-specific parts (organizations, plans, files, billing) removed. The rules marked **(new)** fill gaps that a general spec needs. What was added:
+NoCodeREST was a prototype that let people design tables and publish a REST API from them. It is the source of these principles. Its own choices were one way to fill in section 2, shown here as an example and not as the standard.
 
-- Error shape: details, request_id and retryable added (R-16 to R-20)
-- Rate limiting and 429 added (R-50)
-- Idempotency detail added: key reuse, how long it is kept (R-33)
-- Conditional reads with If-None-Match and 304 added (R-37)
-- PATCH null and merge rules added (R-14)
-- Deletion: 404 on a repeat added (R-15)
-- Ranges, in lists and sparse fields offered as options (R-30, R-31)
-- Long-running work with 202 offered (R-10)
-- Deprecation and Sunset headers added (R-41)
-- Credential rotation and CORS added (R-44, R-46)
-- Observability: request IDs, audit, health (R-51 to R-53)
-- A Lite profile, so Sheetrest is honest about what it cannot do (section 15)
-- Examples for each rule: still to write (R-56)
+| Decision | What NoCodeREST chose |
+|---|---|
+| Address | `/api/v{version}/{project}/{table_name}`; folders never in an address |
+| Operations | Five per table, each can be switched off; a disabled one answers `403` |
+| Envelope | `data`; a list adds `page` with `next_cursor`, `has_more`, `page_size` |
+| Errors | `{ "error": { "code", "message" } }` only, which is why this spec adds details, a request ID and a retry hint |
+| Retrying | An `Idempotency-Key` on every create |
+| Concurrent changes | `If-Match` on change and delete; `428` when missing, `412` when stale |
+| Paging | Signed cursors tied to the query and the data; `409 RESULT_SET_CHANGED` restarts; 20 per page, 50 at most |
+| Query | `q`, `filter.<field>`, `sort_by`, `sort_order`; undeclared ones refused |
+| Versions | Published versions never change; a retired one answers `VERSION_RETIRED` |
+| Credentials | Named, scoped keys with `data.read` and `data.write`; never a master key; roles from outside providers ignored |
+| Description | An OpenAPI file and a capabilities call, plus an agent skill |
 
 ## Changes
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.1 (draft) | 2026-12-09 | First draft from the NoCodeREST standard, with the additions marked **(new)** |
+| 0.1 (draft) | 2026-12-09 | First draft. Principles and rules distilled from NoCodeREST; its product choices moved to a worked example |
