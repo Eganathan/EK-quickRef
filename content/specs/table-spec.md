@@ -36,6 +36,7 @@ Each one holds whatever the service is. When a rule is unclear, the principle de
 | TP8 | **Access belongs to the table** | Who may do what is declared with the data, and the default is nobody | Security that lives elsewhere gets forgotten |
 | TP9 | **Bound everything** | Every size and count has a written limit | Unbounded fields become outages and bills |
 | TP10 | **Do not marry a storage engine** | The design says what the data is, not how it is stored | You can move from a sheet to SQL without redesigning |
+| TP11 | **Say what you guarantee** | The design states what is all-or-nothing, what happens when two writes meet, and when a write is safe, and says plainly what it does *not* promise | Nobody should assume transactions that are not there |
 
 ## 2. Decisions to make
 
@@ -61,6 +62,11 @@ Every data model decides these, on purpose or by accident. Decide them on purpos
 | **Changing a definition** | Draft, then reviewed, then a numbered version that never changes; versions share the records | One live definition, with the owner responsible for compatibility |
 | **Tenancy** | Say what scopes names and uniqueness (the table, the project, the tenant) | |
 | **Access** | The operations a table offers, who may read, who may add, and a row rule: all rows visible, or each record owned by its creator | Roles or sharing, when you need them |
+| **Atomicity** | One write to one record is all-or-nothing. A write across several records is **not offered** | All-or-nothing across records, only if your store really supports it |
+| **Consistency** | Every constraint (type, required, unique, link, limit) is checked before a write is acknowledged | Check later and repair, only for data that may be briefly wrong |
+| **Two writers at once** | Optimistic: each record has a revision; the second writer from the same starting point gets a conflict | Locks, when conflicts are common |
+| **What a reader sees** | Never half a record. A list read across pages restarts if the data changed | A snapshot of one moment, if your store gives it |
+| **Durability** | A write is acknowledged only once it survives a restart. Written backup frequency and recovery time | Faster acknowledgement with a stated risk of loss, for data that can be redone |
 | **Sensitive fields** | Marked, never searchable, never logged | |
 | **Limits** | Fields per table, tables per project, versions kept, written down | |
 
@@ -132,10 +138,20 @@ Table -> Version: described by
 - **T-32.** An identity (a version number, a field ID) MUST NOT be reused. A retired version MUST be refused with a clear error.
 - **T-33.** Deleting a record, and how long backups and tombstones are kept, MUST be written down.
 
+**Guarantees**
+
+- **T-34.** Atomicity: one write to one record MUST be all-or-nothing. Either every field changes or none does, even if the service stops halfway.
+- **T-35.** A write that touches several records MUST either be all-or-nothing, or MUST be declared as not offered or not guaranteed. It MUST NOT be silently partial.
+- **T-36.** Consistency: every constraint (types, required, unique, links, limits) MUST be checked before a write is acknowledged. A write that would break one MUST be refused and MUST leave the data unchanged.
+- **T-37.** Isolation: two writes to the same record that start from the same state MUST NOT both succeed. One wins and the other receives a conflict. Unique and link checks MUST hold even then (T-14, T-23).
+- **T-38.** A reader MUST NOT see half a record. The design MUST say whether a read across several pages sees one moment (a snapshot) or restarts when the data changed.
+- **T-39.** Durability: a write MUST NOT be acknowledged until it is stored where it survives a restart. Backup frequency and the time to recover MUST be written down.
+- **T-40.** A design MUST state its guarantees in one place: what is atomic, what is isolated, what is durable, and what is explicitly **not** guaranteed.
+
 **Limits**
 
-- **T-34.** Every limit MUST be documented: fields per table, tables per service, text length, versions kept.
-- **T-35.** Going over a limit MUST fail with an error that names the limit.
+- **T-41.** Every limit MUST be documented: fields per table, tables per service, text length, versions kept.
+- **T-42.** Going over a limit MUST fail with an error that names the limit.
 
 ## 4. Conformance checklist
 
@@ -155,6 +171,11 @@ Test a table design against these. A box left unticked is a gap, not necessarily
 - [ ] C-12 A version in use never changes, and a compatible change keeps old clients working
 - [ ] C-13 A breaking change is refused until a migration is run
 - [ ] C-14 Every limit is documented, and going over it names the limit
+- [ ] C-15 Stopping the service in the middle of a write leaves the record whole, either old or new
+- [ ] C-16 A write that breaks a constraint is refused and changes nothing
+- [ ] C-17 Two writers from the same state: one wins, the other gets a conflict
+- [ ] C-18 A write that was acknowledged is still there after a restart
+- [ ] C-19 The guarantees, and what is not guaranteed, are written down
 
 ## 5. Appendix A: when the platform is limited
 
@@ -168,6 +189,8 @@ Some platforms cannot keep every rule. This is fine if the design says so openly
 | Unique (T-14) | Enforced by the store | Checked by the script under a lock |
 | Relations (T-21 to T-24) | Yes | Not offered |
 | Access (T-28) | A row rule | A table is public or owner-only as a whole |
+| Atomicity (T-34) | The store rolls back | A lock keeps two requests apart, but **there is no rollback**: if the script stops midway, a record can be half written. Keep each write to one row, and say so |
+| Durability (T-39) | The store's own promise | Google's: a saved row stays, but recovery time is not yours to set |
 
 ## 6. The skeleton: your own table spec
 
@@ -195,6 +218,7 @@ Tenancy (what scopes names):
 Access (operations, who reads, who adds, row rule):
 Sensitive fields:
 Limits:
+Guarantees (atomic, consistent, isolated, durable) and what is NOT guaranteed:
 Platform limits and how this design copes:
 
 2. TABLES  (one card each)
@@ -225,6 +249,7 @@ NoCodeREST was a prototype that let people design tables and publish an API from
 | Relations | Same project; restrict on delete, never cascade |
 | Changing | Editable drafts; immutable published versions sharing one set of records; a breaking change returns `SCHEMA_MIGRATION_REQUIRED` |
 | Access | Five operations per table; public rows or owner-only rows; policy narrowing from platform to table |
+| Guarantees | Single-record conditional writes checked against the record's revision; one winner when two writers meet. It **did not** promise multi-record transactions, and warned against assuming them |
 | Limits (prototype) | Ten fields per table, ten tables per folder, three versions kept |
 
 ## Changes

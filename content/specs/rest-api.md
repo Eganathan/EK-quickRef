@@ -117,6 +117,8 @@ Table -> Version: described by
 
 **Retrying and changing together**
 
+How safe a retry or a change is depends on the guarantees the table states (T-34 to T-40). An API cannot promise more than its tables do.
+
 {{< tool name="sequence" title="Retrying and changing together" >}}
 Client -> API: create, with a retry key K
 API --> Client: created (the answer is lost)
