@@ -11,6 +11,7 @@
       {{ with .OutputFormats.Get "markdown" }}<a class="ek-btn" href="{{ .RelPermalink }}" download="{{ $name }}.md" title="Download this spec as Markdown, for people and agents">Markdown</a>{{ end }}
       <a class="ek-btn" href="https://raw.githubusercontent.com/Eganathan/{{ $.Site.Params.repository }}/master/content/{{ $.File.Path }}" target="_blank" rel="noopener" title="The source Markdown on GitHub">Raw ↗</a>
       <button type="button" class="ek-btn" data-print-spec title="Print or save as PDF">Print</button>
+      <a class="ek-btn" href="https://github.com/Eganathan/{{ $.Site.Params.repository }}/issues/new?title={{ printf "%s: " .Title | urlquery }}&amp;body={{ "Rule ID (for example T-17):\n\nWhat is wrong, unclear or missing:\n\nWhat it should say, and why:\n" | urlquery }}" target="_blank" rel="noopener" title="Suggest a correction to a rule on GitHub">Suggest a change ↗</a>
     </div>
     <p class="eyebrow">Spec</p>
     <h1>{{ .Title }}</h1>

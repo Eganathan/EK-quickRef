@@ -11,7 +11,7 @@ categories: ["specs"]
 
 A guide for designing the **REST API** of any new project or service, and for writing the design down so it can be reviewed and checked. **It builds on the [Table Spec](/specs/table-spec/):** the tables, types, constraints, abilities and versions are defined there. This spec says how a caller reaches them over HTTP. Define the tables first.
 
-It is not the spec of any one product. It gives you the principles, the decisions you have to make, and a skeleton to fill in for your own service. [NoCodeREST](/projects/nocoderest/) is shown at the end as one worked example, not as the standard.
+It is not the spec of any one product. It gives you the principles, the decisions you have to make, and a skeleton to fill in for your own service. [NoCodeREST](https://projects.eknath.dev/projects/nocoderest/) is shown at the end as one worked example, not as the standard.
 
 **How to use it.**
 
@@ -348,6 +348,26 @@ How long a retired version keeps answering: not applicable
 ```
 
 **What the dry run found.** The spec had no rule for a resource anyone may add to without signing in. R-47 now requires written abuse controls. The anonymous case also showed that "held for review" must look like success to the sender, so a spammer learns nothing; that is stated in the example, and is worth turning into a rule once we see it again.
+
+## 10. References
+
+Where a rule comes from, so you can check it and disagree with it.
+
+- **RFC 9110, HTTP Semantics**: methods, status codes, `ETag`, `If-Match` and conditional requests (R-2, R-28, R-29).
+- **RFC 6585, Additional HTTP Status Codes**: `428 Precondition Required` and `429 Too Many Requests` (R-28, R-40).
+- **RFC 9111, HTTP Caching**: how conditional reads and caching behave (R-29).
+- **RFC 9457, Problem Details for HTTP APIs**: a standard error format. This spec uses its own error shape and allows this as a second form (section 2).
+- **RFC 7396, JSON Merge Patch**: the merge behaviour of a partial change (R-7).
+- **RFC 8594, The Sunset HTTP Header Field** and **RFC 9745, The Deprecation HTTP Response Header Field**: announcing the end of a version (R-32).
+- **The Idempotency-Key HTTP Header Field** (an IETF Internet-Draft of the HTTP API working group, not yet a final standard; check its current status): the retry key (R-25, R-26).
+- **OpenAPI Specification 3.1**: the machine-readable description (R-44). https://spec.openapis.org/oas/v3.1.0.html
+- **OWASP API Security Top 10 (2023)**: the common ways APIs are attacked, useful next to R-33 to R-37 and R-41. https://owasp.org/API-Security/editions/2023/en/0x00-header/
+- **RFC 2119 and RFC 8174**: MUST, SHOULD and MAY.
+- **NoCodeREST** (archived, with its OpenAPI contract): the source of the principles and of the example in Appendix B. https://projects.eknath.dev/projects/nocoderest/
+
+Where a spec departs from a standard it says so, in its decisions table. Standards change, so check the current version before you rely on one.
+
+<!-- LATER: (1) a request and answer example for every rule (R-47 asks for it, so this spec should too); (2) a rule for "held for review looks like success to the sender" once the anonymous feedback build confirms it; (3) check every reference link again before calling this stable; (4) fill the skeleton in for a second real case before moving status from draft to stable. -->
 
 ## Changes
 

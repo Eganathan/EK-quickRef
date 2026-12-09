@@ -11,7 +11,7 @@ categories: ["specs"]
 
 A guide for designing the **tables** of any new project or service, and for writing the design down so it can be reviewed and checked. A table says what exists, what is allowed and what can be asked. An API only exposes it, which is why this spec comes before the [REST API Spec](/specs/rest-api/).
 
-It is not the spec of any one product. It gives you the principles, the decisions you have to make, and a skeleton to fill in for your own service. [NoCodeREST](/projects/nocoderest/) is shown at the end as one worked example, not as the standard.
+It is not the spec of any one product. It gives you the principles, the decisions you have to make, and a skeleton to fill in for your own service. [NoCodeREST](https://projects.eknath.dev/projects/nocoderest/) is shown at the end as one worked example, not as the standard.
 
 **How to use it.**
 
@@ -325,6 +325,20 @@ A breaking change (a renamed or removed column) is announced in the changelog an
 ```
 
 **What the dry run found.** Three gaps, now fixed above: the row rules had no "anyone adds, only the owner reads" option, so the feedback case did not fit; a table anyone can add to had no rule requiring abuse limits (T-26 now does); and the guarantees on a platform without rollback needed saying out loud, which is what the Guarantees line is for.
+
+## 10. References
+
+Where a rule comes from, so you can check it and disagree with it.
+
+- **RFC 2119 and RFC 8174**: the meaning of MUST, SHOULD and MAY (and why they are capitals).
+- **RFC 3339**: *Date and Time on the Internet: Timestamps*, the format used for time (T-8).
+- **Haerder and Reuter, "Principles of Transaction-Oriented Database Recovery"** (ACM Computing Surveys, 1983): where the word ACID comes from, behind the guarantees (T-34 to T-40).
+- **OWASP Application Security Verification Standard (ASVS)**: a long, numbered list of security requirements, useful next to T-15, T-26 and T-27. https://owasp.org/www-project-application-security-verification-standard/
+- **NoCodeREST** (archived, with its OpenAPI contract): the source of the principles and of the example in Appendix B. https://projects.eknath.dev/projects/nocoderest/
+
+Where a spec departs from a standard it says so, in its decisions table. Standards change, so check the current version before you rely on one.
+
+<!-- LATER: (1) a worked example for every rule; (2) a JSON Schema for a table definition (T-2); (3) the steps of a migration (T-31); (4) check every reference link again before calling this stable; (5) fill the skeleton in for a second real case before moving status from draft to stable. -->
 
 ## Changes
 
