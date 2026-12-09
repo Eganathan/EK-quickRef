@@ -1,18 +1,21 @@
-{{- /* QuickRef's three areas. Cheatsheets are scanned, Skills are run, References are links worth keeping. Presentation: shared ek-area-switch.html. */ -}}
-{{- $area := cond (eq .Section "skills") "skills" (cond (eq .Section "trove") "trove" "cheatsheets") -}}
+{{- /* QuickRef's four areas. Cheatsheets are scanned, Skills are run, Specs are built to and checked against, the Trove is links worth keeping. Presentation: shared ek-area-switch.html. */ -}}
+{{- $area := cond (in (slice "skills" "specs" "trove") .Section) .Section "cheatsheets" -}}
 {{- $all := .Site.RegularPages -}}
 {{- $nSkills := len (where $all "Section" "eq" "skills") -}}
+{{- $nSpecs := len (where $all "Section" "eq" "specs") -}}
 {{- $nRefs := len (where $all "Section" "eq" "trove") -}}
-{{- $nCheat := sub (len $all) (add $nSkills $nRefs) -}}
+{{- $nCheat := sub (len $all) (add (add $nSkills $nSpecs) $nRefs) -}}
 {{- $items := slice
   (dict "key" "cheatsheets" "title" "Cheatsheets" "href" ("/" | relURL) "count" $nCheat "current" (eq $area "cheatsheets"))
   (dict "key" "skills" "title" "Skills" "href" ("/skills/" | relURL) "count" $nSkills "current" (eq $area "skills"))
+  (dict "key" "specs" "title" "Specs" "href" ("/specs/" | relURL) "count" $nSpecs "current" (eq $area "specs"))
   (dict "key" "trove" "title" "Trove" "href" ("/trove/" | relURL) "count" $nRefs "current" (eq $area "trove")) -}}
 {{- $params := dict "label" "QuickRef areas" "items" $items -}}
 {{- /* A round back button before the switch, except on the three landing pages (home, /skills/, /references/). */ -}}
-{{- if not (or .IsHome (and .IsSection (in (slice "skills" "trove") .Section))) -}}
+{{- if not (or .IsHome (and .IsSection (in (slice "skills" "specs" "trove") .Section))) -}}
   {{- $back := dict "href" ("/" | relURL) "label" "All cheatsheets" -}}
   {{- if eq $area "skills" }}{{ $back = dict "href" ("/skills/" | relURL) "label" "All skills" }}{{ end -}}
+  {{- if eq $area "specs" }}{{ $back = dict "href" ("/specs/" | relURL) "label" "All specs" }}{{ end -}}
   {{- if eq $area "trove" }}{{ $back = dict "href" ("/trove/" | relURL) "label" "All of the Trove" }}{{ end -}}
   {{- $params = merge $params (dict "back" $back) -}}
 {{- end -}}

@@ -3,7 +3,7 @@
 
 > {{ .Site.Params.description }}
 
-QuickRef has three areas. **Cheatsheets** are short refreshers (commands and syntax). **Skills** are step-by-step procedures; each is also a SKILL.md file an agent can use. The **Trove** is a shelf of other people's work worth coming back to, each entry with the reason it is there.
+QuickRef has four areas. **Cheatsheets** are short refreshers (commands and syntax). **Skills** are step-by-step procedures; each is also a SKILL.md file an agent can use. **Specs** are standards to build to and check against, with numbered rules and a checklist. The **Trove** is a shelf of other people's work worth coming back to, each entry with the reason it is there.
 
 Every page is also served as Markdown: add `index.md` to its address. The links below already point to the Markdown copies.
 {{ define "pages" }}
@@ -31,6 +31,11 @@ Every page is also served as Markdown: add `index.md` to its address. The links 
 
 Each skill is a page and a SKILL.md: add `skill.md` to the skill's address (for example `{{ "skills/working-with-keel/skill.md" | absURL }}`).
 {{ template "pages" (dict "pages" (where .Site.RegularPages "Section" "skills").ByTitle) }}
+
+## Specs
+
+Each spec has numbered rules (R-1, R-2 and so on) and a checklist. Add `index.md` to its address for the Markdown copy.
+{{ template "pages" (dict "pages" (where .Site.RegularPages "Section" "specs").ByTitle) }}
 
 ## Trove
 {{ template "pages" (dict "pages" (where .Site.RegularPages "Section" "trove").ByTitle) }}

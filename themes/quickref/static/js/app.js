@@ -79,3 +79,75 @@ document.addEventListener('click', event => {
   frame.allow = 'encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen = true;
   box.replaceChildren(frame); box.classList.add('is-playing');
 });
+
+// A spec page: numbered rules you can link to, the standards keywords picked out, "new" marked, and a checklist you can tick (kept on this device).
+(() => {
+  const spec = document.querySelector('.spec');
+  const sheet = document.querySelector('.spec-sheet');
+  if (!spec || !sheet) return;
+  const key = `qref:spec:${sheet.dataset.spec}:checked`;
+
+  // Rules: "R-12." at the start of a list item becomes its address, so a rule can be cited and linked.
+  let rules = 0;
+  spec.querySelectorAll('li > strong:first-child').forEach(strong => {
+    const match = /^R-(\d+)\.$/.exec(strong.textContent.trim());
+    if (!match) return;
+    const item = strong.parentElement, link = document.createElement('a');
+    item.id = `r-${match[1]}`; item.classList.add('rule');
+    link.className = 'rule-id'; link.href = `#r-${match[1]}`; link.textContent = `R-${match[1]}`;
+    link.setAttribute('aria-label', `Link to rule R-${match[1]}`);
+    link.addEventListener('click', () => window.ekCopy?.(new URL(link.href).href, { done: `Link to R-${match[1]} copied` }));
+    strong.replaceWith(link);
+    rules++;
+  });
+  const count = document.querySelector('[data-spec-rules]');
+  if (count) count.textContent = rules ? String(rules) : '–';
+
+  // Keywords and the "new" marker, only inside rules.
+  const words = /\b(MUST NOT|MUST|SHOULD NOT|SHOULD|MAY)\b/g;
+  spec.querySelectorAll('li.rule').forEach(item => {
+    item.querySelectorAll('strong').forEach(strong => { if (strong.textContent.trim() === '(new)') { strong.className = 'badge-new'; strong.textContent = 'new'; } });
+    const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT, { acceptNode: node => (node.parentElement.closest('code, a, .badge-new') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      if (!words.test(node.textContent)) return;
+      words.lastIndex = 0;
+      const fragment = document.createDocumentFragment();
+      node.textContent.split(words).forEach(part => {
+        if (/^(MUST NOT|MUST|SHOULD NOT|SHOULD|MAY)$/.test(part)) { const kw = document.createElement('span'); kw.className = 'kw'; kw.textContent = part; fragment.append(kw); }
+        else fragment.append(part);
+      });
+      node.replaceWith(fragment);
+    });
+  });
+
+  // The checklist: tick as you test; the ticks stay in this browser.
+  const boxes = [...spec.querySelectorAll('li > input[type=checkbox]')];
+  if (boxes.length) {
+    let saved = []; try { saved = JSON.parse(localStorage.getItem(key)) || []; } catch { /* no storage */ }
+    const progress = document.createElement('div'), label = document.createElement('span'), bar = document.createElement('span'), fill = document.createElement('i'), reset = document.createElement('button');
+    progress.className = 'spec-progress'; bar.className = 'bar'; bar.append(fill);
+    reset.type = 'button'; reset.className = 'ek-btn ek-btn-sm'; reset.textContent = 'Clear ticks';
+    label.setAttribute('role', 'status');
+    progress.append(label, bar, reset);
+    boxes[0].closest('ul').before(progress);
+    const update = () => {
+      const done = boxes.filter(box => box.checked).length;
+      label.textContent = `${done} of ${boxes.length} checked`;
+      fill.style.width = `${(done / boxes.length) * 100}%`;
+      try { localStorage.setItem(key, JSON.stringify(boxes.flatMap((box, i) => (box.checked ? [i] : [])))); } catch { /* no storage */ }
+    };
+    boxes.forEach((box, i) => {
+      box.disabled = false;
+      box.setAttribute('aria-label', box.parentElement.textContent.trim());
+      box.checked = saved.includes(i);
+      box.addEventListener('change', () => { box.toggleAttribute('checked', box.checked); update(); });
+      box.toggleAttribute('checked', box.checked);
+    });
+    reset.addEventListener('click', () => { boxes.forEach(box => { box.checked = false; box.removeAttribute('checked'); }); update(); });
+    update();
+  }
+
+  document.querySelector('[data-copy-spec-link]')?.addEventListener('click', event => window.ekCopy(window.location.href.split('#')[0], { button: event.currentTarget, done: 'Link to this spec copied' }));
+  document.querySelector('[data-print-spec]')?.addEventListener('click', () => window.print());
+})();

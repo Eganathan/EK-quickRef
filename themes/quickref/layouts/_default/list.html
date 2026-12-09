@@ -3,6 +3,8 @@
 {{ if eq .Section "skills" }}
 {{- /* /skills/ is the landing page with the Skills panel open (partials/landing.html). */ -}}
 {{ partial "landing.html" (dict "page" . "active" "skills") }}
+{{ else if eq .Section "specs" }}
+{{ partial "landing.html" (dict "page" . "active" "specs") }}
 {{ else if eq .Section "trove" }}
 {{ partial "landing.html" (dict "page" . "active" "trove") }}
 {{ else }}

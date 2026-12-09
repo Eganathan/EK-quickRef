@@ -1,12 +1,13 @@
 {{- /* The one landing page: Cheatsheets, Skills and References are three panels of the same page. The switch flips them in place (app.js);
        /, /skills/ and /references/ are the same page with a different panel open, so links and no-JS visits still work.
-       Parameters: page (the current page), active ("cheatsheets", "skills" or "trove"). */ -}}
+       Parameters: page (the current page), active ("cheatsheets", "skills", "specs" or "trove"). */ -}}
 {{ $page := .page }}
 {{ $active := .active }}
 {{ $all := $page.Site.RegularPages }}
 {{ $skillPages := where $all "Section" "eq" "skills" }}
 {{ $refPages := where $all "Section" "eq" "trove" }}
-{{ $cheatPages := where (where $all "Section" "ne" "skills") "Section" "ne" "trove" }}
+{{ $specPages := where $all "Section" "eq" "specs" }}
+{{ $cheatPages := where (where (where $all "Section" "ne" "skills") "Section" "ne" "trove") "Section" "ne" "specs" }}
 {{ $repo := printf "https://github.com/Eganathan/%s/tree/master/content" $page.Site.Params.repository }}
 
 {{- /* Cheatsheets: grouped by what they are about; the folder decides the group. */ -}}
@@ -68,6 +69,21 @@
   "railItems" (slice (dict "title" "All skills" "href" ("/skills/" | relURL) "symbol" "⇢" "count" (len $skillPages) "current" true))
   "railNote" (dict "title" "Read it, run it." "text" "Open a skill and follow its steps in order, or copy its link into your agent." "link" "Suggest a skill ↗" "href" (printf "%s/skills" $repo))
   "groups" (slice (dict "id" "skills" "title" "Skills" "pages" $skillPages))) }}
+</div>
+
+<div data-area-panel="specs" data-title="Specs · {{ $page.Site.Title }} · Eknath"{{ if ne $active "specs" }} hidden{{ end }}>
+{{ partial "library.html" (dict
+  "headingTag" (cond (eq $active "specs") "h1" "h2")
+  "eyebrow" "The developer's spec shelf"
+  "headline" "Build it right.<br><span class=\"gradient-text\">Check it twice.</span>"
+  "description" "Standards to build to and check against. Each spec has numbered rules, a checklist and a template to fill in for your own product, and the same text is served as Markdown so an agent can follow it too."
+  "meta" (slice (printf "%d %s" (len $specPages) (cond (eq (len $specPages) 1) "spec" "specs")) "Numbered rules" "A checklist for each")
+  "noun" "specs" "nounOne" "spec" "total" (len $specPages)
+  "placeholder" "Filter these specs…"
+  "railLabel" "Specs"
+  "railItems" (slice (dict "title" "All specs" "href" ("/specs/" | relURL) "symbol" "§" "count" (len $specPages) "current" true))
+  "railNote" (dict "title" "Follow it, then check it." "text" "Open a spec, fill in its template for your product, then tick through its checklist." "link" "Suggest a spec ↗" "href" (printf "%s/specs" $repo))
+  "groups" (slice (dict "id" "specs" "title" "Specs" "pages" $specPages))) }}
 </div>
 
 <div data-area-panel="trove" data-title="Trove · {{ $page.Site.Title }} · Eknath"{{ if ne $active "trove" }} hidden{{ end }}>
