@@ -20,6 +20,17 @@ It is not the spec of any one product. It gives you the principles, the decision
 3. Copy the skeleton (section 6) into your own project and fill it in. That document is **your** API spec.
 4. Test it against the rules (section 3) and the checklist (section 4).
 
+**How to read this spec.**
+
+- Every rule has an ID (`T-17`, `R-25`) so you can cite it in a review, link to it, and tick it off. IDs never change, even when rules are added.
+- **MUST** means required. **SHOULD** means expected unless you write down why not. **MAY** means optional.
+- A rule marked "decision" follows the choice you made in section 2. Say the choice in your skeleton, and the rule then holds you to it.
+- Words you may not know are explained in plain language in the appendix "Plain meanings".
+
+**Using it with an AI agent.** Give the agent this page as Markdown (the **Markdown** button under the title) and this instruction:
+
+> Design the REST API for the service described below using this spec. Go through section 2 and take the recommended default unless the service needs otherwise, saying why in one line. Fill in the skeleton in section 6 completely. Then test the result against every rule and checklist item and list each rule you could not meet, with the reason. Do not invent requirements the service did not state: ask instead.
+
 ## 1. The principles
 
 Each one holds whatever the service is. When a rule is unclear, the principle decides.
@@ -157,18 +168,19 @@ API --> Client: refused: version mismatch
 - **R-38.** Every bound MUST be documented: page size, request size, field sizes, requests per period.
 - **R-39.** A request over a bound MUST fail with an error that names the bound.
 - **R-40.** An API MUST rate limit, and MUST answer `429` with `Retry-After`.
+- **R-41.** A resource that anyone may add to without signing in MUST have abuse controls, written down: a size limit, caps per hour and per day, a way to hold suspect entries aside for the owner, and a way to tighten them when under attack.
 
 **Seeing what happened**
 
-- **R-41.** Every change MUST be recorded with who or what made it, when, and on which record. The record MUST NOT hold secrets or whole payloads.
-- **R-42.** An API SHOULD have a health address that needs no credential and shows no data.
-- **R-43.** Usage SHOULD be countable per credential, so a runaway client is found.
+- **R-42.** Every change MUST be recorded with who or what made it, when, and on which record. The record MUST NOT hold secrets or whole payloads.
+- **R-43.** An API SHOULD have a health address that needs no credential and shows no data.
+- **R-44.** Usage SHOULD be countable per credential, so a runaway client is found.
 
 **Describing itself**
 
-- **R-44.** An API MUST publish a machine-readable description of exactly what it accepts and returns.
-- **R-45.** An API SHOULD answer a capabilities call: in one request, what this credential may do and which resources and limits apply.
-- **R-46.** Every rule with an observable result SHOULD have an example request and answer in the documentation.
+- **R-45.** An API MUST publish a machine-readable description of exactly what it accepts and returns.
+- **R-46.** An API SHOULD answer a capabilities call: in one request, what this credential may do and which resources and limits apply.
+- **R-47.** Every rule with an observable result SHOULD have an example request and answer in the documentation.
 
 ## 4. Conformance checklist
 
@@ -190,7 +202,7 @@ Test an API against these. A box left unticked is a gap, not necessarily a failu
 - [ ] C-14 No credential gives `401`; a credential without the right scope gives `403`
 - [ ] C-15 One tenant cannot reach another's data by changing an ID in the address
 - [ ] C-16 Every bound is documented, and going over it names the bound
-- [ ] C-17 Rate limiting answers `429` with `Retry-After`
+- [ ] C-17 Rate limiting answers `429` with `Retry-After`, and an anyone-may-add resource has written abuse controls
 - [ ] C-18 The machine-readable description matches what the API really does
 - [ ] C-19 Logs hold no secrets and no whole payloads
 
@@ -272,8 +284,73 @@ NoCodeREST was a prototype that let people design tables and publish a REST API 
 | Credentials | Named, scoped keys with `data.read` and `data.write`; never a master key; roles from outside providers ignored |
 | Description | An OpenAPI file and a capabilities call, plus an agent skill |
 
+## 8. Appendix C: plain meanings
+
+- **Idempotency key:** a unique label the client puts on a create. Send the same label twice and the API makes one record, so retrying is safe.
+- **ETag:** a label for the current version of a record, returned on a read.
+- **If-Match:** the client sends the ETag back on a change, meaning "only change it if it is still this version".
+- **Precondition failed or required:** the version did not match, or was not sent.
+- **Envelope:** the fixed outer shape every answer has, such as `data` and `page`.
+- **Cursor:** a marker for "where the next page starts", opaque to the client.
+- **CORS:** the browser rule on which websites may call your API from a page.
+- **Scope:** what a credential is allowed to do, such as read only.
+- **Rate limit:** a cap on how many requests are allowed in a period.
+- **Idempotent:** doing it twice has the same effect as doing it once.
+
+## 9. Appendix D: a worked example
+
+A filled-in skeleton for the `feedback` API of Sheetrest, built on the filled-in table spec in the Table Spec's Appendix D. It runs on a Google script, so it uses the sheet column of Appendix A.
+
+```text
+API SPEC FOR: Sheetrest, feedback        Version: 0.1        Owner: Eknath        Date: 2026-12-09
+Builds on the table spec at: Table Spec, Appendix D
+
+1. DECISIONS
+Address and version:   one script address; the table named in the request: table=feedback
+Resource names:        feedback
+Operations and methods: add a message: POST. List and read: owner only
+Answer envelope:       always HTTP 200. Body: { ok, data } or { ok:false, error }   (platform limit)
+Error shape:           { ok:false, error: { code, message, details, request_id, retryable } }
+Status codes:          not available. Use error.code: VALIDATION_FAILED, RATE_LIMITED, NOT_ALLOWED, SERVER_ERROR
+Retrying:              a key sent in the body, remembered 24 hours
+Concurrent changes:    only the owner edits, so no version needed; the owner sees the latest row
+Paging:                owner list, 50 per page, a cursor with a version stamp
+Search, filter, sort:  owner only: filter.status, filter.kind, newest first
+Partial change:        owner may change status only
+Long work:             none
+Bulk:                  none
+Credentials:           none for adding. The owner signs in with Google; owner calls are on the other deployment
+Browsers (CORS):       the site that hosts the form, as far as a script allows
+Rate limits:           20 adds an hour and 200 a day for the whole table; over the cap gives ok:false RATE_LIMITED
+Retiring a version:    not applicable, one live version
+Caching:               none
+Description (where):   ?describe returns an OpenAPI file
+Tracing:               request_id in the body
+Platform limits:       see Appendix A. No HTTP statuses, no headers, no rollback
+
+2. RESOURCES
+| Resource | Table    | Operations                       | Who may use it |
+| feedback | feedback | create (public); list, get, update, delete (owner) | anyone adds, owner reads |
+
+3. LIMITS
+Page size default and maximum: 50 and 100
+Largest request: 4 KB
+Requests per minute, per day: 20 adds an hour, 200 a day
+
+4. ERRORS SPECIFIC TO THIS API
+| Code            | Status | When |
+| RATE_LIMITED    | 200 (ok:false) | the hourly or daily cap is reached |
+| HELD_FOR_REVIEW | 200 (ok:true)  | the entry looked like spam and was put aside; the sender is told it was received |
+
+5. CHANGES
+Where changes are announced: the Sheetrest changelog
+How long a retired version keeps answering: not applicable
+```
+
+**What the dry run found.** The spec had no rule for a resource anyone may add to without signing in. R-47 now requires written abuse controls. The anonymous case also showed that "held for review" must look like success to the sender, so a spammer learns nothing; that is stated in the example, and is worth turning into a rule once we see it again.
+
 ## Changes
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.1 (draft) | 2026-12-09 | First draft. Principles and rules distilled from NoCodeREST; its product choices moved to a worked example |
+| 0.1 (draft) | 2026-12-09 | First draft. Principles and rules distilled from NoCodeREST; its product choices moved to a worked example. Added: how to read it, agent instructions, plain meanings, a filled-in example, and the abuse-controls rule found by trying it |

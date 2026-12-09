@@ -20,6 +20,17 @@ It is not the spec of any one product. It gives you the principles, the decision
 3. Copy the skeleton (section 6) into your own project and fill it in. That document is **your** table spec.
 4. Test it against the rules (section 3) and the checklist (section 4).
 
+**How to read this spec.**
+
+- Every rule has an ID (`T-17`, `R-25`) so you can cite it in a review, link to it, and tick it off. IDs never change, even when rules are added.
+- **MUST** means required. **SHOULD** means expected unless you write down why not. **MAY** means optional.
+- A rule marked "decision" follows the choice you made in section 2. Say the choice in your skeleton, and the rule then holds you to it.
+- Words you may not know are explained in plain language in the appendix "Plain meanings".
+
+**Using it with an AI agent.** Give the agent this page as Markdown (the **Markdown** button under the title) and this instruction:
+
+> Design the tables for the service described below using this spec. Go through section 2 and take the recommended default unless the service needs otherwise, saying why in one line. Fill in the skeleton in section 6 completely. Then test the result against every rule and checklist item and list each rule you could not meet, with the reason. Do not invent requirements the service did not state: ask instead.
+
 ## 1. The principles
 
 Each one holds whatever the service is. When a rule is unclear, the principle decides.
@@ -61,7 +72,7 @@ Every data model decides these, on purpose or by accident. Decide them on purpos
 | **Deleting** | Remove the values, keep a tombstone, state the retention | Hard delete if nothing refers back |
 | **Changing a definition** | Draft, then reviewed, then a numbered version that never changes; versions share the records | One live definition, with the owner responsible for compatibility |
 | **Tenancy** | Say what scopes names and uniqueness (the table, the project, the tenant) | |
-| **Access** | The operations a table offers, who may read, who may add, and a row rule: all rows visible, or each record owned by its creator | Roles or sharing, when you need them |
+| **Access** | The operations a table offers, who may read, who may add, and a row rule: all rows visible; each record owned by its creator; or anyone may add but only the owner reads (a feedback box) | Roles or sharing, when you need them |
 | **Atomicity** | One write to one record is all-or-nothing. A write across several records is **not offered** | All-or-nothing across records, only if your store really supports it |
 | **Consistency** | Every constraint (type, required, unique, link, limit) is checked before a write is acknowledged | Check later and repair, only for data that may be briefly wrong |
 | **Two writers at once** | Optimistic: each record has a revision; the second writer from the same starting point gets a conflict | Locks, when conflicts are common |
@@ -126,9 +137,9 @@ Table -> Version: described by
 **Operations and access**
 
 - **T-25.** A table MUST declare which operations exist. An operation that is not declared does not exist.
-- **T-26.** Access MUST be declared with the table, and the default MUST be no access.
+- **T-26.** Access MUST be declared with the table, and the default MUST be no access. A table that anyone may add to MUST also state its abuse limits: how many adds, how large, how often.
 - **T-27.** Policy MUST narrow from the top down. A lower level MUST NOT restore what a higher level removed, and the effective permission is the intersection of all of them.
-- **T-28.** A row rule MUST come from a small fixed set that you list, for example all rows visible, or each record owned by whoever created it.
+- **T-28.** A row rule MUST come from a small fixed set that you list, for example all rows visible, each record owned by whoever created it, or anyone may add but only the owner may read (a feedback box, where the sender is anonymous and so owns nothing).
 
 **Change**
 
@@ -166,7 +177,7 @@ Test a table design against these. A box left unticked is a gap, not necessarily
 - [ ] C-07 A duplicate in a unique field fails, even for two writes at once
 - [ ] C-08 Only declared abilities work for search, filter and sort
 - [ ] C-09 A link needs an existing target, and a linked target cannot be deleted
-- [ ] C-10 Access is declared with the table, and the default is no access
+- [ ] C-10 Access is declared with the table, and the default is no access. If anyone may add, abuse limits are written down
 - [ ] C-11 A sensitive field is not searchable and not logged
 - [ ] C-12 A version in use never changes, and a compatible change keeps old clients working
 - [ ] C-13 A breaking change is refused until a migration is run
@@ -252,8 +263,71 @@ NoCodeREST was a prototype that let people design tables and publish an API from
 | Guarantees | Single-record conditional writes checked against the record's revision; one winner when two writers meet. It **did not** promise multi-record transactions, and warned against assuming them |
 | Limits (prototype) | Ten fields per table, ten tables per folder, three versions kept |
 
+## 8. Appendix C: plain meanings
+
+- **Atomic:** all of it happens or none of it does. Never half.
+- **Revision:** a number on each record that goes up with every change, so two people editing the same record can be told apart.
+- **Optimistic conflict:** both people edit freely; the second to save is told "someone changed it first" instead of silently overwriting.
+- **Tombstone:** a small marker left where a record was deleted, so you can tell "deleted" from "never existed".
+- **Soft delete:** marking a record deleted instead of removing it.
+- **Snapshot:** a read that sees the data as it was at one moment.
+- **Cascade:** deleting one record automatically deleting the records that link to it.
+- **Tenant:** one customer or owner whose data must stay apart from the others.
+- **Breaking change:** a change that would make an existing client or stored record stop working.
+- **Migration:** a planned, explicit step that moves existing records to a new shape.
+- **Sensitive field:** a field whose value must be protected, such as an email address.
+
+## 9. Appendix D: a worked example
+
+A filled-in skeleton for a real case: the `feedback` table of Sheetrest, where anyone can send a message anonymously and only the owner reads it. It was filled in using nothing but this spec. **Notice what it had to say about the platform**, because a Google Sheet cannot do everything a database can.
+
+```text
+TABLE SPEC FOR: Sheetrest, feedback        Version: 0.1        Owner: Eknath        Date: 2026-12-09
+
+1. DECISIONS
+Name style:            snake_case (default)
+ID format:             opaque random ID made by the script (default)
+System fields:         id, created_at, updated_at (default). No revision: only the owner edits
+Time format:           RFC 3339, UTC (default)
+Types allowed:         text, choice
+Text limit:            message 2000 characters, contact 240. Reason: a note, not an essay
+Money:                 not used
+Empty values:          message required; contact optional; null and left-out treated the same (a sheet cell cannot tell)
+Defaults:              kind "other", status "new"
+Uniqueness scope:      none. Repeat messages are spam control, not a unique rule
+Abilities:             owner may filter on status and kind and sort by created_at. Nothing is public. No search
+Relations:             none
+Deleting (retention):  the owner deletes the row. No tombstone. Kept until the owner deletes it
+Changing a definition: one live definition; the owner keeps changes compatible
+Tenancy:               one sheet per owner
+Access:                operations: create, list, get, update, delete. Anyone: create only. Owner: all.
+                       Row rule: anyone may add, only the owner reads
+Sensitive fields:      contact
+Limits:                5 fields, 2000 characters, abuse limits per hour and per day (see the API spec)
+Guarantees:            a write is one new row, added under a lock, so two writes cannot collide.
+                       NOT guaranteed: rollback (a stopped script can leave one half-written row),
+                       exact duplicate detection when many arrive at the same moment
+Platform limits:       sheet, so see Appendix A. Renaming a column heading is a breaking change
+
+2. TABLES
+Table: feedback / Feedback / what visitors tell me, anonymously
+| Field   | Label   | Type   | Required | Default | Unique | Search | Filter | Sort | Sensitive | Notes |
+| message | Message | text   | yes      |         | no     | no     | no     | no   | no        | up to 2000 |
+| contact | Contact | text   | no       |         | no     | no     | no     | no   | yes       | up to 240, optional reply address |
+| kind    | Kind    | choice | no       | other   | no     | no     | yes    | no   | no        | idea, bug, praise, other |
+| status  | Status  | choice | no       | new     | no     | no     | yes    | no   | no        | new, read, done. Only the owner may set it |
+Relations: none
+Operations that exist: create, list, get, update, delete
+Who may read / add / row rule: owner reads; anyone adds; anyone may add, only the owner reads
+
+3. CHANGES
+A breaking change (a renamed or removed column) is announced in the changelog and run by hand by the owner.
+```
+
+**What the dry run found.** Three gaps, now fixed above: the row rules had no "anyone adds, only the owner reads" option, so the feedback case did not fit; a table anyone can add to had no rule requiring abuse limits (T-26 now does); and the guarantees on a platform without rollback needed saying out loud, which is what the Guarantees line is for.
+
 ## Changes
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.1 (draft) | 2026-12-09 | First draft. Principles and rules distilled from NoCodeREST; its product choices moved to a worked example |
+| 0.1 (draft) | 2026-12-09 | First draft. Principles and rules distilled from NoCodeREST; its product choices moved to a worked example. Added: how to read it, agent instructions, plain meanings, a filled-in example, and an anyone-adds row rule found by trying it |
