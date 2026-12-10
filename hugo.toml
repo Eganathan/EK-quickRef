@@ -32,7 +32,7 @@ theme = "quickref"
 [services.rss]
   limit = -1
 
-# Every page has a Markdown copy (<page>/index.md). Only pages that list "Skill" in their front matter outputs (the three skills) are also served as a SKILL.md agent skill.
+# Every page has a Markdown copy (<page>/index.md). Only pages that list "Skill" in their front matter outputs (the skills) are also served as a SKILL.md agent skill.
 [outputFormats.Markdown]
   mediaType = "text/markdown"
   baseName = "index"
