@@ -3,7 +3,6 @@ title: "Kepty Spec"
 description: "Kepty: how an app keeps a local copy of remote data it can trust, without juggling: principles, the decisions every data layer makes, numbered rules, a checklist and a skeleton to fill in. For any client app, on any platform."
 date: 2026-12-09
 weight: 3
-draft: true
 spec_version: "0.1"
 spec_status: "draft"
 tags: ["repository", "cache", "offline-first", "sync", "data-layer", "spec", "principles"]
