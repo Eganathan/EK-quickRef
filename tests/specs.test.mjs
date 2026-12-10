@@ -6,7 +6,7 @@ const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const specFiles = readdirSync(new URL('content/specs/', root)).filter(f => f.endsWith('.md') && f !== '_index.md');
 const specs = Object.fromEntries(specFiles.map(f => [f.replace(/\.md$/, ''), read(`content/specs/${f}`)]));
-const prefixOf = { 'table-spec': 'T', 'rest-api': 'R', 'resource-repository': 'P' };
+const prefixOf = { 'table-spec': 'T', 'rest-api': 'R', 'kepty': 'P' };
 const rulesOf = text => [...text.matchAll(/^- \*\*([RTP])-(\d+)\.\*\*/gm)].map(m => ({ prefix: m[1], n: Number(m[2]) }));
 const body = text => text.replace(/^---[\s\S]*?---\n/, '').replace(/<!--[\s\S]*?-->/g, '');
 
