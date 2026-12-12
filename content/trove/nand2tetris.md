@@ -7,7 +7,7 @@ refkind: "collection"
 link: "https://www.nand2tetris.org/"
 cta: "https://www.coursera.org/learn/build-a-computer"
 cta_label: "Part I on Coursera"
-why: "It takes me, and hopefully you, back to the basics: from where computing started to where we are now. We live so high above the layers of abstraction, and going through this lets you almost touch the bare ground, feel grounded and acknowledge what everything rests on. It starts with Boolean algebra and builds a basic computer, which is rare and pure."
+why: "We live so high above the layers of abstraction that we rarely touch what everything rests on; this course takes you back to the basics, from Boolean algebra up to a working computer, until you almost touch the bare ground and feel grounded. It is rare and pure, and it helps me, and hopefully you, acknowledge how we got here."
 added: 2026-12-12
 categories: ["trove"]
 tags: ["nand2tetris", "computer-architecture", "learning", "course", "coursera", "free", "noam-nisan", "shimon-schocken"]
