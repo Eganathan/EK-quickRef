@@ -7,7 +7,7 @@ refkind: "collection"
 link: "https://www.nand2tetris.org/"
 cta: "https://www.coursera.org/learn/build-a-computer"
 cta_label: "Part I on Coursera"
-why: "The whole course in one place: you build a computer from the ground up instead of reading about one. Everything on the official site is free and open source for non-profit use, and Coursera lets you audit both parts for free."
+why: "It takes me, and hopefully you, back to the basics: from where computing started to where we are now. We live so high above the layers of abstraction, and going through this lets you almost touch the bare ground, feel grounded and acknowledge what everything rests on. It starts with Boolean algebra and builds a basic computer, which is rare and pure."
 added: 2026-12-12
 categories: ["trove"]
 tags: ["nand2tetris", "computer-architecture", "learning", "course", "coursera", "free", "noam-nisan", "shimon-schocken"]
