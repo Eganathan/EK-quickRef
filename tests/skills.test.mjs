@@ -22,6 +22,11 @@ for (const s of skills) {
     assert.ok(!/[<>]/.test(desc), 'K-5: no angle brackets in the description');
     assert.ok(s.text.split('\n').length < 500, `K-6: ${s.text.split('\n').length} lines`);
   });
+  test(`${s.file}: a personal skill is titled "<Site or tool>: <Job>", a general one is not (K-3, K-22)`, () => {
+    const personal = /^tags: \[.*"personal"/m.test(s.fm), title = field(s.fm, 'title');
+    if (personal) assert.match(title, /^[A-Za-z][\w ]*: \S/, 'a personal skill needs "Site: Job" as its title');
+    else assert.doesNotMatch(title, /^[A-Za-z][\w ]*: \S/, 'a "Site: Job" title needs the personal tag');
+  });
   test(`${s.file}: sections in order, agent section before the Quick Reference`, () => {
     const order = ['## Overview', '## Before You Begin', '## The Steps', '## If an AI Agent Runs This Skill', '## Quick Reference', '## See Also'];
     const at = order.map(h => s.body.indexOf(`\n${h}\n`));

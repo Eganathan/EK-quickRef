@@ -53,7 +53,7 @@ Every spec decides these, on purpose or by accident. Decide them on purpose, and
 
 | Decision | Recommended default | Other options, and when |
 |---|---|---|
-| **Subject and title** | "<Subject> Spec", with a subject specific enough to be unambiguous | A shorter name, if nothing else on the site could be confused with it |
+| **Subject and title** | "<Subject> Spec", with a subject specific enough to be unambiguous; "<Site or tool>: <Subject>" for a `personal` spec | A shorter name, if nothing else on the site could be confused with it |
 | **Rule letter** | One capital letter that no other spec on the site uses | Two letters, if the site has more specs than letters |
 | **Rule style** | MUST, SHOULD and MAY, in the sense of RFC 2119 and RFC 8174 | Plain "is" and "is not", for a short spec with no choices |
 | **Sections** | The fixed order in F-5 | Fewer sections, when a section would be empty |
@@ -74,7 +74,7 @@ These are what a spec following this format must do, whatever choices it made ab
 
 - **F-1.** A spec MUST cover one subject, and its first paragraph MUST say what it covers and what it leaves out.
 - **F-2.** A spec MUST be general. The names of one product, site or person MUST NOT appear in its principles, decisions or rules. They belong in an example or an appendix that says it is one example. The one exception is a spec meant only for its owner's own use, which carries the tag `personal` (F-22).
-- **F-3.** The title MUST name the subject and the kind, as "<Subject> Spec", specific enough that no other spec could be meant by it.
+- **F-3.** The title MUST name the subject and the kind, as "<Subject> Spec", specific enough that no other spec could be meant by it. The title of a spec tagged `personal` MUST also name the site or tool it belongs to, as "<Site or tool>: <Subject>" (for example "QRef: Specs Article Format"), so that a reader can tell at once what it is for.
 - **F-4.** A spec MUST say how to use it (steps) and how to read it (IDs and the meaning of MUST, SHOULD and MAY).
 
 **Structure**
@@ -128,7 +128,7 @@ Test a spec against these. A box left unticked is a gap, not necessarily a failu
 
 - [ ] C-01 The first paragraph says what the spec covers and what it leaves out
 - [ ] C-02 No product, site or person is named in the principles, decisions or rules, unless the spec is tagged `personal`
-- [ ] C-03 The title is "<Subject> Spec" and could not be confused with another spec
+- [ ] C-03 The title is "<Subject> Spec" and could not be confused with another spec; a `personal` spec is titled "<Site or tool>: <Subject>"
 - [ ] C-04 It says how to use it and how to read it
 - [ ] C-05 The sections are in the order of F-5, with at most one added section of its own between Decisions and Rules
 - [ ] C-06 Principles and decisions are tables of the form in F-6 and F-7
@@ -264,4 +264,4 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.1 (draft) | 2026-12-12 | First draft. Written from the four specs already on this site: their shared structure, and what each did differently. 10 principles, 28 rules, a 23-item checklist and a skeleton. |
+| 0.1 (draft) | 2026-12-12 | First draft. A `personal` spec is titled "<Site or tool>: <Subject>" (F-3). Written from the four specs already on this site: their shared structure, and what each did differently. 10 principles, 28 rules, a 23-item checklist and a skeleton. |

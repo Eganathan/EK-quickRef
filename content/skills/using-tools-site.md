@@ -1,6 +1,6 @@
 ---
 outputs: ["HTML", "Markdown", "Skill"]
-title: "Using the Tools Site (for agents)"
+title: "Tools: Using the Site (for agents)"
 name: using-tools-site
 date: 2026-12-10T00:00:00Z
 draft: false

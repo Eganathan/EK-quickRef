@@ -53,7 +53,7 @@ Every skill decides these, on purpose or by accident. Decide them on purpose, an
 
 | Decision | Recommended default | Other options, and when |
 |---|---|---|
-| **The job and the title** | "Verb-ing + the thing", specific enough that no other skill could be meant | A noun phrase, for a skill about using one named thing |
+| **The job and the title** | "Verb-ing + the thing", specific enough that no other skill could be meant; "<Site or tool>: <Job>" for a `personal` skill | A noun phrase, for a skill about using one named thing |
 | **The name (the file)** | Lowercase letters, digits and hyphens, up to 64 characters, the same as the page's file name | A different name, if the page's name would clash with a skill that already exists |
 | **Number of steps** | 8 to 11, numbered from 0 | Fewer, for a short job. Never more than 12 |
 | **Related spec** | Link to it and cite its rule IDs; the skill adds no rules | None, if no spec covers the job |
@@ -71,7 +71,7 @@ These are what a skill following this format must do, whatever choices it made a
 
 - **K-1.** A skill MUST do one job in ordered steps, and its first paragraph MUST say what the job is, when to use the skill and when not to.
 - **K-2.** A skill MUST be general. The names of one product, site or person MUST NOT appear in its steps. The one exception is a skill meant only for its owner's own use, which carries the tag `personal` (K-22).
-- **K-3.** The title MUST name the job as "Verb-ing and the thing", specific enough that no other skill could be meant by it.
+- **K-3.** The title MUST name the job as "Verb-ing and the thing", specific enough that no other skill could be meant by it. The title of a skill tagged `personal` MUST also name the site or tool it belongs to, as "<Site or tool>: <Job>" (for example "QRef: Writing a Spec Article"), so that a reader can tell at once what it is for.
 - **K-4.** The `name` MUST use only lowercase letters, digits and hyphens, and be at most 64 characters.
 - **K-5.** The description for agents MUST say what the skill does and when to use it, in at most 1,024 characters, in plain words and with no angle brackets.
 - **K-6.** A skill page MUST be under 500 lines.
@@ -119,7 +119,7 @@ Test a skill against these. A box left unticked is a gap, not necessarily a fail
 
 - [ ] C-01 It does one job, and the first paragraph says when to use it and when not to
 - [ ] C-02 It names no product, site or person, unless it is tagged `personal`
-- [ ] C-03 The title is "Verb-ing and the thing" and could not be confused with another skill
+- [ ] C-03 The title is "Verb-ing and the thing" and could not be confused with another skill; a `personal` skill is titled "<Site or tool>: <Job>"
 - [ ] C-04 The name is lowercase letters, digits and hyphens, at most 64 characters
 - [ ] C-05 The description for agents is at most 1,024 characters, says what and when, and has no angle brackets
 - [ ] C-06 The page is under 500 lines
@@ -232,4 +232,4 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.1 (draft) | 2026-12-12 | First draft. Written from the twelve skills already on this site: their shared structure (do, output, guard), and the limits of the downloadable file. 10 principles, 25 rules, a 22-item checklist and a skeleton. |
+| 0.1 (draft) | 2026-12-12 | First draft. A `personal` skill is titled "<Site or tool>: <Job>" (K-3). Written from the twelve skills already on this site: their shared structure (do, output, guard), and the limits of the downloadable file. 10 principles, 25 rules, a 22-item checklist and a skeleton. |

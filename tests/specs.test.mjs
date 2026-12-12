@@ -6,8 +6,8 @@ const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const specFiles = readdirSync(new URL('content/specs/', root)).filter(f => f.endsWith('.md') && f !== '_index.md');
 const specs = Object.fromEntries(specFiles.map(f => [f.replace(/\.md$/, ''), read(`content/specs/${f}`)]));
-const prefixOf = { 'table-spec': 'T', 'rest-api': 'R', 'kepty': 'P', 'link-tool-spec': 'S', 'spec-format': 'F', 'skill-format': 'K' };
-const rulesOf = text => [...text.matchAll(/^- \*\*([RTPSFK])-(\d+)\.\*\*/gm)].map(m => ({ prefix: m[1], n: Number(m[2]) }));
+const prefixOf = { 'table-spec': 'T', 'rest-api': 'R', 'kepty': 'P', 'link-tool-spec': 'S', 'spec-format': 'F', 'skill-format': 'K', 'qref-specs-article-format': 'Q', 'qref-skills-article-format': 'W' };
+const rulesOf = text => [...text.matchAll(/^- \*\*([RTPSFKQW])-(\d+)\.\*\*/gm)].map(m => ({ prefix: m[1], n: Number(m[2]) }));
 const body = text => text.replace(/^---[\s\S]*?---\n/, '').replace(/<!--[\s\S]*?-->/g, '');
 
 test('every spec has the front matter a spec page shows', () => {
@@ -45,7 +45,7 @@ test('every rule a spec mentions exists', () => {
   for (const [name, text] of Object.entries(specs)) {
     // Rules inside a code block are the example of someone else's spec; only prose is checked.
     const prose = body(text).replace(/```[\s\S]*?```/g, '');
-    for (const [, prefix, n] of prose.matchAll(/\b([RTPSFK])-(\d+)\b/g)) {
+    for (const [, prefix, n] of prose.matchAll(/\b([RTPSFKQW])-(\d+)\b/g)) {
       assert.ok(Number(n) <= count[prefix], `${name} mentions ${prefix}-${n}, which does not exist`);
     }
   }
@@ -61,4 +61,13 @@ test('the page script and the spec layout agree on the hooks', () => {
   // The script turns these prefixes into links; every letter a spec uses must be one of them.
   const accepted = app.match(/\/\^\(\[([A-Z]+)\]\)-/)?.[1] ?? '';
   for (const letter of Object.values(prefixOf)) assert.ok(accepted.includes(letter), `the script does not link ${letter}- rules`);
+});
+
+test('a personal spec is titled "<Site or tool>: <Subject>" and a general one is not (Spec Format F-3, F-22)', () => {
+  for (const [name, text] of Object.entries(specs)) {
+    const front = text.match(/^---\n([\s\S]*?)\n---/)[1];
+    const personal = /^tags: \[.*"personal"/m.test(front), title = (front.match(/^title: "(.*)"/m) ?? [])[1] ?? '';
+    if (personal) assert.match(title, /^[A-Za-z][\w ]*: \S/, `${name} is personal, so its title must name the site or tool: "Site: Subject"`);
+    else assert.doesNotMatch(title, /^[A-Za-z][\w ]*: \S/, `${name} has a "Site: Subject" title but is not tagged personal`);
+  }
 });
