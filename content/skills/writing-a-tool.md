@@ -109,13 +109,14 @@ Two steps are where tools most often fall short: **Samples** (a mode nobody can 
 
 *Where does everything go?*
 
-- Put the **tool before the article**: input open on one side and result in view on the other; on a phone the input first (S-29).
-- Write the article in the fixed order (S-30): what it is for with a Skip line, what it checks or how it works, Try it (the samples), Inputs, From the command line, For agents.
+- Give the tool **two pages** (S-29): its own page, with the properties, a sample card (Edit, Preview, Copy; several samples in one dropdown, S-47) and the article; and a playground with the input open beside the result, one column on a phone.
+- Write the article in the fixed order (S-30): what it is for with a Skip line, what it checks or how it works, Inputs, From the command line, For agents. The samples live in the card, not in a list.
+- Put related tools and related topics at the bottom of the tool's own page (S-48), and make links from before the playground existed open it (S-46).
 - Use plain names on controls, and a title on any jargon (S-31).
 - Make sure the article is complete without scripts (S-32).
 
-**Output:** the article, and the page front matter that turns on the layout.
-**Guard:** open the page. The first thing you see must be the tool, with a result already drawn.
+**Output:** the article, the page front matter that turns on the layout, and the playground stub.
+**Guard:** open both pages. The tool's own page must show a sample already drawn with its three actions, and Edit must open the playground with that sample.
 
 ### 7. Phone and access
 
@@ -179,7 +180,7 @@ Checklist gaps: <box and why>
 3 Logic        Missing combinations and rules that disagree are flagged; "-" means either. A leading "-" must not be read as a bullet.
 4 Editing      Row editor: the header row, then Yes/No/Either choices under each condition's name, "Add a rule", "Add a condition".
 5 Result       A table. Flagged rows say "Needs a decision" in words.
-6 Page         Input open on the left, result on the right.
+6 Page         Own page with a sample card and its three actions; a playground with the input on the left, result on the right.
 7 Phone        Found a 44 px sideways scroll: a screen-reader-only line outside its box. Fixed.
 8 Test         The examples run, one fails on purpose; a real-browser round trip.
 9 Register     Registry, agent picker, README, report list. Checklist: all ticked.
@@ -219,7 +220,7 @@ This section is written for AI agents. People can skip it.
 | 3 Logic | One pure file, examples passing | Never throws; examples pass now |
 | 4 Editing | Row editor, choices, undo, round trip | A person can start without learning the syntax |
 | 5 Result | View, summary, problems in words | Still clear with colour off |
-| 6 Page | Tool before article, fixed article order | The first thing seen is the tool with a result |
+| 6 Page | Two pages, fixed article order, sample card | Edit opens the playground with the sample |
 | 7 Phone and access | Checks at 390 px, keyboard, contrast | No sideways scroll |
 | 8 Test | Passing tests, one that fails on purpose | A test that cannot fail proves nothing |
 | 9 Register and record | Filled skeleton, checklist, changes line | No unticked box without a reason |

@@ -3,7 +3,7 @@ title: "Tool Spec"
 description: "How to design a small online tool that people use and AI agents fill from a link, and how to write it down so it can be checked: principles, the decisions every tool makes, numbered rules, a checklist and a skeleton to fill in."
 date: 2026-12-11
 weight: 4
-spec_version: "0.1"
+spec_version: "0.2"
 spec_status: "draft"
 tags: ["tool", "ux", "calculator", "interactive", "spec", "principles", "accessibility"]
 categories: ["specs"]
@@ -37,7 +37,7 @@ Each one holds whatever the tool is. When a rule is unclear, the principle decid
 | # | Principle | What it means for your tool | Why it matters |
 |---|---|---|---|
 | TP1 | **People edit, agents fill** | The same page and the same link serve both. A person changes things on the page; an agent builds the link | One tool, two kinds of visitor, no second version to keep in step |
-| TP2 | **Edit first, article second** | The tool is the first thing on the page, with its input open. The article sits below | A visitor to a tool site came to use a tool |
+| TP2 | **Two pages: about it, and use it** | A tool's own page says what it is and shows a sample with three actions (edit, preview, copy). The playground is the tool, with its input open | A visitor to a tool site came to use a tool, and a person who only wants to know what it does should not have to read an editor |
 | TP3 | **One input, one truth** | The text form of the input (what the link carries) is the only truth. Editors are a view of it | Sharing, undo, agents and tests all work from one thing |
 | TP4 | **Open on a working example** | The page never starts empty. A result is already on the screen | A person sees what the tool is for in one second |
 | TP5 | **Every mode has a sample** | A tool with several modes shows one sample for each | A mode nobody can see is a mode nobody uses |
@@ -57,8 +57,8 @@ Every tool decides these, on purpose or by accident. Decide them on purpose, and
 | **The logic** | One pure function in one file, no imports | A server call, only if the answer needs the network (flag it) |
 | **Input types** | Text, number, a list of lines, a choice | A file, for a tool that works on one (a different kind of tool) |
 | **Editing a list** | A row editor with the text one click away | Text only, for free-form text such as a pasted email |
-| **Layout** | Input open on the left, result pinned on the right; stacked on a phone | The result above the input, for a viewer with almost no input |
-| **Samples** | One for every mode, each with a label and a note | One, if the tool has one mode |
+| **Layout** | Two pages: the tool's own page (properties, a sample card on the right, related tools and topics at the bottom) and a playground (input open on the left, result on the right); one column on a phone | One page with the editor in the article, for a site with very few tools |
+| **Samples** | One for every mode, each with a label and a note, chosen from one dropdown | One, if the tool has one mode |
 | **Result** | One `view` of a known type, plus a plain-text summary | A new view type, if the page is taught to draw it |
 | **Limits** | A written maximum for rows and characters, cut with a note | A hard error, if cutting would mislead |
 | **Network** | None | Flagged `network`, with a button, if the answer needs it |
@@ -117,8 +117,8 @@ These are what a tool following this spec must do, whatever choices it made abov
 
 **Page and layout**
 
-- **S-29.** The tool MUST come before the article. On a wide screen the input MUST be open on one side and the result in view on the other; on a phone the input comes first, then the result.
-- **S-30.** The article MUST follow one order: what it is for (with a "Skip it" line), what it checks or how it works, Try it (the samples), Inputs, From the command line, For agents.
+- **S-29.** A tool MUST have two pages that link to each other: its own page (properties, a sample and the article) and a playground (the tool alone). In the playground the input MUST be open on one side and the result in view on the other; on a phone the input comes first, then the result.
+- **S-30.** The article MUST follow one order: what it is for (with a "Skip it" line), what it checks or how it works, Inputs, From the command line, For agents. The samples are in the sample card, not in a list in the article.
 - **S-31.** A control MUST use a plain word for what it does. Jargon MUST have a title that explains it.
 - **S-32.** The article MUST be complete without JavaScript. The form MUST stay hidden until it runs, and a notice MUST say what is missing.
 
@@ -144,6 +144,12 @@ These are what a tool following this spec must do, whatever choices it made abov
 - **S-44.** A change to how a tool reads its input MUST keep old links working, or say on the page what changed.
 - **S-45.** This spec and each tool MUST have a version and a changes list that is kept up to date.
 
+**Pages (added in 0.2)**
+
+- **S-46.** A link made before the playground existed (the tool's own address with data in it) MUST open the playground with the same data.
+- **S-47.** The sample card MUST offer Edit (opens the playground with that sample), Preview (the result alone) and Copy (the playground link). A tool with several samples MUST offer them in one dropdown, not a row of buttons, and picking one MUST change all three actions.
+- **S-48.** Related tools and related topics MUST sit at the bottom of a tool's own page, tools first. The playground MUST NOT be listed, searched or put in the sitemap.
+
 ## 4. Conformance checklist
 
 Test a tool against these. A box left unticked is a gap, not necessarily a failure: write down why.
@@ -168,8 +174,8 @@ Test a tool against these. A box left unticked is a gap, not necessarily a failu
 - [ ] C-18 The result has a plain-text summary, and problems are said in words
 - [ ] C-19 The result can be shared as a link, an image and a data file
 - [ ] C-20 A wide result scrolls inside its own box
-- [ ] C-21 The input is open beside the result (stacked on a phone), before the article
-- [ ] C-22 The article follows the fixed order and is complete without JavaScript
+- [ ] C-21 The playground has the input open beside the result (stacked on a phone), and links back to the tool's own page
+- [ ] C-22 The article follows the fixed order without a samples list, and is complete without JavaScript
 - [ ] C-23 The controls have plain names, and jargon has a title
 - [ ] C-24 The page does not scroll sideways at 390 px
 - [ ] C-25 Everything works by keyboard, with a visible focus
@@ -178,6 +184,9 @@ Test a tool against these. A box left unticked is a gap, not necessarily a failu
 - [ ] C-28 Text from a link is shown as text, and compact links have size limits
 - [ ] C-29 The tool is in the registry, the agent picker and the README, and in the report's list if embeddable
 - [ ] C-30 Old links still work after a change, and the version and changes list are updated
+- [ ] C-31 A link with data in it, made before the playground existed, opens the playground with that data
+- [ ] C-32 The sample card has Edit, Preview and Copy, and several samples are in one dropdown
+- [ ] C-33 Related tools and topics are at the bottom; the playground is not listed, searched or in the sitemap
 
 ## 5. Appendix A: when the platform is limited
 
@@ -251,9 +260,9 @@ One site's choices, as an example of filling in section 2. They are not the stan
 |---|---|
 | Data | After `#`, with `?name=value` also read; long data compressed into the link |
 | Logic | One `logic.mjs` per tool, run by the page, a command-line script and the tests |
-| Layout | A page flag, `edit_first`, puts the input open on the left and the result pinned on the right |
+| Layout | A page flag, `page_style: playground`, gives the tool its own page (properties, sample card, related tools and topics) and a playground at `/tools/<id>/play/` (a small stub page) |
 | Editing | A row editor for list-like inputs, with Rows and Text one click apart; Undo, Reset and Clear |
-| Samples | `samples` in the data file, one for each mode; one `example_link` for the rest |
+| Samples | `samples` in the data file, one for each mode, in one dropdown on the tool's own page; one `example_link` for a tool with one mode |
 | Result | A `view` of a known type; a result bar with Download, Embed, Preview and More |
 | Network | One tool (a domain check) is flagged and looks up only on a button |
 | Registry | `/index.json`, `llms.txt` and a README list; the report tool embeds other tools by name |
@@ -309,4 +318,5 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
+| 0.2 (draft) | 2026-12-11 | Two pages per tool: the tool's own page with a sample card (S-29, S-30 changed; S-46 to S-48 added, checklist C-31 to C-33), because a visitor who only wants to know what a tool does should not meet an editor first. |
 | 0.1 (draft) | 2026-12-11 | First draft. Written from an audit of 30 tools and the rollout of an edit-first layout and row editors. 10 principles, 45 rules, a 30-item checklist and a skeleton. |
