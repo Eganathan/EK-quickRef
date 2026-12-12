@@ -6,8 +6,8 @@ const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const specFiles = readdirSync(new URL('content/specs/', root)).filter(f => f.endsWith('.md') && f !== '_index.md');
 const specs = Object.fromEntries(specFiles.map(f => [f.replace(/\.md$/, ''), read(`content/specs/${f}`)]));
-const prefixOf = { 'table-spec': 'T', 'rest-api': 'R', 'kepty': 'P', 'link-tool-spec': 'S', 'spec-format': 'F', 'skill-format': 'K', 'qref-specs-article-format': 'Q', 'qref-skills-article-format': 'W' };
-const rulesOf = text => [...text.matchAll(/^- \*\*([RTPSFKQW])-(\d+)\.\*\*/gm)].map(m => ({ prefix: m[1], n: Number(m[2]) }));
+const prefixOf = { 'table-spec': 'T', 'rest-api': 'R', 'kepty': 'P', 'link-tool-spec': 'S', 'spec-format': 'F', 'skill-format': 'K', 'qref-specs-article-format': 'Q', 'qref-skills-article-format': 'W', 'browser-tool-spec': 'B' };
+const rulesOf = text => [...text.matchAll(/^- \*\*([RTPSFKQWB])-(\d+)\.\*\*/gm)].map(m => ({ prefix: m[1], n: Number(m[2]) }));
 const body = text => text.replace(/^---[\s\S]*?---\n/, '').replace(/<!--[\s\S]*?-->/g, '');
 
 test('every spec has the front matter a spec page shows', () => {
@@ -45,7 +45,7 @@ test('every rule a spec mentions exists', () => {
   for (const [name, text] of Object.entries(specs)) {
     // Rules inside a code block are the example of someone else's spec; only prose is checked.
     const prose = body(text).replace(/```[\s\S]*?```/g, '');
-    for (const [, prefix, n] of prose.matchAll(/\b([RTPSFKQW])-(\d+)\b/g)) {
+    for (const [, prefix, n] of prose.matchAll(/\b([RTPSFKQWB])-(\d+)\b/g)) {
       assert.ok(Number(n) <= count[prefix], `${name} mentions ${prefix}-${n}, which does not exist`);
     }
   }

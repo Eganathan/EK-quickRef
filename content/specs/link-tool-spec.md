@@ -12,7 +12,7 @@ aliases: ["/specs/tool-spec/"]
 
 A guide for designing a **link tool**: a small online tool (a calculator, a chart maker, a converter, a viewer, a checker) whose whole input lives in its address, so that a person can change it and watch the answer move, and an AI agent can fill it in from a link. It also says how to write the design down so it can be reviewed and tested.
 
-It **does not cover** tools that work on a file you choose (a photo, a PDF), which have different rules, nor tools that need an account or a server of their own. It is general: [tools.eknath.dev](https://tools.eknath.dev/) is the worked example (Appendix C and D), not the standard.
+It **does not cover** tools that work on a file you choose (a photo, a PDF), which have different rules (see the [Browser Tool Spec](/specs/browser-tool-spec/)), nor tools that need an account or a server of their own. It is general: [tools.eknath.dev](https://tools.eknath.dev/) is the worked example (Appendix C and D), not the standard.
 
 **How to use it.**
 
@@ -319,6 +319,7 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
+| 0.3 (draft) | 2026-12-12 | Points to the Browser Tool Spec for tools that work on a file. No rule changed. |
 | 0.3 (draft) | 2026-12-12 | Renamed from "Tool Spec" to "Link Tool Spec" so the scope is clear, and made general: the intro says what it covers and leaves out, and the sections follow the Spec Format (F-5). No rule changed or was renumbered. |
 | 0.2 (draft) | 2026-12-11 | Two pages per tool: the tool's own page with a sample card (S-29, S-30 changed; S-46 to S-48 added, checklist C-31 to C-33), because a visitor who only wants to know what a tool does should not meet an editor first. |
 | 0.1 (draft) | 2026-12-11 | First draft. Written from an audit of 30 tools and the rollout of an edit-first layout and row editors. 10 principles, 45 rules, a 30-item checklist and a skeleton. |
