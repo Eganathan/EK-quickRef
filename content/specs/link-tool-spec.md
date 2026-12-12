@@ -1,23 +1,24 @@
 ---
-title: "Tool Spec"
-description: "How to design a small online tool that people use and AI agents fill from a link, and how to write it down so it can be checked: principles, the decisions every tool makes, numbered rules, a checklist and a skeleton to fill in."
+title: "Link Tool Spec"
+description: "How to design a link tool: a small online tool (a calculator, chart maker, converter or viewer) whose whole input is in its address, so a person can change it and watch the result move and an AI agent can fill it from a link. Principles, decisions, numbered rules, a checklist and a skeleton."
 date: 2026-12-11
 weight: 4
-spec_version: "0.2"
+spec_version: "0.3"
 spec_status: "draft"
-tags: ["tool", "ux", "calculator", "interactive", "spec", "principles", "accessibility"]
+tags: ["link-tool", "tool", "ux", "calculator", "interactive", "spec", "principles", "accessibility"]
 categories: ["specs"]
+aliases: ["/specs/tool-spec/"]
 ---
 
-A guide for designing a **small online tool**: a calculator, a chart maker, a converter, a viewer, a checker. It is for tools that a person opens to *change something and watch the answer move*, and that an AI agent can fill in from a link. It also says how to write the design down so it can be reviewed and tested.
+A guide for designing a **link tool**: a small online tool (a calculator, a chart maker, a converter, a viewer, a checker) whose whole input lives in its address, so that a person can change it and watch the answer move, and an AI agent can fill it in from a link. It also says how to write the design down so it can be reviewed and tested.
 
-It is not the spec of one site. It gives you the principles, the decisions you have to make, and a skeleton to fill in for your own tool. [tools.eknath.dev](https://tools.eknath.dev/) is the worked example (Appendix A and D), not the standard.
+It **does not cover** tools that work on a file you choose (a photo, a PDF), which have different rules, nor tools that need an account or a server of their own. It is general: [tools.eknath.dev](https://tools.eknath.dev/) is the worked example (Appendix C and D), not the standard.
 
 **How to use it.**
 
 1. Read the principles (section 1).
 2. Make each decision in section 2. Take the recommended default or write your own, and say why.
-3. Copy the skeleton (section 6) into your project and fill it in. That document is **your** tool's spec.
+3. Copy the skeleton (section 5) into your project and fill it in. That document is **your** tool's spec.
 4. Test it against the rules (section 3) and the checklist (section 4).
 
 **How to read this spec.**
@@ -188,18 +189,7 @@ Test a tool against these. A box left unticked is a gap, not necessarily a failu
 - [ ] C-32 The sample card has Edit, Preview and Copy, and several samples are in one dropdown
 - [ ] C-33 Related tools and topics are at the bottom; the playground is not listed, searched or in the sitemap
 
-## 5. Appendix A: when the platform is limited
-
-Some places cannot keep every rule. A site that is only plain pages with no scripting cannot update a result as you type; a tool inside a chat window may not have a link to share. This is fine if the design says so openly. Say it in your skeleton and tell visitors how to cope.
-
-| Rule | Full | Where scripting or links are not available |
-|---|---|---|
-| Update as you type (S-13) | The result redraws on every change | A form with one button, and the result below it |
-| Undo (S-18) | Steps back through changes | Reset to example only |
-| Sharing (S-26) | A link, an image and a data file | The text copy of the result |
-| Keyboard (S-34) | Everything reachable | The platform's own controls only |
-
-## 6. The skeleton: your own tool spec
+## 5. The skeleton: your own spec of a link tool
 
 Copy this into your project and fill it in. The decisions come from section 2; write the default or your own choice, and one line of reasoning.
 
@@ -240,6 +230,17 @@ Where changes are announced:
 How old links are kept working:
 ```
 
+## 6. Appendix A: when the platform is limited
+
+Some places cannot keep every rule. A site that is only plain pages with no scripting cannot update a result as you type; a tool inside a chat window may not have a link to share. This is fine if the design says so openly. Say it in your skeleton and tell visitors how to cope.
+
+| Rule | Full | Where scripting or links are not available |
+|---|---|---|
+| Update as you type (S-13) | The result redraws on every change | A form with one button, and the result below it |
+| Undo (S-18) | Steps back through changes | Reset to example only |
+| Sharing (S-26) | A link, an image and a data file | The text copy of the result |
+| Keyboard (S-34) | Everything reachable | The platform's own controls only |
+
 ## 7. Appendix B: plain meanings
 
 - **Pure function:** a function whose answer depends only on what you give it, and that changes nothing else. Because of that, the page, the command line and a test get the same answer.
@@ -252,23 +253,7 @@ How old links are kept working:
 - **Registry:** a machine-readable list of every tool, its inputs and an example link, for agents.
 - **Round trip:** changing something and changing it back, and getting exactly what you started with.
 
-## 8. Appendix C: how tools.eknath.dev decided
-
-One site's choices, as an example of filling in section 2. They are not the standard.
-
-| Decision | This site's choice |
-|---|---|
-| Data | After `#`, with `?name=value` also read; long data compressed into the link |
-| Logic | One `logic.mjs` per tool, run by the page, a command-line script and the tests |
-| Layout | A page flag, `page_style: playground`, gives the tool its own page (properties, sample card, related tools and topics) and a playground at `/tools/<id>/play/` (a small stub page) |
-| Editing | A row editor for list-like inputs, with Rows and Text one click apart; Undo, Reset and Clear |
-| Samples | `samples` in the data file, one for each mode, in one dropdown on the tool's own page; one `example_link` for a tool with one mode |
-| Result | A `view` of a known type; a result bar with Download, Embed, Preview and More |
-| Network | One tool (a domain check) is flagged and looks up only on a button |
-| Registry | `/index.json`, `llms.txt` and a README list; the report tool embeds other tools by name |
-| Tests | Every example and sample runs in `npm test`; the browser checks for a sideways scroll on a phone were run by hand |
-
-## 9. Appendix D: a worked example
+## 8. Appendix C: a worked example
 
 The **decision table** tool, filled into the skeleton.
 
@@ -300,6 +285,22 @@ Network: none. Undo: yes.
 
 **What the dry run found.** Four things, now fixed in the tool or the spec: a rule starting with `-` (meaning "either") was read as a list bullet and refused; a new condition added in the row editor had to add a column to *every* rule, which needed a rule of its own (S-17); the column names were not shown above the Yes/No choices, so a person had to match them by position; and the result page overflowed a phone by 44 px because a screen-reader-only line sat outside its box (S-28, S-33).
 
+## 9. Appendix D: how tools.eknath.dev decided
+
+One site's choices, as an example of filling in section 2. They are not the standard.
+
+| Decision | This site's choice |
+|---|---|
+| Data | After `#`, with `?name=value` also read; long data compressed into the link |
+| Logic | One `logic.mjs` per tool, run by the page, a command-line script and the tests |
+| Layout | A page flag, `page_style: playground`, gives the tool its own page (properties, sample card, related tools and topics) and a playground at `/tools/<id>/play/` (a small stub page) |
+| Editing | A row editor for list-like inputs, with Rows and Text one click apart; Undo, Reset and Clear |
+| Samples | `samples` in the data file, one for each mode, in one dropdown on the tool's own page; one `example_link` for a tool with one mode |
+| Result | A `view` of a known type; a result bar with Download, Embed, Preview and More |
+| Network | One tool (a domain check) is flagged and looks up only on a button |
+| Registry | `/index.json`, `llms.txt` and a README list; the report tool embeds other tools by name |
+| Tests | Every example and sample runs in `npm test`; the browser checks for a sideways scroll on a phone were run by hand |
+
 ## 10. References
 
 Where a rule comes from, so you can check it and disagree with it.
@@ -318,5 +319,6 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
+| 0.3 (draft) | 2026-12-12 | Renamed from "Tool Spec" to "Link Tool Spec" so the scope is clear, and made general: the intro says what it covers and leaves out, and the sections follow the Spec Format (F-5). No rule changed or was renumbered. |
 | 0.2 (draft) | 2026-12-11 | Two pages per tool: the tool's own page with a sample card (S-29, S-30 changed; S-46 to S-48 added, checklist C-31 to C-33), because a visitor who only wants to know what a tool does should not meet an editor first. |
 | 0.1 (draft) | 2026-12-11 | First draft. Written from an audit of 30 tools and the rollout of an edit-first layout and row editors. 10 principles, 45 rules, a 30-item checklist and a skeleton. |

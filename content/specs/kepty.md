@@ -18,7 +18,7 @@ It is not tied to a language, a framework or a platform. It applies to a phone a
 1. Read the principles (section 1).
 2. Read the operations (section 3) to see what the layer offers.
 3. Make each decision in section 2. Take the recommended default or write your own, and say why.
-4. Copy the skeleton (section 7) into your project and fill it in. That document is **your** data-layer spec.
+4. Copy the skeleton (section 6) into your project and fill it in. That document is **your** data-layer spec.
 5. Test it against the rules (section 4) and the checklist (section 5).
 
 **How to read this spec.**
@@ -388,21 +388,7 @@ Test a data layer against these. A box left unticked is a gap, not necessarily a
 - [ ] C-31 A push message or outside change marks its key dirty, under the key's lock
 - [ ] C-32 A write refused for invalid fields returns the detail per field
 
-## 6. Appendix A: where the pattern meets a platform
-
-The rules do not change between platforms, but the pressure points do. Say how your platform handles each in your skeleton.
-
-| Concern | Why it matters | What to write down |
-|---|---|---|
-| **How long the app lives** | On a phone the system can stop the app at any time, so a "launch" is short and every key is checked often. On a desktop or a web tab it can stay open for days, so a time limit matters more. | The freshness choice (section 2) and the time limits. |
-| **Connectivity signal** | Platform flags say "a network exists", not "the server is reachable". | The time budget for a read that thinks it is online. |
-| **Threads and main thread** | Storage and network work must not run on the thread that draws the screen. | Where the callers run, and that the dispatcher is injectable (P-74). |
-| **Background work** | A worker started by the system can finish after the user signed out. | That it runs inside the session (P-77). |
-| **Several processes** | A second process, such as an extension or a service, cannot share in-memory locks. | The one process that owns storage (P-77). |
-| **Storage capabilities** | Not every store has transactions, or can hold the tracker next to the data. | How P-20 is met: one transaction, or an order that makes a crash harmless. |
-| **Cancellation model** | Platforms differ in how a stopped task is signalled. | How a session end differs from a caller's own cancellation (P-47). |
-
-## 7. The skeleton: your own data-layer spec
+## 6. The skeleton: your own data-layer spec
 
 Copy this into your project and fill it in. The decisions come from section 2; write the default or your own choice, and one line of reasoning.
 
@@ -443,6 +429,20 @@ Platform limits and how this design copes:
 5. TESTS
 The decision tables covered, and the faults injected:
 ```
+
+## 7. Appendix A: where the pattern meets a platform
+
+The rules do not change between platforms, but the pressure points do. Say how your platform handles each in your skeleton.
+
+| Concern | Why it matters | What to write down |
+|---|---|---|
+| **How long the app lives** | On a phone the system can stop the app at any time, so a "launch" is short and every key is checked often. On a desktop or a web tab it can stay open for days, so a time limit matters more. | The freshness choice (section 2) and the time limits. |
+| **Connectivity signal** | Platform flags say "a network exists", not "the server is reachable". | The time budget for a read that thinks it is online. |
+| **Threads and main thread** | Storage and network work must not run on the thread that draws the screen. | Where the callers run, and that the dispatcher is injectable (P-74). |
+| **Background work** | A worker started by the system can finish after the user signed out. | That it runs inside the session (P-77). |
+| **Several processes** | A second process, such as an extension or a service, cannot share in-memory locks. | The one process that owns storage (P-77). |
+| **Storage capabilities** | Not every store has transactions, or can hold the tracker next to the data. | How P-20 is met: one transaction, or an order that makes a crash harmless. |
+| **Cancellation model** | Platforms differ in how a stopped task is signalled. | How a session end differs from a caller's own cancellation (P-47). |
 
 ## 8. Appendix B: plain meanings
 
@@ -535,10 +535,11 @@ Where an idea comes from, so you can check it and disagree with it.
 
 Where a spec departs from a standard it says so, in its decisions table. Standards change, so check the current version before you rely on one.
 
-<!-- LATER: (1) an example for every rule; (2) a Kotlin and Android profile as a separate page, and a library built from the decision tables as tests; (3) check every reference link again before calling this stable; (4) fill the skeleton in for a second real case before moving status from draft to stable; (5) decide the final name of this spec. -->
+<!-- LATER: (0) a dry-run note (Spec Format F-17): the spec has not yet been filled in for a real data layer; (1) an example for every rule; (2) a Kotlin and Android profile as a separate page, and a library built from the decision tables as tests; (3) check every reference link again before calling this stable; (4) fill the skeleton in for a second real case before moving status from draft to stable; (5) decide the final name of this spec. -->
 
 ## Changes
 
 | Version | Date | What changed |
 |---|---|---|
+| 0.1 (draft) | 2026-12-12 | Sections reordered to follow the Spec Format (F-5): the skeleton comes before the appendices. No rule was changed or renumbered. |
 | 0.1 (draft) | 2026-12-09 | First draft. Working title. Added the operations (single get, write, delete, command, observe, bulk get and the two pagers), pagination, validation and the shared helpers. |

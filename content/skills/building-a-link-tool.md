@@ -1,18 +1,19 @@
 ---
 outputs: ["HTML", "Markdown", "Skill"]
-title: "Writing a Tool"
-name: writing-a-tool
+title: "Building a Link Tool"
+name: building-a-link-tool
 date: 2026-12-10T00:00:00Z
 draft: false
-description: "How to add a small online tool (a calculator, chart maker, converter or viewer) that people can edit and agents can fill from a link: 10 steps with a check at each, using the Tool Spec for the rules."
+description: "How to build a link tool: a small online tool (a calculator, chart maker, converter or viewer) whose whole input is in its address, so people can edit it and agents can fill it from a link. 10 steps with a check at each, using the Link Tool Spec for the rules."
 skill_description: "Add a new small web tool, or improve an existing one, so that a person can edit it and watch the result change and an AI agent can fill it from a link. Use when the user asks to build, add, review or improve a calculator, chart maker, converter, checker or viewer on a tools site: state who uses it and what modes it has, write the data and the pure logic, give it a sample for every mode and examples that pass and fail, make every list-like input a row editor with undo, choose the result view, lay out the page with the input first, make it work on a phone and by keyboard, write the article in the fixed order, and register and test it. Every step has an output to write down and a guard to pass before moving on."
+aliases: ["/skills/writing-a-tool/"]
 categories: ["skills"]
 tags: ["skill", "tools", "ux", "interactive", "spec", "design", "testing"]
 ---
 
 ## Overview
 
-This guide walks you through adding **one small online tool**, from the first sentence of what it is for to a tested page. You go through 10 short steps and finish with a tool that a person can *edit and watch*, an agent can *fill from a link*, and the project's tests can *run*. The rules live in the [Tool Spec](/specs/tool-spec/), and the checklist at its end is your final check. **The spec is the reference; this skill is the order of work.**
+This guide walks you through adding **one small online tool**, from the first sentence of what it is for to a tested page. You go through 10 short steps and finish with a tool that a person can *edit and watch*, an agent can *fill from a link*, and the project's tests can *run*. The rules live in the [Link Tool Spec](/specs/link-tool-spec/), and the checklist at its end is your final check. **The spec is the reference; this skill is the order of work.**
 
 **Use it** when you add a tool, or when a tool you have feels tedious to use. **Use [High-Level Design](/skills/high-level-design/) first** if you are still deciding whether the thing should exist, and **[Technical Writing](/skills/technical-writing/)** for a long article around the tool.
 
@@ -29,7 +30,7 @@ Two steps are where tools most often fall short: **Samples** (a mode nobody can 
 ## Before You Begin
 
 - Know the job: what someone changes, and what they watch change.
-- Open the [Tool Spec](/specs/tool-spec/) beside you. It has the numbered rules (S-…) and the checklist (C-…) used below.
+- Open the [Link Tool Spec](/specs/link-tool-spec/) beside you. It has the numbered rules (S-…) and the checklist (C-…) used below.
 - Be able to run the project's tests and to open the page on a phone width.
 
 ## The Steps
@@ -201,7 +202,7 @@ Checklist gaps: <box and why>
 This section is written for AI agents. People can skip it.
 
 - Ask what the tool is for and what its modes are. If you cannot ask, write your assumptions at the top and mark each one.
-- Read the [Tool Spec](/specs/tool-spec/) and use its rule numbers when you explain a choice.
+- Read the [Link Tool Spec](/specs/link-tool-spec/) and use its rule numbers when you explain a choice.
 - Show each step's Output briefly, so the user sees the reasoning and can correct it early.
 - Never invent a mode, a limit or an existing tool. Say "unknown" and how to find out.
 - Use invented data in every sample. Never put a real name, key, address or account in one.
@@ -227,7 +228,7 @@ This section is written for AI agents. People can skip it.
 
 ## See Also
 
-- [Tool Spec](/specs/tool-spec/) - the numbered rules, decisions, checklist and skeleton used in these steps
+- [Link Tool Spec](/specs/link-tool-spec/) - the numbered rules, decisions, checklist and skeleton used in these steps
 - [Test Strategy](/skills/test-strategy/) - planning the tests in step 8
 - [API Design](/skills/api-design/) - for a tool that also needs an API
 - [Technical Writing](/skills/technical-writing/) - for the article around the tool

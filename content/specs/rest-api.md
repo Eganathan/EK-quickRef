@@ -17,7 +17,7 @@ It is not the spec of any one product. It gives you the principles, the decision
 
 1. Read the principles (section 1).
 2. Make each decision in section 2. Take the recommended default or write your own, and say why.
-3. Copy the skeleton (section 6) into your own project and fill it in. That document is **your** API spec.
+3. Copy the skeleton (section 5) into your own project and fill it in. That document is **your** API spec.
 4. Test it against the rules (section 3) and the checklist (section 4).
 
 **How to read this spec.**
@@ -206,20 +206,7 @@ Test an API against these. A box left unticked is a gap, not necessarily a failu
 - [ ] C-18 The machine-readable description matches what the API really does
 - [ ] C-19 Logs hold no secrets and no whole payloads
 
-## 5. Appendix A: when the platform is limited
-
-Some platforms cannot keep every rule, such as an API built on a Google Sheet and a Google script (Sheetrest), which cannot set HTTP statuses or read request headers. This is fine if the design says so openly. Say it in your skeleton, and tell clients how to cope.
-
-| Rule | Full | On a script that cannot set statuses or read headers |
-|---|---|---|
-| Statuses (R-15) | Real HTTP statuses | Always `200`. The body says `ok: true` or `ok: false` with the error code. A client MUST check `ok`, not the status |
-| Retry key and version (R-25, R-28) | Headers | Sent in the request body and returned in the answer body |
-| Change and delete (R-2) | `PATCH` and `DELETE` for any caller | Not offered to outside callers. The owner edits records directly |
-| Paging (R-19) | Signed cursors | A cursor with a version stamp; same promise |
-| Rate limiting (R-40) | `429` | A daily cap, and `ok: false` with `RATE_LIMITED` |
-| Credentials (R-34) | Scoped keys | None: tables are public, or owner-only |
-
-## 6. The skeleton: your own API spec
+## 5. The skeleton: your own API spec
 
 Copy this into your project and fill it in. The decisions come from section 2; write the default or your own choice, and one line of reasoning.
 
@@ -266,25 +253,20 @@ Where changes are announced:
 How long a retired version keeps answering:
 ```
 
-## 7. Appendix B: how NoCodeREST decided
+## 6. Appendix A: when the platform is limited
 
-NoCodeREST was a prototype that let people design tables and publish a REST API from them. It is the source of these principles. Its own choices were one way to fill in section 2, shown here as an example and not as the standard.
+Some platforms cannot keep every rule, such as an API built on a Google Sheet and a Google script (Sheetrest), which cannot set HTTP statuses or read request headers. This is fine if the design says so openly. Say it in your skeleton, and tell clients how to cope.
 
-| Decision | What NoCodeREST chose |
-|---|---|
-| Address | `/api/v{version}/{project}/{table_name}`; folders never in an address |
-| Operations | Five per table, each can be switched off; a disabled one answers `403` |
-| Envelope | `data`; a list adds `page` with `next_cursor`, `has_more`, `page_size` |
-| Errors | `{ "error": { "code", "message" } }` only, which is why this spec adds details, a request ID and a retry hint |
-| Retrying | An `Idempotency-Key` on every create |
-| Concurrent changes | `If-Match` on change and delete; `428` when missing, `412` when stale |
-| Paging | Signed cursors tied to the query and the data; `409 RESULT_SET_CHANGED` restarts; 20 per page, 50 at most |
-| Query | `q`, `filter.<field>`, `sort_by`, `sort_order`; undeclared ones refused |
-| Versions | Published versions never change; a retired one answers `VERSION_RETIRED` |
-| Credentials | Named, scoped keys with `data.read` and `data.write`; never a master key; roles from outside providers ignored |
-| Description | An OpenAPI file and a capabilities call, plus an agent skill |
+| Rule | Full | On a script that cannot set statuses or read headers |
+|---|---|---|
+| Statuses (R-15) | Real HTTP statuses | Always `200`. The body says `ok: true` or `ok: false` with the error code. A client MUST check `ok`, not the status |
+| Retry key and version (R-25, R-28) | Headers | Sent in the request body and returned in the answer body |
+| Change and delete (R-2) | `PATCH` and `DELETE` for any caller | Not offered to outside callers. The owner edits records directly |
+| Paging (R-19) | Signed cursors | A cursor with a version stamp; same promise |
+| Rate limiting (R-40) | `429` | A daily cap, and `ok: false` with `RATE_LIMITED` |
+| Credentials (R-34) | Scoped keys | None: tables are public, or owner-only |
 
-## 8. Appendix C: plain meanings
+## 7. Appendix B: plain meanings
 
 - **Idempotency key:** a unique label the client puts on a create. Send the same label twice and the API makes one record, so retrying is safe.
 - **ETag:** a label for the current version of a record, returned on a read.
@@ -297,13 +279,13 @@ NoCodeREST was a prototype that let people design tables and publish a REST API 
 - **Rate limit:** a cap on how many requests are allowed in a period.
 - **Idempotent:** doing it twice has the same effect as doing it once.
 
-## 9. Appendix D: a worked example
+## 8. Appendix C: a worked example
 
-A filled-in skeleton for the `feedback` API of Sheetrest, built on the filled-in table spec in the Table Spec's Appendix D. It runs on a Google script, so it uses the sheet column of Appendix A.
+A filled-in skeleton for the `feedback` API of Sheetrest, built on the filled-in table spec in the Table Spec's Appendix C. It runs on a Google script, so it uses the sheet column of Appendix A.
 
 ```text
 API SPEC FOR: Sheetrest, feedback        Version: 0.1        Owner: Eknath        Date: 2026-12-09
-Builds on the table spec at: Table Spec, Appendix D
+Builds on the table spec at: Table Spec, Appendix C
 
 1. DECISIONS
 Address and version:   one script address; the table named in the request: table=feedback
@@ -349,6 +331,24 @@ How long a retired version keeps answering: not applicable
 
 **What the dry run found.** The spec had no rule for a resource anyone may add to without signing in. R-47 now requires written abuse controls. The anonymous case also showed that "held for review" must look like success to the sender, so a spammer learns nothing; that is stated in the example, and is worth turning into a rule once we see it again.
 
+## 9. Appendix D: how NoCodeREST decided
+
+NoCodeREST was a prototype that let people design tables and publish a REST API from them. It is the source of these principles. Its own choices were one way to fill in section 2, shown here as an example and not as the standard.
+
+| Decision | What NoCodeREST chose |
+|---|---|
+| Address | `/api/v{version}/{project}/{table_name}`; folders never in an address |
+| Operations | Five per table, each can be switched off; a disabled one answers `403` |
+| Envelope | `data`; a list adds `page` with `next_cursor`, `has_more`, `page_size` |
+| Errors | `{ "error": { "code", "message" } }` only, which is why this spec adds details, a request ID and a retry hint |
+| Retrying | An `Idempotency-Key` on every create |
+| Concurrent changes | `If-Match` on change and delete; `428` when missing, `412` when stale |
+| Paging | Signed cursors tied to the query and the data; `409 RESULT_SET_CHANGED` restarts; 20 per page, 50 at most |
+| Query | `q`, `filter.<field>`, `sort_by`, `sort_order`; undeclared ones refused |
+| Versions | Published versions never change; a retired one answers `VERSION_RETIRED` |
+| Credentials | Named, scoped keys with `data.read` and `data.write`; never a master key; roles from outside providers ignored |
+| Description | An OpenAPI file and a capabilities call, plus an agent skill |
+
 ## 10. References
 
 Where a rule comes from, so you can check it and disagree with it.
@@ -363,7 +363,7 @@ Where a rule comes from, so you can check it and disagree with it.
 - **OpenAPI Specification 3.1**: the machine-readable description (R-44). https://spec.openapis.org/oas/v3.1.0.html
 - **OWASP API Security Top 10 (2023)**: the common ways APIs are attacked, useful next to R-33 to R-37 and R-41. https://owasp.org/API-Security/editions/2023/en/0x00-header/
 - **RFC 2119 and RFC 8174**: MUST, SHOULD and MAY.
-- **NoCodeREST** (archived, with its OpenAPI contract): the source of the principles and of the example in Appendix B. https://projects.eknath.dev/projects/nocoderest/
+- **NoCodeREST** (archived, with its OpenAPI contract): the source of the principles and of the example in Appendix D. https://projects.eknath.dev/projects/nocoderest/
 
 Where a spec departs from a standard it says so, in its decisions table. Standards change, so check the current version before you rely on one.
 
@@ -373,4 +373,5 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
+| 0.1 (draft) | 2026-12-12 | Sections reordered to follow the Spec Format (F-5): the skeleton comes before the appendices. No rule was changed or renumbered. |
 | 0.1 (draft) | 2026-12-09 | First draft. Principles and rules distilled from NoCodeREST; its product choices moved to a worked example. Added: how to read it, agent instructions, plain meanings, a filled-in example, and the abuse-controls rule found by trying it |

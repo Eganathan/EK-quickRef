@@ -17,7 +17,7 @@ It is not the spec of any one product. It gives you the principles, the decision
 
 1. Read the principles (section 1).
 2. Make each decision in section 2. Take the recommended default or write your own, and say why.
-3. Copy the skeleton (section 6) into your own project and fill it in. That document is **your** table spec.
+3. Copy the skeleton (section 5) into your own project and fill it in. That document is **your** table spec.
 4. Test it against the rules (section 3) and the checklist (section 4).
 
 **How to read this spec.**
@@ -188,22 +188,7 @@ Test a table design against these. A box left unticked is a gap, not necessarily
 - [ ] C-18 A write that was acknowledged is still there after a restart
 - [ ] C-19 The guarantees, and what is not guaranteed, are written down
 
-## 5. Appendix A: when the platform is limited
-
-Some platforms cannot keep every rule. This is fine if the design says so openly. Example: tables kept in a Google Sheet and served by a Google script (Sheetrest), where a tab is a table and two small tabs hold the definition.
-
-| Rule | Full | On a sheet |
-|---|---|---|
-| Stable field IDs (T-5) | A separate ID | None: the column heading is the field, so **renaming a heading is a breaking change** |
-| Types (T-9) | Your full list | Text, number, yes/no, date, choice |
-| Versions (T-29 to T-32) | Draft, then versions that never change | One live definition; the owner keeps changes compatible |
-| Unique (T-14) | Enforced by the store | Checked by the script under a lock |
-| Relations (T-21 to T-24) | Yes | Not offered |
-| Access (T-28) | A row rule | A table is public or owner-only as a whole |
-| Atomicity (T-34) | The store rolls back | A lock keeps two requests apart, but **there is no rollback**: if the script stops midway, a record can be half written. Keep each write to one row, and say so |
-| Durability (T-39) | The store's own promise | Google's: a saved row stays, but recovery time is not yours to set |
-
-## 6. The skeleton: your own table spec
+## 5. The skeleton: your own table spec
 
 Copy this into your project and fill it in. The decisions come from section 2; write the default or your own choice, and one line of reasoning.
 
@@ -243,27 +228,22 @@ Who may read / add / row rule:
 How a breaking change is announced and run:
 ```
 
-## 7. Appendix B: how NoCodeREST decided
+## 6. Appendix A: when the platform is limited
 
-NoCodeREST was a prototype that let people design tables and publish an API from them. It is the source of these principles. Its own choices were one way to fill in section 2, shown here as an example and not as the standard.
+Some platforms cannot keep every rule. This is fine if the design says so openly. Example: tables kept in a Google Sheet and served by a Google script (Sheetrest), where a tab is a table and two small tabs hold the definition.
 
-| Decision | What NoCodeREST chose |
-|---|---|
-| Name style | `^[a-z][a-z0-9_]{0,39}$`, unique across the project, folders optional and never in an address |
-| ID and labels | A UUID per field; a label can change without renaming the property |
-| System fields | `id`, `created_at`, `updated_at`, `revision` |
-| Types | text, email, integer, decimal, boolean, date, object, relation, file |
-| Text length | 240 by default, 1 to 4,096 allowed |
-| Defaults | A literal, applied only to an omitted property |
-| Uniqueness | Scalar fields, across every version of the table |
-| Abilities | Searchable (text and email only), filterable (equality) and sortable, per field |
-| Relations | Same project; restrict on delete, never cascade |
-| Changing | Editable drafts; immutable published versions sharing one set of records; a breaking change returns `SCHEMA_MIGRATION_REQUIRED` |
-| Access | Five operations per table; public rows or owner-only rows; policy narrowing from platform to table |
-| Guarantees | Single-record conditional writes checked against the record's revision; one winner when two writers meet. It **did not** promise multi-record transactions, and warned against assuming them |
-| Limits (prototype) | Ten fields per table, ten tables per folder, three versions kept |
+| Rule | Full | On a sheet |
+|---|---|---|
+| Stable field IDs (T-5) | A separate ID | None: the column heading is the field, so **renaming a heading is a breaking change** |
+| Types (T-9) | Your full list | Text, number, yes/no, date, choice |
+| Versions (T-29 to T-32) | Draft, then versions that never change | One live definition; the owner keeps changes compatible |
+| Unique (T-14) | Enforced by the store | Checked by the script under a lock |
+| Relations (T-21 to T-24) | Yes | Not offered |
+| Access (T-28) | A row rule | A table is public or owner-only as a whole |
+| Atomicity (T-34) | The store rolls back | A lock keeps two requests apart, but **there is no rollback**: if the script stops midway, a record can be half written. Keep each write to one row, and say so |
+| Durability (T-39) | The store's own promise | Google's: a saved row stays, but recovery time is not yours to set |
 
-## 8. Appendix C: plain meanings
+## 7. Appendix B: plain meanings
 
 - **Atomic:** all of it happens or none of it does. Never half.
 - **Revision:** a number on each record that goes up with every change, so two people editing the same record can be told apart.
@@ -277,7 +257,7 @@ NoCodeREST was a prototype that let people design tables and publish an API from
 - **Migration:** a planned, explicit step that moves existing records to a new shape.
 - **Sensitive field:** a field whose value must be protected, such as an email address.
 
-## 9. Appendix D: a worked example
+## 8. Appendix C: a worked example
 
 A filled-in skeleton for a real case: the `feedback` table of Sheetrest, where anyone can send a message anonymously and only the owner reads it. It was filled in using nothing but this spec. **Notice what it had to say about the platform**, because a Google Sheet cannot do everything a database can.
 
@@ -326,6 +306,26 @@ A breaking change (a renamed or removed column) is announced in the changelog an
 
 **What the dry run found.** Three gaps, now fixed above: the row rules had no "anyone adds, only the owner reads" option, so the feedback case did not fit; a table anyone can add to had no rule requiring abuse limits (T-26 now does); and the guarantees on a platform without rollback needed saying out loud, which is what the Guarantees line is for.
 
+## 9. Appendix D: how NoCodeREST decided
+
+NoCodeREST was a prototype that let people design tables and publish an API from them. It is the source of these principles. Its own choices were one way to fill in section 2, shown here as an example and not as the standard.
+
+| Decision | What NoCodeREST chose |
+|---|---|
+| Name style | `^[a-z][a-z0-9_]{0,39}$`, unique across the project, folders optional and never in an address |
+| ID and labels | A UUID per field; a label can change without renaming the property |
+| System fields | `id`, `created_at`, `updated_at`, `revision` |
+| Types | text, email, integer, decimal, boolean, date, object, relation, file |
+| Text length | 240 by default, 1 to 4,096 allowed |
+| Defaults | A literal, applied only to an omitted property |
+| Uniqueness | Scalar fields, across every version of the table |
+| Abilities | Searchable (text and email only), filterable (equality) and sortable, per field |
+| Relations | Same project; restrict on delete, never cascade |
+| Changing | Editable drafts; immutable published versions sharing one set of records; a breaking change returns `SCHEMA_MIGRATION_REQUIRED` |
+| Access | Five operations per table; public rows or owner-only rows; policy narrowing from platform to table |
+| Guarantees | Single-record conditional writes checked against the record's revision; one winner when two writers meet. It **did not** promise multi-record transactions, and warned against assuming them |
+| Limits (prototype) | Ten fields per table, ten tables per folder, three versions kept |
+
 ## 10. References
 
 Where a rule comes from, so you can check it and disagree with it.
@@ -334,7 +334,7 @@ Where a rule comes from, so you can check it and disagree with it.
 - **RFC 3339**: *Date and Time on the Internet: Timestamps*, the format used for time (T-8).
 - **Haerder and Reuter, "Principles of Transaction-Oriented Database Recovery"** (ACM Computing Surveys, 1983): where the word ACID comes from, behind the guarantees (T-34 to T-40).
 - **OWASP Application Security Verification Standard (ASVS)**: a long, numbered list of security requirements, useful next to T-15, T-26 and T-27. https://owasp.org/www-project-application-security-verification-standard/
-- **NoCodeREST** (archived, with its OpenAPI contract): the source of the principles and of the example in Appendix B. https://projects.eknath.dev/projects/nocoderest/
+- **NoCodeREST** (archived, with its OpenAPI contract): the source of the principles and of the example in Appendix D. https://projects.eknath.dev/projects/nocoderest/
 
 Where a spec departs from a standard it says so, in its decisions table. Standards change, so check the current version before you rely on one.
 
@@ -344,4 +344,5 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
+| 0.1 (draft) | 2026-12-12 | Sections reordered to follow the Spec Format (F-5): the skeleton comes before the appendices. No rule was changed or renumbered. |
 | 0.1 (draft) | 2026-12-09 | First draft. Principles and rules distilled from NoCodeREST; its product choices moved to a worked example. Added: how to read it, agent instructions, plain meanings, a filled-in example, and an anyone-adds row rule found by trying it |
