@@ -1,6 +1,7 @@
 ---
 title: "Vim"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Powerful text editor with modal editing, extensive customization, and efficient keyboard-driven workflow."
 categories: ["tools"]
@@ -20,7 +21,7 @@ sudo apt install vim
 # macOS
 brew install vim
 # or use MacVim for GUI
-brew install --cask macvim
+brew install --cask macvim-app
 
 # CentOS/RHEL
 sudo yum install vim
@@ -111,7 +112,7 @@ L           # Bottom of screen
 
 gg          # Go to first line
 G           # Go to last line
-:n          # Go to line n
+:{n}        # Go to line n
 nG          # Go to line n
 ```
 
@@ -241,7 +242,6 @@ c           # Change all selected text
 ### Opening Files
 ```bash
 :e filename         # Edit file
-:o filename         # Open file
 :r filename         # Read file into current buffer
 :r !command         # Read command output into buffer
 
@@ -377,9 +377,12 @@ colorscheme default     " Color scheme
 
 " Key mappings
 let mapleader = ","     " Change leader key
-nnoremap <leader>w :w<CR>      " Quick save
-nnoremap <leader>q :q<CR>      " Quick quit
-nnoremap <C-h> <C-w>h          " Easy window navigation
+" A comment cannot follow a mapping on the same line
+" Quick save and quit
+nnoremap <leader>w :w<CR>
+nnoremap <leader>q :q<CR>
+" Easy window navigation
+nnoremap <C-h> <C-w>h
 nnoremap <C-j> <C-w>j
 nnoremap <C-k> <C-w>k
 nnoremap <C-l> <C-w>l
@@ -584,8 +587,8 @@ vim .
 
 # Navigate files
 :e src/main.js
-:find *.py
-<Ctrl+p>        # With fzf plugin
+:find main.py   # Find a file in 'path' (:set path+=** searches subfolders)
+:Files          # Fuzzy file search (fzf.vim)
 
 # Search in project
 :grep pattern **/*.js
@@ -636,8 +639,8 @@ u               # Undo
 # Recover from swap file
 vim -r filename
 
-# Show swap files
-:sw
+# Show this buffer's swap file
+:swapname
 
 # Delete swap file
 :!rm .filename.swp
@@ -687,7 +690,7 @@ c               # Command-line
 
 - `vimtutor` - Interactive Vim tutorial
 - `:help` - Built-in help system
-- [Vim Documentation](https://vimdoc.sourceforge.net/) - Complete docs
+- [Vim Documentation](https://vimhelp.org/) - Complete docs
 - [Vim Awesome](https://vimawesome.com/) - Plugin directory
 - `nvim` - Neovim (modern Vim fork)
 - `emacs` - Alternative editor

@@ -1,6 +1,7 @@
 ---
 title: "Pre-Calculus"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Comprehensive pre-calculus guide covering advanced functions, trigonometry, sequences, limits, and mathematical analysis fundamentals."
 categories: ["math"]
@@ -733,7 +734,7 @@ Applications:
    b) cos(5π/4)  
    c) tan(-π/3)
 
-2. Verify the identity: (1 + cos θ)/(1 - cos θ) = (1 + sin θ)²/sin² θ
+2. Verify the identity: (1 + cos θ)/(1 - cos θ) = (1 + cos θ)²/sin² θ
 
 3. Solve: 2sin²x - 3sin x + 1 = 0 for 0 ≤ x < 2π
 ```
@@ -761,16 +762,16 @@ Applications:
 
 ### Functions
 ```
-1. a) (f ∘ g)(x) = (2x + 1)² - 3(2x + 1) + 2 = 4x² - 4x
+1. a) (f ∘ g)(x) = (2x + 1)² - 3(2x + 1) + 2 = 4x² - 2x
    b) (g ∘ f)(x) = 2(x² - 3x + 2) + 1 = 2x² - 6x + 5
-   c) f⁻¹(x) = (3 ± √(4x - 7))/2
+   c) f⁻¹(x) = (3 ± √(4x + 1))/2  (f is not one-to-one: pick + for x ≥ 3/2, - for x ≤ 3/2)
 
 2. Domain: x ≥ 2 and x ≠ ±3, so [2, ∞) ∩ (-∞,-3) ∪ (-3,3) ∪ (3,∞) = [2,3) ∪ (3,∞)
 
 3. R(x) = (x-1)(x+1)/((x-1)(x-3)) = (x+1)/(x-3) for x ≠ 1
    Vertical asymptote: x = 3
    Horizontal asymptote: y = 1  
-   Hole: (1, -1/2)
+   Hole: (1, -1)
 ```
 
 ### Exponential and Logarithmic

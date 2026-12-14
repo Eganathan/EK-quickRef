@@ -1,6 +1,7 @@
 ---
 title: "Basic Math"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Comprehensive reference for basic mathematics covering number systems, arithmetic operations, BODMAS, GCF/LCM, and problem-solving fundamentals."
 categories: ["math"]
@@ -728,15 +729,15 @@ Simplify: 15/25 = (15÷5)/(25÷5) = 3/5
 ```
 A baker has 36 cookies and 48 cupcakes. She wants to make 
 identical gift boxes with no leftovers. What's the maximum 
-number of items she can put in each box?
+number of boxes she can make?
 
 Solution: Find GCF of 36 and 48
 36 = 2² × 3²
 48 = 2⁴ × 3¹
 GCF = 2² × 3¹ = 12
 
-Answer: 12 items per box maximum
-(Each box would have 3 cookies and 4 cupcakes)
+Answer: 12 boxes maximum
+(Each box has 3 cookies and 4 cupcakes)
 ```
 
 ## Least Common Multiple (LCM)

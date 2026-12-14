@@ -1,6 +1,7 @@
 ---
 title: "Regex"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Regular expressions for pattern matching and text processing in various programming languages and tools."
 categories: ["tools"]
@@ -100,7 +101,7 @@ world$      # "world" at end of line
 (abc)       # Capture group
 (?:abc)     # Non-capturing group
 (?P<name>abc) # Named group (Python)
-(?<name>abc)  # Named group (C#, Java)
+(?<name>abc)  # Named group (JavaScript, C#, Java)
 ```
 
 ### Backreferences
@@ -156,9 +157,9 @@ world$      # "world" at end of line
 
 ### JavaScript
 ```javascript
-// Create regex
-const regex = /pattern/flags;
-const regex = new RegExp('pattern', 'flags');
+// Create regex: a literal, or from a string (flags such as g and i)
+const regex = /pattern/gi;
+const built = new RegExp('pattern', 'gi');
 
 // Test match
 regex.test(string);
@@ -190,9 +191,8 @@ grep 'pattern' file.txt
 
 # Extended regex
 grep -E 'pattern' file.txt
-egrep 'pattern' file.txt
 
-# Perl-compatible regex
+# Perl-compatible regex (GNU grep; not macOS grep)
 grep -P 'pattern' file.txt
 ```
 
@@ -236,9 +236,9 @@ x           # Extended (ignore whitespace)
 ### Examples
 ```regex
 \d+(?=px)       # Numbers followed by "px"
-\d+(?!px)       # Numbers not followed by "px"
+\d+(?!\d|px)    # Numbers not followed by "px"
 (?<=\$)\d+      # Numbers preceded by "$"
-(?<!\$)\d+      # Numbers not preceded by "$"
+(?<![$\d])\d+   # Numbers not preceded by "$"
 ```
 
 ## Practical Examples
@@ -260,7 +260,7 @@ x           # Extended (ignore whitespace)
 
 ### Find CSS Colors
 ```regex
-#[0-9a-fA-F]{3,6}
+#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b
 ```
 
 ### Extract URLs from Text
@@ -278,7 +278,6 @@ https?:\/\/[^\s]+
 ### Online Tools
 - [regex101.com](https://regex101.com) - Interactive regex tester
 - [regexr.com](https://regexr.com) - Visual regex builder
-- [regexpal.com](https://regexpal.com) - Simple regex tester
 
 ### Command Line Testing
 ```bash

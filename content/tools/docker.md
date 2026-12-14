@@ -1,6 +1,7 @@
 ---
 title: "Docker"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Platform for developing, shipping, and running applications using containerization technology."
 categories: ["tools"]
@@ -20,14 +21,14 @@ sudo sh get-docker.sh
 sudo usermod -aG docker $USER
 
 # macOS
-brew install docker # OpenSource & recommended
+brew install docker docker-compose # OpenSource & recommended (see the next section)
 brew install --cask docker # NOT OPEN SOURCE
 # or download Docker Desktop from https://docker.com
 
 # CentOS/RHEL
 sudo yum install -y yum-utils
 sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-sudo yum install docker-ce docker-ce-cli containerd.io
+sudo yum install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
 # Start Docker service
 sudo systemctl start docker
@@ -40,11 +41,19 @@ I prefer to use the open source version of the docker, hence these are the steps
 
 ```bash
 
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" # Download the docker
-brew install colima docker # install Colima | Colima is an open-source project that helps you run containers (like Docker containers) on macOS and Linux using a lightweight virtual machine (VM).
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" # Install Homebrew, if you do not have it
+brew install colima docker docker-compose # install Colima | Colima is an open-source project that helps you run containers (like Docker containers) on macOS and Linux using a lightweight virtual machine (VM).
 colima start #Start Colima (starts Docker Engine under the hood)
 docker info # You should see docker info
 docker run -it ubuntu bash # if you want to playaround with a sample docker image (-it) stands for interactive
+```
+
+So that `docker compose` finds the plugin Homebrew installed, add this to `~/.docker/config.json` (Intel Macs use `/usr/local` in place of `/opt/homebrew`):
+
+```json
+{
+  "cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]
+}
 ```
 
 ## Container Basics
@@ -130,7 +139,7 @@ docker inspect container-name
 docker images
 
 # Pull image from registry
-docker pull ubuntu:20.04
+docker pull ubuntu:26.04
 
 # Pull specific tag
 docker pull nginx:alpine
@@ -177,7 +186,7 @@ docker push my-app:v1.0
 ### Basic Dockerfile Structure
 ```dockerfile
 # Base image
-FROM ubuntu:20.04
+FROM ubuntu:26.04
 
 # Maintainer info
 LABEL maintainer="your-email@example.com"
@@ -207,7 +216,7 @@ CMD ["npm", "start"]
 ### Dockerfile Instructions
 ```dockerfile
 # FROM - Base image
-FROM node:16-alpine
+FROM node:26-alpine
 
 # RUN - Execute commands during build
 RUN npm install -g yarn
@@ -246,13 +255,13 @@ ENTRYPOINT ["docker-entrypoint.sh"]
 ### Multi-stage Builds
 ```dockerfile
 # Build stage
-FROM node:16-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # Production stage
-FROM node:16-alpine AS production
+FROM node:26-alpine AS production
 WORKDIR /app
 COPY --from=builder /app/node_modules ./node_modules
 COPY . .
@@ -261,10 +270,8 @@ CMD ["npm", "start"]
 
 ## Docker Compose
 
-### Basic docker-compose.yml
+### Basic compose.yaml
 ```yaml
-version: '3.8'
-
 services:
   web:
     build: .
@@ -279,49 +286,52 @@ services:
       - /app/node_modules
 
   db:
-    image: postgres:13
+    image: postgres:18
     environment:
       POSTGRES_DB: myapp
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql   # 18 and newer; 17 and older mount .../data
 
 volumes:
   postgres_data:
 ```
 
 ### Compose Commands
+
+Compose is a plugin of the `docker` command, so it is `docker compose` with a space. A `version:` line in the file is obsolete; leave it out.
+
 ```bash
 # Start services
-docker-compose up
+docker compose up
 
 # Start in detached mode
-docker-compose up -d
+docker compose up -d
 
 # Build and start
-docker-compose up --build
+docker compose up --build
 
 # Stop services
-docker-compose down
+docker compose down
 
 # Stop and remove volumes
-docker-compose down -v
+docker compose down -v
 
 # View running services
-docker-compose ps
+docker compose ps
 
 # View logs
-docker-compose logs
+docker compose logs
 
 # Follow logs for specific service
-docker-compose logs -f web
+docker compose logs -f web
 
 # Execute command in service
-docker-compose exec web bash
+docker compose exec web bash
 
 # Scale service
-docker-compose up --scale web=3
+docker compose up --scale web=3
 ```
 
 ## Networking
@@ -381,7 +391,7 @@ docker volume inspect my-volume
 # Remove volume
 docker volume rm my-volume
 
-# Remove unused volumes
+# Remove unused anonymous volumes (add -a for named ones too)
 docker volume prune
 
 # Use volume in container
@@ -472,7 +482,7 @@ docker image prune
 # Remove all unused networks
 docker network prune
 
-# Remove all unused volumes
+# Remove unused anonymous volumes (add -a for named ones too)
 docker volume prune
 
 # Remove everything unused
@@ -594,8 +604,7 @@ sudo docker command
 
 ### Development Environment
 ```yaml
-# docker-compose.dev.yml
-version: '3.8'
+# compose.dev.yaml
 services:
   app:
     build:
@@ -613,8 +622,7 @@ services:
 
 ### Production Deployment
 ```yaml
-# docker-compose.prod.yml
-version: '3.8'
+# compose.prod.yaml
 services:
   app:
     image: myapp:latest
@@ -627,14 +635,14 @@ services:
       - db
   
   db:
-    image: postgres:13
+    image: postgres:18
     restart: unless-stopped
     environment:
       POSTGRES_DB: myapp
       POSTGRES_USER: user
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql   # 18 and newer; 17 and older mount .../data
 
 volumes:
   postgres_data:
@@ -645,12 +653,12 @@ volumes:
 ### Image Optimization
 ```dockerfile
 # Use specific tags, not 'latest'
-FROM node:16.14.2-alpine
+FROM node:26.15.0-alpine
 
 # Use multi-stage builds
-FROM node:16-alpine AS build
+FROM node:26-alpine AS build
 # ... build steps
-FROM node:16-alpine AS production
+FROM node:26-alpine AS production
 COPY --from=build /app/dist ./dist
 
 # Minimize layers
@@ -672,10 +680,10 @@ RUN apt-get update && apt-get install -y \
 USER node
 
 # Use specific image versions
-FROM ubuntu:20.04
+FROM ubuntu:26.04
 
 # Scan for vulnerabilities
-# docker scan image-name
+# docker scout cves image-name
 
 # Use secrets for sensitive data
 # docker secret create my_secret secret.txt
@@ -684,8 +692,7 @@ FROM ubuntu:20.04
 
 ### Performance Tips
 ```bash
-# Use BuildKit for faster builds
-export DOCKER_BUILDKIT=1
+# BuildKit is the default builder; nothing to switch on
 docker build .
 
 # Use layer caching
@@ -718,15 +725,15 @@ docker system prune
 docker stats
 
 # Compose operations
-docker-compose up -d
-docker-compose logs -f
-docker-compose down -v
+docker compose up -d
+docker compose logs -f
+docker compose down -v
 ```
 
 ### Common Patterns
 ```bash
 # Development setup
-docker run -it --rm -v $(pwd):/app -w /app node:16 npm install
+docker run -it --rm -v $(pwd):/app -w /app node:26 npm install
 
 # Database with persistence
 docker run -d --name db -v db_data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=secret mysql
@@ -743,6 +750,6 @@ docker run -p 8080:80 -d nginx
 - `man docker` - Docker manual
 - [Docker Documentation](https://docs.docker.com/) - Official documentation
 - [Docker Hub](https://hub.docker.com/) - Container registry
-- [Dockerfile Best Practices](https://docs.docker.com/develop/dev-best-practices/) - Official best practices
+- [Dockerfile Best Practices](https://docs.docker.com/build/building/best-practices/) - Official best practices
 - [Docker Compose](https://docs.docker.com/compose/) - Multi-container applications
 - [Docker Security](https://docs.docker.com/engine/security/) - Security guidelines

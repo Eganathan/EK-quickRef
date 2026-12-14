@@ -1,6 +1,7 @@
 ---
 title: "Compose Multiplatform (CMP)"
 date: 2026-12-05T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Compose Multiplatform reference: setup, entry points per platform, resources, navigation, and the Calf library for adaptive UI, file picker and permissions."
 categories: ["programming"]
@@ -319,7 +320,7 @@ Wraps `WebView` on Android, `WKWebView` on iOS, JavaFX `WebView` on desktop and 
 - [Native application entry points](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-entry-points.html) and [fully shared code tutorial](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-new-project.html)
 - [klibs.io](https://klibs.io/) - Find Kotlin Multiplatform libraries
 - [KMP Wizard, Android and iOS with shared UI](https://kmp.jetbrains.com/?android=true&ios=true&iosui=compose&includeTests=true) - A ready-made starting point; all parameters are listed on the [Kotlin Multiplatform](/programming/kotlin-multiplatform/#prefilled-wizard-links) page
-- [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/) and the [GitHub repo](https://github.com/JetBrains/compose-multiplatform) with release notes
+- [Compose Multiplatform](https://kotlinlang.org/compose-multiplatform/) and the [GitHub repo](https://github.com/JetBrains/compose-multiplatform) with release notes
 - [Compose Multiplatform and Jetpack Compose](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-and-jetpack-compose.html)
 - [Stability of supported platforms](https://kotlinlang.org/docs/multiplatform/supported-platforms.html)
 - [Calf](https://github.com/MohamedRejeb/Calf) - adaptive UI, file picker, WebView, permissions

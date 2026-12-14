@@ -1,6 +1,7 @@
 ---
 title: "Podman"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Podman container management tool - rootless, daemonless alternative to Docker with OCI compliance."
 categories: ["tools"]
@@ -47,8 +48,8 @@ podman version
 
 ### Windows
 ```bash
-# Using Chocolatey
-choco install podman
+# Using winget
+winget install RedHat.Podman
 
 # Using Scoop
 scoop install podman
@@ -212,33 +213,33 @@ podman pod create --name mypod -v /host/data:/shared
 ### Generate Kubernetes YAML
 ```bash
 # Generate pod YAML
-podman generate kube mypod > mypod.yaml
+podman kube generate mypod > mypod.yaml
 
 # Generate deployment YAML
-podman generate kube --type deployment mypod > deployment.yaml
+podman kube generate --type deployment mypod > deployment.yaml
 
 # Generate service YAML
-podman generate kube --service mypod > service.yaml
+podman kube generate --service mypod > service.yaml
 ```
 
 ### Play Kubernetes YAML
 ```bash
 # Deploy from YAML
-podman play kube deployment.yaml
+podman kube play deployment.yaml
 
-# Deploy with custom name
-podman play kube --name custom-name deployment.yaml
+# Recreate after changing the YAML
+podman kube play --replace deployment.yaml
 
 # Remove deployment
-podman play kube --down deployment.yaml
+podman kube down deployment.yaml
 ```
 
 ## Rootless Containers
 
 ### Rootless Setup
 ```bash
-# Install rootless dependencies
-sudo apt install slirp4netns fuse-overlayfs
+# Install rootless dependencies (pasta, from passt, is the default network since Podman 5)
+sudo apt install passt uidmap
 
 # Configure user namespaces
 echo 'user.max_user_namespaces=28633' | sudo tee -a /etc/sysctl.d/userns.conf
@@ -275,8 +276,8 @@ podman run --security-opt label=level:s0:c123,c456 nginx
 # Run with seccomp profile
 podman run --security-opt seccomp=unconfined nginx
 
-# Run with AppArmor profile
-podman run --security-opt apparmor=docker-default nginx
+# Turn off AppArmor confinement (only when you must)
+podman run --security-opt apparmor=unconfined nginx
 
 # Run with no-new-privileges
 podman run --security-opt no-new-privileges nginx
@@ -393,43 +394,53 @@ export DOCKER_HOST=unix:///run/user/$UID/podman/podman.sock
 
 ## Systemd Integration
 
-### User Services
-```bash
-# Generate systemd unit
-podman generate systemd --new --name mycontainer > ~/.config/systemd/user/mycontainer.service
+Podman runs containers under systemd with **Quadlet**: you write a short `.container` file and systemd generates the service from it. The older `podman generate systemd` is deprecated ([Quadlet documentation](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)).
 
-# Enable and start service
-systemctl --user enable mycontainer.service
-systemctl --user start mycontainer.service
+### User Services
+
+Save as `~/.config/containers/systemd/web.container`:
+
+```ini
+[Container]
+Image=docker.io/library/nginx:alpine
+PublishPort=8080:80
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
+```
+
+```bash
+# Generate the service from the file and start it
+systemctl --user daemon-reload
+systemctl --user start web.service
 
 # Check status
-systemctl --user status mycontainer.service
+systemctl --user status web.service
 ```
+
+The `[Install]` section starts it at login, so there is no `systemctl enable` step.
 
 ### System Services
-```bash
-# Generate system service
-sudo podman generate systemd --new --name mycontainer > /etc/systemd/system/mycontainer.service
 
-# Enable and start
-sudo systemctl enable mycontainer.service
-sudo systemctl start mycontainer.service
-```
+Put the file in `/etc/containers/systemd/`, use `WantedBy=multi-user.target`, and run the same commands with `sudo` and without `--user`.
 
 ## Compose Alternative
 
 ### Podman Compose
 ```bash
 # Install podman-compose
-pip install podman-compose
+sudo apt install podman-compose    # Ubuntu/Debian
+brew install podman-compose        # macOS
 
-# Or use docker-compose with podman
-sudo ln -s /usr/bin/podman /usr/bin/docker
+# `podman compose` then runs it (or docker-compose) for you
+podman compose up -d
 ```
 
 ### Docker Compose File
 ```yaml
-version: '3'
 services:
   web:
     image: nginx:alpine
@@ -439,13 +450,13 @@ services:
       - ./html:/usr/share/nginx/html
   
   db:
-    image: postgres:13
+    image: postgres:18
     environment:
       POSTGRES_DB: mydb
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - db_data:/var/lib/postgresql   # 18 and newer; 17 and older mount .../data
 
 volumes:
   db_data:
@@ -474,12 +485,12 @@ podman-compose logs
 # Configure registries
 sudo vim /etc/containers/registries.conf
 
-# Add registry
-[registries.search]
-registries = ['docker.io', 'registry.fedoraproject.org']
+# Then add, in that file:
+unqualified-search-registries = ["docker.io", "registry.fedoraproject.org"]
 
-[registries.insecure]
-registries = ['localhost:5000']
+[[registry]]
+location = "localhost:5000"
+insecure = true
 ```
 
 ### Private Registry
@@ -505,7 +516,7 @@ podman info
 # Check version
 podman version
 
-# Reset system
+# Reset system (deletes all containers, images, pods, networks and volumes)
 podman system reset
 
 # Clean up
@@ -521,16 +532,16 @@ podman system df
 # Clean up storage
 podman image prune
 podman container prune
-podman volume prune
+podman volume prune          # anonymous volumes only; -a removes named ones too
 ```
 
 ### Network Issues
 ```bash
-# Reset network
+# Remove unused networks
 podman network prune
 
-# Check network config
-podman network inspect bridge
+# Check network config (the default network is named podman)
+podman network inspect podman
 
 # Restart networking
 podman machine restart
@@ -543,14 +554,16 @@ podman machine restart
 # Use specific tags
 podman pull nginx:alpine
 
-# Multi-stage builds
+# Resource limits
+podman run --memory=512m --cpus=0.5 nginx
+```
+
+```dockerfile
+# Multi-stage build: keep build tools out of the final image
 FROM node:alpine AS builder
 # Build stage
 FROM nginx:alpine
 # Runtime stage
-
-# Resource limits
-podman run --memory=512m --cpus=0.5 nginx
 ```
 
 ### Storage Optimization
@@ -605,7 +618,7 @@ podman run --read-only nginx
 podman run --cap-drop ALL --cap-add NET_BIND_SERVICE nginx
 
 # Use trusted images
-podman pull registry.redhat.io/rhel8/nginx
+podman pull registry.access.redhat.com/ubi9/nginx-124
 ```
 
 ### Host Security

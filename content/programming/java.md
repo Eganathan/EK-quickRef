@@ -1,6 +1,7 @@
 ---
 title: "Java"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Java programming language reference covering syntax, OOP, collections, concurrency, and enterprise development."
 categories: ["programming"]
@@ -15,11 +16,12 @@ Java is a high-level, object-oriented programming language designed for platform
 
 ### Java Development Kit (JDK)
 ```bash
-# Ubuntu/Debian
-sudo apt install openjdk-11-jdk
+# JDK 25, the long-term support (LTS) release
+# Ubuntu 24.04 or newer
+sudo apt install openjdk-25-jdk
 
 # macOS
-brew install openjdk@11
+brew install openjdk@25   # then run the symlink command brew prints
 
 # Windows
 # Download from https://adoptium.net/
@@ -35,8 +37,9 @@ javac -version
 sudo apt install maven
 mvn --version
 
-# Gradle
-sudo apt install gradle
+# Gradle (9.1 or newer for JDK 25)
+brew install gradle    # macOS
+sdk install gradle     # Linux, with SDKMAN (https://sdkman.io); apt's Gradle 4.4 is too old
 gradle --version
 ```
 
@@ -1058,6 +1061,56 @@ try {
 executor.shutdown();
 ```
 
+## Modern Java
+
+Features added since Java 10, each marked with the release that made it final.
+
+```java
+// Local type inference (10)
+var names = new ArrayList<String>();
+
+// Text blocks (15)
+String json = """
+    {"name": "Asha"}
+    """;
+
+// Records: a data class in one line (16)
+record Point(int x, int y) {}
+
+// Pattern matching for instanceof (16)
+if (obj instanceof String s && !s.isEmpty()) {
+    System.out.println(s.length());
+}
+
+// Stream to an unmodifiable list (16)
+List<String> upper = names.stream().map(String::toUpperCase).toList();
+
+// Sealed types (17) with record patterns in switch (21)
+sealed interface Shape permits Circle, Square {}
+record Circle(double radius) implements Shape {}
+record Square(double side) implements Shape {}
+
+static double area(Shape shape) {
+    return switch (shape) {          // no default: every case is listed
+        case Circle(double r) -> Math.PI * r * r;
+        case Square(double side) -> side * side;
+    };
+}
+
+// Virtual threads: cheap threads for blocking work (21)
+try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    executor.submit(() -> System.out.println("hello"));
+}   // close() waits for the tasks
+```
+
+A small program needs no class (25). Save as `Hello.java` and run `java Hello.java`:
+
+```java
+void main() {
+    IO.println("Hello, World!");
+}
+```
+
 ## Package and Module System
 
 ### Package Declaration
@@ -1094,8 +1147,9 @@ double area = PI * sqrt(25);
 module com.example.app {
     requires java.base;
     requires java.logging;
+    requires com.google.gson;
     exports com.example.app.api;
-    opens com.example.app.model to gson;
+    opens com.example.app.model to com.google.gson;
 }
 ```
 
@@ -1196,8 +1250,7 @@ public class Circle {
     <packaging>jar</packaging>
     
     <properties>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
     </properties>
     
     <dependencies>
@@ -1220,8 +1273,9 @@ plugins {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 repositories {
@@ -1230,7 +1284,7 @@ repositories {
 
 dependencies {
     testImplementation 'junit:junit:4.13.2'
-    implementation 'com.google.gson:gson:2.8.9'
+    implementation 'com.google.code.gson:gson:2.15.0'
 }
 
 application {
@@ -1277,7 +1331,10 @@ public class CalculatorTest {
 }
 ```
 
-### JUnit 5
+### JUnit 5 and 6
+
+The Jupiter API below is the same in both.
+
 ```java
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -1433,7 +1490,7 @@ private     // Accessible only within class
 ## See Also
 
 - [Oracle Java Documentation](https://docs.oracle.com/en/java/) - Official documentation
-- [OpenJDK](https://openjdk.java.net/) - Open source implementation
+- [OpenJDK](https://openjdk.org/) - Open source implementation
 - [Spring Framework](https://spring.io/) - Popular Java framework
 - [Apache Maven](https://maven.apache.org/) - Build tool
 - [Gradle](https://gradle.org/) - Build tool

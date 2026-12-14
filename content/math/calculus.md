@@ -1,6 +1,7 @@
 ---
 title: "Calculus"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Comprehensive calculus guide covering limits, derivatives, integrals, applications, and multivariable calculus fundamentals."
 categories: ["math"]
@@ -589,7 +590,7 @@ Example: ∫[0 to 2] ∫[0 to 1] (x + y) dy dx
 1. Using Pythagorean theorem: x² + y² = 625
    2x(dx/dt) + 2y(dy/dt) = 0
    When x = 15, y = 20, dx/dt = 3
-   dy/dt = -xy(dx/dt)/y = -15(3)/20 = -2.25 ft/sec
+   dy/dt = -x(dx/dt)/y = -15(3)/20 = -2.25 ft/sec
 
 2. Rectangle vertices at (±x, ±y) where x²/9 + y²/4 = 1
    Area A = 4xy, y = 2√(1 - x²/9)

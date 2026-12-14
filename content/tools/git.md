@@ -1,6 +1,7 @@
 ---
 title: "Git"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Distributed version control system for tracking changes in source code during software development."
 categories: ["tools"]
@@ -26,7 +27,7 @@ xcode-select --install
 sudo yum install git
 
 # Windows
-# Download from https://git-scm.com/download/win
+# Download from https://git-scm.com/downloads/win
 ```
 
 ## Initial Setup
@@ -58,7 +59,7 @@ eval "$(ssh-agent -s)"
 # Add key to agent
 ssh-add ~/.ssh/id_ed25519
 
-# Copy public key to clipboard
+# Print the public key, then copy it
 cat ~/.ssh/id_ed25519.pub
 # Add to GitHub/GitLab/etc.
 ```
@@ -303,7 +304,7 @@ git rebase main
 # Interactive rebase
 git rebase -i HEAD~3
 
-# Rebase onto specific commit
+# Move the commits made after feature-branch onto main
 git rebase --onto main feature-branch
 
 # Abort rebase
@@ -342,6 +343,7 @@ git rebase --abort
 ```bash
 # Check for conflicts before merging
 git merge --no-commit --no-ff feature-branch
+git merge --abort    # undo the trial merge
 
 # Fetch and check differences
 git fetch origin
@@ -403,7 +405,7 @@ git revert HEAD
 git stash
 
 # Stash with message
-git stash save "Work in progress"
+git stash push -m "Work in progress"
 
 # Stash including untracked files
 git stash -u
@@ -589,6 +591,9 @@ git branch -d feature/new-feature
 
 ### Gitflow Workflow
 ```bash
+# git flow is a separate tool (macOS: brew install git-flow-next);
+# the original git-flow project is archived
+
 # Initialize gitflow
 git flow init
 
@@ -651,10 +656,11 @@ git commit
 # Undo accidental commit
 git reset --soft HEAD~1
 
-# Clean untracked files
+# Delete untracked files and folders (preview first: git clean -nd)
 git clean -fd
 
 # Fix line endings
+# Warning: reset --hard throws away uncommitted changes; commit or stash first
 git config core.autocrlf true
 git rm --cached -r .
 git reset --hard

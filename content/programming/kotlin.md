@@ -1,6 +1,7 @@
 ---
 title: "Kotlin"
 date: 2026-12-05T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Kotlin reference: syntax, null safety, coroutines, Android and Multiplatform, plus what is new in Kotlin 2.3 to 2.5 and key libraries."
 categories: ["programming"]
@@ -1280,7 +1281,7 @@ val definitelyNotNull = nullable!!
 - [Kotlin roadmap](https://kotlinlang.org/docs/roadmap.html) - Where the language is heading
 - [Kotlin Blog](https://blog.jetbrains.com/kotlin/) - Announcements from JetBrains
 - [KEEP](https://github.com/Kotlin/KEEP) - Language evolution proposals
-- [Kotlin Playground](https://play.kotlinlang.org/), [Kotlin Koans](https://kotlinlang.org/docs/koans.html) and [Kotlin by Example](https://play.kotlinlang.org/byExample/overview) - Try code and practise
+- [Kotlin Playground](https://play.kotlinlang.org/), [Kotlin Koans](https://kotlinlang.org/docs/koans.html) and [Kotlin by Example](https://kotlinlang.org/docs/kotlin-tour-welcome.html) - Try code and practise
 - [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html), [KMP Wizard](https://kmp.jetbrains.com/), [klibs.io](https://klibs.io/)
 - [Kotlin Multiplatform page](/programming/kotlin-multiplatform/) and [Compose Multiplatform page](/programming/compose-multiplatform/) on this site
 - [Android Kotlin Guide](https://developer.android.com/kotlin) - Android-specific Kotlin

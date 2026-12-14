@@ -1,6 +1,7 @@
 ---
 title: "Statistics"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Comprehensive statistics and probability guide covering data analysis, descriptive statistics, probability theory, and statistical inference."
 categories: ["math"]
@@ -783,7 +784,7 @@ y: 25, 35, 50, 55, 70
 ### Descriptive Statistics
 ```
 1. Mean = 23.375, Median = 23.5, No mode
-2. Range = 23, Variance ≈ 69.7, Standard deviation ≈ 8.35
+2. Range = 23, Variance ≈ 66.3, Standard deviation ≈ 8.14
 3. Q1 = 16.5, Q2 = 23.5, Q3 = 30, IQR = 13.5
 ```
 
@@ -810,10 +811,10 @@ y: 25, 35, 50, 55, 70
 
 ### Correlation and Regression
 ```
-1. r ≈ 0.93 (strong positive correlation)
-2. ŷ = 12 + 1.1x
-3. Sales prediction for $35: ŷ = 12 + 1.1(35) = 50.5
-4. R² ≈ 0.86, meaning 86% of sales variation explained by advertising
+1. r ≈ 0.99 (strong positive correlation)
+2. ŷ = 14 + 1.1x
+3. Sales prediction for $35: ŷ = 14 + 1.1(35) = 52.5
+4. R² ≈ 0.98, meaning 98% of sales variation explained by advertising
 ```
 
 ## Quick Reference

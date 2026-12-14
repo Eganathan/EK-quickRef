@@ -1,6 +1,7 @@
 ---
 title: "Go"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Go programming language reference covering syntax, concurrency, standard library, and best practices."
 categories: ["programming"]
@@ -22,7 +23,7 @@ sudo apt install golang-go
 brew install go
 
 # Windows
-# Download from https://golang.org/dl/
+# Download from https://go.dev/dl/
 
 # Verify installation
 go version
@@ -938,6 +939,66 @@ var result map[string]interface{}
 err = json.Unmarshal(data, &result)
 ```
 
+## Modern Go
+
+Features added since Go 1.18, each marked with the release that brought it.
+
+```go
+// Generics (1.18): any is an alias for interface{}
+func Map[T, U any](in []T, f func(T) U) []U {
+    out := make([]U, 0, len(in))
+    for _, v := range in {
+        out = append(out, f(v))
+    }
+    return out
+}
+
+// Constraints limit what a type parameter can be
+type Number interface{ ~int | ~float64 }
+
+func Sum[T Number](nums []T) (total T) {
+    for _, n := range nums {
+        total += n
+    }
+    return total
+}
+
+// slices, maps, min and max (1.21; the sorted keys need 1.23)
+slices.Sort(nums)
+found := slices.Contains(nums, 3)
+keys := slices.Sorted(maps.Keys(m))
+smallest := min(3, 1, 2)
+
+// Structured logging (1.21)
+logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+logger.Info("server started", "port", 8080)
+
+// Range over an integer (1.22)
+for i := range 5 {
+    fmt.Println(i)
+}
+
+// Method and path patterns in net/http (1.22)
+mux := http.NewServeMux()
+mux.HandleFunc("GET /users/{id}", func(w http.ResponseWriter, r *http.Request) {
+    fmt.Fprintf(w, "user %s", r.PathValue("id"))
+})
+
+// WaitGroup.Go replaces Add and Done (1.25)
+var wg sync.WaitGroup
+for i := range 5 {
+    wg.Go(func() { fmt.Println(i) })
+}
+wg.Wait()
+
+// Benchmark loop (1.24)
+func BenchmarkSum(b *testing.B) {
+    for b.Loop() {
+        Sum([]int{1, 2, 3})
+    }
+}
+```
+
 ## Testing
 
 ### Basic Testing
@@ -1316,9 +1377,9 @@ default:
 
 ## See Also
 
-- [Go Documentation](https://golang.org/doc/) - Official documentation
-- [Effective Go](https://golang.org/doc/effective_go.html) - Best practices
+- [Go Documentation](https://go.dev/doc/) - Official documentation
+- [Effective Go](https://go.dev/doc/effective_go) - Best practices
 - [Go by Example](https://gobyexample.com/) - Practical examples
-- [A Tour of Go](https://tour.golang.org/) - Interactive tutorial
+- [A Tour of Go](https://go.dev/tour/) - Interactive tutorial
 - `go help` - Built-in help system
 - `go doc` - Documentation tool

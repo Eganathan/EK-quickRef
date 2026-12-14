@@ -1,6 +1,7 @@
 ---
 title: "Android Testing with Maestro"
 date: 2026-12-07T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Maestro cheatsheet for Android testing: setup, emulator commands, YAML flows, selectors, tags, JUnit reports and debugging."
 categories: ["platforms"]
@@ -35,10 +36,10 @@ Create a reusable Android Virtual Device (AVD) once, then boot it headless in CI
 
 ```bash
 # Install a system image (use x86_64 on Intel machines)
-sdkmanager "system-images;android-35;google_apis;arm64-v8a"
+sdkmanager "system-images;android-37.0;google_apis;arm64-v8a"
 
 # Create an AVD and list available AVDs
-avdmanager create avd -n test_phone -k "system-images;android-35;google_apis;arm64-v8a" -d pixel_7
+avdmanager create avd -n test_phone -k "system-images;android-37.0;google_apis;arm64-v8a" -d pixel_7
 emulator -list-avds
 
 # Boot headless or with a window, then wait until ready
@@ -66,7 +67,7 @@ journeys/
 └── reports/            # generated JUnit XML and debug artifacts (git-ignored)
 ```
 
-Shell environment variables prefixed with `MAESTRO_` are automatically exposed to flows without the prefix (for example, `MAESTRO_TEST_EMAIL` is read as `${TEST_EMAIL}`).
+Shell environment variables prefixed with `MAESTRO_` are automatically available in flows, under their full name (for example, `MAESTRO_TEST_EMAIL` is read as `${MAESTRO_TEST_EMAIL}`).
 
 ## Flow Syntax
 

@@ -1,6 +1,7 @@
 ---
 title: "Tmux"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Terminal multiplexer for managing multiple terminal sessions, windows, and panes in a single interface."
 categories: ["tools"]
@@ -212,9 +213,9 @@ Ctrl+b }  # swap with next
 # Enter copy mode
 Ctrl+b [
 
-# Search in copy mode
-Ctrl+b Ctrl+s  # forward
-Ctrl+b Ctrl+r  # backward
+# Search, once in copy mode (no prefix)
+/ and ?          # vi keys: forward, backward
+Ctrl+s / Ctrl+r  # emacs keys (the default): forward, backward
 ```
 
 ### Copy Mode Navigation
@@ -234,6 +235,7 @@ G  # end
 
 ### Selecting and Copying
 ```bash
+# With vi keys (emacs keys: Ctrl+Space, then Alt+w)
 # Start selection
 Space
 
@@ -358,6 +360,7 @@ tmux select-pane -t 0
 tmux split-window -v
 
 # Run different commands in each pane
+# (pane numbers start at 0 unless pane-base-index is set)
 tmux send-keys -t 0 'vim' Enter
 tmux send-keys -t 1 'npm start' Enter
 tmux send-keys -t 2 'npm test' Enter
@@ -393,19 +396,20 @@ tmux attach -t remote-work
 # Create development environment
 tmux new-session -d -s dev -x 120 -y 40
 
-# Create windows
-tmux new-window -t dev:1 -n 'editor'
-tmux new-window -t dev:2 -n 'server'
-tmux new-window -t dev:3 -n 'tests'
+# Create windows (by name: the session already has one window, and a
+# fixed number that is taken makes new-window fail)
+tmux new-window -t dev -n 'editor'
+tmux new-window -t dev -n 'server'
+tmux new-window -t dev -n 'tests'
 
 # Setup editor window
-tmux send-keys -t dev:1 'cd ~/project && vim' Enter
+tmux send-keys -t dev:editor 'cd ~/project && vim' Enter
 
 # Setup server window
-tmux send-keys -t dev:2 'cd ~/project && npm start' Enter
+tmux send-keys -t dev:server 'cd ~/project && npm start' Enter
 
 # Setup tests window
-tmux send-keys -t dev:3 'cd ~/project' Enter
+tmux send-keys -t dev:tests 'cd ~/project' Enter
 
 # Attach to session
 tmux attach -t dev

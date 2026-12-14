@@ -1,6 +1,7 @@
 ---
 title: "Android Development"
 date: 2026-12-05T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Android quick guide: the Android CLI, Android skills, headless emulators and the official sample repos like Now in Android."
 categories: ["platforms"]
@@ -17,7 +18,7 @@ Essential Android development resources, APIs, and tools for quick reference dur
 ### Documentation
 - **Android Developer Docs**: [Official Documentation](https://developer.android.com)
 - **API Reference**: [Android API](https://developer.android.com/reference)
-- **Material Design**: [Design Guidelines](https://material.io/design)
+- **Material Design**: [Design Guidelines](https://m3.material.io/)
 - **Jetpack Compose**: [Modern UI Toolkit](https://developer.android.com/jetpack/compose)
 - **App architecture**: [Official guidance](https://developer.android.com/topic/architecture)
 - **AndroidX release notes**: [Recent releases in all channels](https://developer.android.com/jetpack/androidx/versions/all-channel) (stable, RC, beta, alpha; check here for the latest library versions)
@@ -33,18 +34,28 @@ Essential Android development resources, APIs, and tools for quick reference dur
 - **All official Android repos**: [github.com/android](https://github.com/android)
 
 ### Phone Number Hinting API
-- **Phone Hint API**: [Auto-fill phone numbers](https://developers.google.com/identity/sms-retriever/phone-number-hint)
+- **Phone Hint API**: [Auto-fill phone numbers](https://developer.android.com/identity/phone-number-hint)
 - **SMS Retriever**: [Automatic SMS verification](https://developers.google.com/identity/sms-retriever)
 
 ```kotlin
-// Phone Number Hint API example
+// Phone Number Hint API (play-services-auth)
+private val phoneHintLauncher =
+    registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+        try {
+            val phoneNumber = Identity.getSignInClient(this).getPhoneNumberFromIntent(result.data)
+        } catch (e: Exception) {
+            Log.e(TAG, "Phone Number Hint failed", e)
+        }
+    }
+
 private fun requestHint() {
-    val hintRequest = HintRequest.Builder()
-        .setPhoneNumberIdentifierSupported(true)
-        .build()
-    
-    val intent = Credentials.getClient(this).getHintPickerIntent(hintRequest)
-    startIntentSenderForResult(intent.intentSender, RESOLVE_HINT, null, 0, 0, 0)
+    val request = GetPhoneNumberHintIntentRequest.builder().build()
+    Identity.getSignInClient(this)
+        .getPhoneNumberHintIntent(request)
+        .addOnSuccessListener { pendingIntent ->
+            phoneHintLauncher.launch(IntentSenderRequest.Builder(pendingIntent).build())
+        }
+        .addOnFailureListener { Log.e(TAG, "Phone Number Hint failed", it) }
 }
 ```
 
@@ -95,7 +106,7 @@ requestPermissionLauncher.launch(Manifest.permission.CAMERA)
 
 ### Tools & Resources
 - **Android Studio**: [IDE Download](https://developer.android.com/studio)
-- **ADB Commands**: [Debug Bridge](https://developer.android.com/studio/command-line/adb)
+- **ADB Commands**: [Debug Bridge](https://developer.android.com/tools/adb)
 - **Gradle Plugin**: [Build system](https://developer.android.com/studio/build)
 - **ProGuard/R8**: [Code shrinking](https://developer.android.com/studio/build/shrink-code)
 - **Android CLI**: [Overview](https://developer.android.com/tools/agents/android-cli), [download](https://developer.android.com/tools/agents/android-cli/download), [command reference](https://developer.android.com/tools/agents/android-cli/commands), [release notes](https://developer.android.com/tools/agents/android-cli/release-notes)
@@ -206,14 +217,14 @@ Without `--all`, only the `android-cli` skill is installed. With no agent direct
 | Performance | `r8-analyzer`, `anr-audit-and-fix`, `android-profiler` |
 | Security | `android-intent-security`, `android-jni-security`, `android-permissions-security` |
 | Identity | `credential-holder`, `credential-issuer`, `credential-verifier`, `phone-number-verification`, `restore-credentials`, `verified-email` |
-| On-device AI | `appfunctions`, `litert-lm`, `litert-runtime`, `ml-kit-genai-prompt-api`, `mlkit-agent-api` |
+| On-device AI | `appfunctions`, `litert-lm`, `litert-runtime`, `ml-kit-genai-decision`, `ml-kit-genai-embedding`, `ml-kit-genai-prompt-api`, `mlkit-agent-api` |
 | Play | `play-billing-library-version-upgrade`, `play-policy-insights`, `engage-sdk-integration` |
 | Media and camera | `camerax`, `media3-cast-integration` |
 | Form factors | `wear-compose-m3`, `wear-widgets`, `leanback-to-compose-tv-migration`, `android-for-cars-parked-apps`, `display-glasses-with-jetpack-compose-glimmer`, `projected-hardware` |
 | Testing and tooling | `testing-setup`, `android-cli` |
 | Migration | `ios-to-android` |
 
-42 skills as of 2026-12-05. The list grows; use `android skills list` for the current set.
+44 skills as of 2026-12-14. The list grows; use `android skills list` for the current set.
 
 ### Now in Android (reference app)
 
@@ -231,7 +242,7 @@ Content shown: the Now in Android series (developer.android.com/series/now-in-an
 - Use Jetpack Compose for modern UI development
 - Implement proper permission handling for API 23+
 - Follow Material Design guidelines
-- Use ViewBinding/DataBinding for view references
+- In View-based screens, use View Binding for view references
 - Implement proper lifecycle management
 - Read Now in Android for current architecture and modularization practice
 - Install Android skills and the Android CLI plugin so agents follow Android-recommended patterns

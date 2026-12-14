@@ -1,6 +1,7 @@
 ---
 title: "Telegram Bots"
 date: 2026-12-05T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Telegram Bot API quick reference: BotFather, polling vs webhooks, sending messages and keyboards, commands, groups and limits, with copy-paste snippets."
 categories: ["platforms"]
@@ -120,7 +121,7 @@ curl -s "$API/sendMessage" -d chat_id="$TG_CHAT" -d parse_mode=HTML \
   --data-urlencode text='<b>Deploy</b> done: <a href="https://example.com/build/42">build 42</a> <code>main</code>'
 
 # Reply to a message / send into a forum topic
-curl -s "$API/sendMessage" -d chat_id="$TG_CHAT" -d text="Re:" -d reply_to_message_id=123
+curl -s "$API/sendMessage" -d chat_id="$TG_CHAT" -d text="Re:" -d 'reply_parameters={"message_id":123}'
 curl -s "$API/sendMessage" -d chat_id="$TG_CHAT" -d text="In topic" -d message_thread_id=45
 
 # Silent, no link preview

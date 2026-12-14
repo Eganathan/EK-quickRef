@@ -1,6 +1,7 @@
 ---
 title: "Claude CLI"
 date: 2025-08-18T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "A quick reference for installing and using the official Claude CLI to interact with Anthropic's AI models from your terminal."
 categories: ["ai"]
@@ -9,16 +10,32 @@ tags: ["claude", "cli", "ai", "anthropic", "npm"]
 
 ## Overview
 
-`@anthropic-ai/claude-code` is the official command-line interface (CLI) for Claude, developed by Anthropic. It allows developers to interact with Claude models directly from the terminal, making it easy to integrate AI into development workflows, analyze code, and generate content without leaving the command line.
+**Claude Code** is the official command-line interface (CLI) for Claude, developed by Anthropic. It allows developers to interact with Claude models directly from the terminal, making it easy to integrate AI into development workflows, analyze code, and generate content without leaving the command line.
 
 ## Installation
 
-You must have Node.js (version 18 or higher) and npm installed.
+The native installer is the recommended way; it needs no Node.js and updates itself.
 
-To install the Claude CLI globally on your system, run the following command:
 ```bash
+# macOS, Linux, WSL (recommended)
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
+
+# Or with a package manager (these do not update themselves)
+brew install --cask claude-code
+winget install Anthropic.ClaudeCode
+
+# Or with npm (Node.js 18 or later)
 npm install -g @anthropic-ai/claude-code
+
+# Check the install
+claude --version
+claude doctor
 ```
+
+Full steps: [Claude Code setup](https://code.claude.com/docs/en/setup).
 
 ## Configuration
 
@@ -26,7 +43,7 @@ The first time you run the `claude` command, it will guide you through an authen
 
 1.  Open your terminal.
 2.  Run the command `claude`.
-3.  Follow the on-screen prompts to log in to your Anthropic account. This requires an active subscription (like Claude Pro) or a funded account on the Anthropic Console.
+3.  Follow the on-screen prompts to log in to your Anthropic account. This needs a Pro, Max, Ultra, Team, Enterprise or Console account (the free plan does not include Claude Code).
 
 ## Usage
 

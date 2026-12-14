@@ -1,6 +1,7 @@
 ---
 title: "Complex Numbers"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Comprehensive guide to complex numbers covering fundamentals, operations, polar form, roots, and applications in engineering and mathematics."
 categories: ["math"]
@@ -201,7 +202,8 @@ arg(1 + i) = arctan(1/1) = π/4 = 45°
 arg(-1 + i) = π - π/4 = 3π/4 = 135°
 arg(-2 - 2i) = π + arctan(-2/-2) = π + π/4 = 5π/4 = 225°
 
-Note: arg(z) is typically given in (-π, π] (principal argument)
+Note: these give angles from 0 to 2π. The principal argument lies in (-π, π],
+so subtract 2π from an angle above π
 ```
 
 ## Polar Form
@@ -327,8 +329,8 @@ First: 8i = 8 cis(π/2)
 Cube roots: 8^(1/3) cis((π/2 + 2πk)/3) for k = 0, 1, 2
 
 k = 0: 2 cis(π/6) = 2(√3/2 + i/2) = √3 + i
-k = 1: 2 cis(π/2 + 2π/3) = 2 cis(7π/6) = 2(-√3/2 - i/2) = -√3 - i
-k = 2: 2 cis(π/2 + 4π/3) = 2 cis(11π/6) = 2(√3/2 - i/2) = √3 - i
+k = 1: 2 cis(5π/6) = 2(-√3/2 + i/2) = -√3 + i
+k = 2: 2 cis(3π/2) = 2(0 - i) = -2i
 
 Verification: Each root cubed should equal 8i
 ```

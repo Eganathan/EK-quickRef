@@ -1,6 +1,7 @@
 ---
 title: "Web Development"
 date: 2024-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Web development quick guide: where to look things up for HTML, CSS, JavaScript, frontend and backend."
 categories: ["platforms"]
@@ -23,7 +24,7 @@ Essential web development resources, frameworks, and tools for modern web develo
 ### Frontend Frameworks
 - **React**: [Component library](https://react.dev)
 - **Vue.js**: [Progressive framework](https://vuejs.org)
-- **Angular**: [Full framework](https://angular.io)
+- **Angular**: [Full framework](https://angular.dev/)
 - **Svelte**: [Compile-time framework](https://svelte.dev)
 
 ### CSS Resources
@@ -59,7 +60,11 @@ async function fetchData(url) {
     padding: 1rem;
 }
 
-/* Responsive design with container queries */
+/* Responsive design with container queries: the parent must be a container */
+.card-wrapper {
+    container-type: inline-size;
+}
+
 @container (min-width: 400px) {
     .card {
         display: flex;
@@ -69,7 +74,7 @@ async function fetchData(url) {
 ```
 
 ### Tools & Resources
-- **Vite**: [Fast build tool](https://vitejs.dev)
+- **Vite**: [Fast build tool](https://vite.dev/)
 - **Webpack**: [Module bundler](https://webpack.js.org)
 - **ESLint**: [Code linting](https://eslint.org)
 - **Prettier**: [Code formatting](https://prettier.io)

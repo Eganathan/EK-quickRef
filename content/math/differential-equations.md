@@ -1,6 +1,7 @@
 ---
 title: "Differential Equations"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Comprehensive guide to ordinary and partial differential equations, solution methods, and applications in science and engineering."
 categories: ["math"]
@@ -161,11 +162,11 @@ Substitution: v = y/x, so y = vx and dy/dx = v + x(dv/dx)
 
 Example: dy/dx = (y + x)/(y - x) = (y/x + 1)/(y/x - 1)
 Let v = y/x: v + x(dv/dx) = (v + 1)/(v - 1)
-x(dv/dx) = (v + 1)/(v - 1) - v = 2/(v - 1)
-(v - 1)dv = 2dx/x
-∫(v - 1)dv = 2∫dx/x
-v²/2 - v = 2ln|x| + C
-Substitute back: y²/(2x²) - y/x = 2ln|x| + C
+x(dv/dx) = (v + 1)/(v - 1) - v = -(v² - 2v - 1)/(v - 1)
+(v - 1)dv/(v² - 2v - 1) = -dx/x
+½ ln|v² - 2v - 1| = -ln|x| + C
+v² - 2v - 1 = C₁/x²
+Substitute back: y² - 2xy - x² = C₁
 ```
 
 ### Applications of First-Order ODEs
@@ -188,8 +189,8 @@ Solution: T(t) = T_ambient + (T₀ - T_ambient)e^(-kt)
 
 #### RC Circuits
 ```
-Kirchhoff's Law: R(dI/dt) + I/C = V₀/R
-where I is current, V₀ is applied voltage
+Kirchhoff's Law: R(dI/dt) + I/C = dV/dt
+where I is current, V is applied voltage (dV/dt = 0 if V is constant)
 ```
 
 ## Second-Order Linear ODEs
@@ -543,7 +544,7 @@ yₙ₊₁ = yₙ + (k₁ + 2k₂ + 2k₃ + k₄)/6
    Find the equation of motion and period of oscillation.
 
 3. An RC circuit has R = 100Ω, C = 0.01F, and voltage V = 12V.
-   Find the current as a function of time if I(0) = 0.
+   Find the current as a function of time if the capacitor starts uncharged.
 ```
 
 ### Systems
@@ -559,7 +560,7 @@ yₙ₊₁ = yₙ + (k₁ + 2k₂ + 2k₃ + k₄)/6
 ### First-Order ODEs
 ```
 1. x dx = y dy → x²/2 = y²/2 + C → x² - y² = C
-2. μ(x) = e^(3x), y = e^(-2x)/5 + Ce^(-3x)
+2. μ(x) = e^(3x), y = e^(-2x) + Ce^(-3x)
 3. Check exactness: ∂M/∂y = 1 = ∂N/∂x ✓
    Solution: x² + xy + y² = C
 4. y = 3e^(2t)
@@ -576,7 +577,7 @@ yₙ₊₁ = yₙ + (k₁ + 2k₂ + 2k₃ + k₄)/6
 
 3. r² + 2r + 1 = 0 → r = -1 (repeated)
    y = (C₁ + C₂x)e^(-x)
-   Apply ICs: y = (1 + 2x)e^(-x)
+   Apply ICs: y = (1 + x)e^(-x)
 
 4. Homogeneous: y_h = (C₁ + C₂x)e^(3x)
    Since e^(3x) in y_h, try y_p = Ax²e^(3x)

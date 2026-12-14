@@ -1,6 +1,7 @@
 ---
 title: "Matrices"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Comprehensive guide to matrices covering foundations, operations, linear algebra, eigenvalues, and applications in applied mathematics."
 categories: ["math"]
@@ -530,7 +531,7 @@ Benefits:
 ### Matrix Decompositions
 
 #### LU Decomposition
-Every invertible matrix A can be written as A = LU where L is lower triangular and U is upper triangular.
+Most invertible matrices can be written as A = LU where L is lower triangular and U is upper triangular; in general some rows must be swapped first (PA = LU).
 
 ```
 Example: A = [2  1  1]
@@ -699,12 +700,12 @@ Rz(θ) = [cos θ  -sin θ  0]
 General rotation: combine Rx, Ry, Rz or use rotation matrix from axis-angle
 
 Perspective projection:
-P = [f/aspect  0    0           0    ]
-    [0         f    0           0    ]
-    [0         0    -(far+near) -2fn ]
-    [0         0    -1          0    ]
+P = [f/aspect  0    0              0       ]
+    [0         f    0              0       ]
+    [0         0    -(far+n)/(far-n)  -2·far·n/(far-n)]
+    [0         0    -1             0       ]
 
-where f = 1/tan(fov/2), n = near, far = far clipping planes
+where f = 1/tan(fov/2), n = near and far = far clipping planes
 ```
 
 ### Data Science and Statistics
@@ -948,8 +949,8 @@ Parallel computing:
 
 2. det(A) = 2(4-1) - 1(2-0) + 0 = 6 - 2 = 4
 
-3. [2  1][x] = [5] → x = [1]
-   [1  3][y]   [8]     y   [2]
+3. [2  1][x] = [5] → x = [1.4]
+   [1  3][y]   [8]     y   [2.2]
 ```
 
 ### Eigenvalues and Eigenvectors
@@ -975,12 +976,12 @@ Parallel computing:
 
 2. Solve πP = π: π = [3/5  2/5] = [0.6  0.4]
 
-3. X = [1  1], y = [2], β = (XᵀX)⁻¹Xᵀy = [1.3]
-       [2  1]      [3]                     [0.5]
+3. X = [1  1], y = [2], β = (XᵀX)⁻¹Xᵀy = [0.8]
+       [2  1]      [3]                     [1.5]
        [3  1]      [5]
        [4  1]      [4]
    
-   Best fit line: y = 1.3 + 0.5x
+   Best fit line: y = 0.8x + 1.5
 ```
 
 ## Quick Reference

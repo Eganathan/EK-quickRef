@@ -1,6 +1,7 @@
 ---
 title: "Nginx"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "High-performance web server, reverse proxy, and load balancer for modern web applications."
 categories: ["tools"]
@@ -131,12 +132,11 @@ server {
     # PHP processing (if needed)
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/var/run/php/php8.1-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.5-fpm.sock;  # match your PHP version: ls /var/run/php/
     }
     
     # Security headers
     add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header X-XSS-Protection "1; mode=block" always;
     add_header X-Content-Type-Options "nosniff" always;
 }
 ```
@@ -244,7 +244,8 @@ sudo certbot --nginx -d example.com -d www.example.com
 ### Manual SSL Configuration
 ```nginx
 server {
-    listen 443 ssl http2;
+    listen 443 ssl;
+    http2 on;    # nginx 1.25.1+; older (Ubuntu 24.04 has 1.24): listen 443 ssl http2;
     server_name example.com;
     
     ssl_certificate /path/to/certificate.crt;
@@ -252,7 +253,7 @@ server {
     
     # Modern SSL configuration
     ssl_protocols TLSv1.2 TLSv1.3;
-    ssl_ciphers ECDHE-RSA-AES256-GCM-SHA512:DHE-RSA-AES256-GCM-SHA512:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384;
+    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
     ssl_prefer_server_ciphers off;
     ssl_session_cache shared:SSL:10m;
     ssl_session_timeout 10m;
@@ -282,9 +283,8 @@ Nginx Proxy Manager is a Docker-based web interface for managing Nginx proxy con
 mkdir nginx-proxy-manager
 cd nginx-proxy-manager
 
-# Create docker-compose.yml
-cat > docker-compose.yml << 'EOF'
-version: '3.8'
+# Create compose.yaml
+cat > compose.yaml << 'EOF'
 services:
   app:
     image: 'jc21/nginx-proxy-manager:latest'
@@ -312,7 +312,7 @@ services:
 EOF
 
 # Start services
-docker-compose up -d
+docker compose up -d
 ```
 
 ### Access and Configuration
@@ -412,7 +412,6 @@ server {
 ```nginx
 # Security headers
 add_header X-Frame-Options "SAMEORIGIN" always;
-add_header X-XSS-Protection "1; mode=block" always;
 add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "no-referrer-when-downgrade" always;
 add_header Content-Security-Policy "default-src 'self' http: https: data: blob: 'unsafe-inline'" always;

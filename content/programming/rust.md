@@ -1,6 +1,7 @@
 ---
 title: "Rust"
 date: 2026-12-12T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Rust programming language reference covering Cargo, ownership and borrowing, types, traits, error handling, collections, concurrency, testing and best practices."
 categories: ["programming"]
@@ -2388,5 +2389,5 @@ rustup update                      # update Rust
 - [Rustlings](https://github.com/rust-lang/rustlings) - Small exercises that teach by fixing errors
 - [crates.io](https://crates.io/) and [docs.rs](https://docs.rs/) - Find crates and read their documentation
 - [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/) - How to design a library
-- [Clippy lints](https://rust-lang.github.io/rust-clippy/master/) - What `cargo clippy` checks
+- [Clippy lints](https://clippy.rust-lang.org/master/) - What `cargo clippy` checks
 - `rustc --explain E0382` - Explains any compiler error code

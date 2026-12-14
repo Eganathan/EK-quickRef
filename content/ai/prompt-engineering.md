@@ -1,6 +1,7 @@
 ---
 title: "Prompt Engineering"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Essential techniques and patterns for effective AI prompt engineering with LLMs like GPT, Claude, and Gemini."
 categories: ["ai"]
@@ -421,7 +422,7 @@ If unclear, ask for clarification using this template: {clarification_template}"
 ### Common Problems
 ```
 Problem: Inconsistent outputs
-Solution: Add more constraints, use temperature settings
+Solution: Add more constraints; lower the temperature where the model lets you set it
 
 Problem: Too verbose
 Solution: Specify length limits, use bullet points
@@ -493,10 +494,9 @@ Solution: Request citations, use chain-of-thought reasoning
 
 ## See Also
 
-- [Managing AI Agents with AGENT.MD](/ai/managing-ai-agents)
+- [Managing AI Agents with AGENTS.md](/ai/managing-ai-agents)
 - [Working with AI: 7 Durable Skills](/ai/working-with-ai/) - Habits that outlast any one tool
-- [OpenAI Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)
-- [Anthropic Prompt Engineering](https://docs.anthropic.com/claude/docs/prompt-engineering)
-- [Google AI Prompt Design](https://ai.google.dev/docs/prompt_best_practices)
+- [OpenAI Prompt Engineering Guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [Anthropic Prompt Engineering](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+- [Google AI Prompt Design](https://ai.google.dev/gemini-api/docs/prompting-strategies)
 - [Prompt Engineering Institute](https://www.promptengineering.org/)
-- [LangChain Prompt Templates](https://python.langchain.com/docs/modules/model_io/prompts/)

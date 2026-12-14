@@ -1,6 +1,7 @@
 ---
 title: "Numerical Methods"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Comprehensive guide to numerical methods covering root finding, numerical integration, differential equations, linear systems, and computational mathematics."
 categories: ["math"]
@@ -231,9 +232,9 @@ Pattern: 1, 4, 2, 4, 2, ..., 2, 4, 1
 Example: Same integral ∫[0 to 1] e^x dx with n = 4
 h = 0.25
 Approximation = 0.25/3 [1 + 4(1.284) + 2(1.649) + 4(2.117) + 2.718]
-               = 0.25/3 × 20.582 = 1.7152
+               = 0.25/3 × 20.620 = 1.7183
 
-Error: |1.718 - 1.715| = 0.003 (much better than trapezoidal!)
+Error: about 0.00004 (much better than trapezoidal!)
 
 Error bound: |E| ≤ (b-a)⁵/(180n⁴) max|f⁽⁴⁾(x)|
 ```
@@ -259,7 +260,7 @@ Evaluate at t = ±1/√3:
 ≈ 1/2 [e^((1-1/√3)/2) + e^((1+1/√3)/2)]
 ≈ 1/2 [e^0.211 + e^0.789] = 1/2 [1.235 + 2.201] = 1.718
 
-Exact answer with just 2 function evaluations!
+Within 0.0004 of the exact value with just 2 function evaluations!
 
 Higher-order Gaussian quadrature uses more points for even better accuracy
 ```
@@ -351,10 +352,10 @@ This removes the leading error term, improving accuracy from O(h²) to O(h⁴)
 Example: f(x) = sin(x) at x = 1
 True: f'(1) = cos(1) ≈ 0.540302
 
-h = 0.2: D(h) = (sin(1.2) - sin(0.8))/0.4 ≈ 0.544021
-h = 0.1: D(h/2) = (sin(1.1) - sin(0.9))/0.2 ≈ 0.541253
+h = 0.2: D(h) = (sin(1.2) - sin(0.8))/0.4 ≈ 0.536708
+h = 0.1: D(h/2) = (sin(1.1) - sin(0.9))/0.2 ≈ 0.539402
 
-Richardson: 0.541253 + (0.541253 - 0.544021)/3 ≈ 0.540330
+Richardson: 0.539402 + (0.539402 - 0.536708)/3 ≈ 0.540300
 
 Much closer to true value!
 ```
@@ -433,7 +434,7 @@ Benefits:
 #### Jacobi Method
 
 ```
-For Ax = b, rearrange to x = Dx⁻¹(b - (L+U)x)
+For Ax = b, rearrange to x = D⁻¹(b - (L+U)x)
 where A = D + L + U (diagonal + lower + upper)
 
 Algorithm:
@@ -452,7 +453,7 @@ k=0: x⁽¹⁾ = (15-0)/4 = 3.75, y⁽¹⁾ = (10-0)/3 = 3.33
 k=1: x⁽²⁾ = (15-3.33)/4 = 2.92, y⁽²⁾ = (10-3.75)/3 = 2.08
 k=2: x⁽³⁾ = (15-2.08)/4 = 3.23, y⁽³⁾ = (10-2.92)/3 = 2.36
 ...
-Converges to x ≈ 3, y ≈ 2 (exact solution)
+Converges to x = 35/11 ≈ 3.18, y = 25/11 ≈ 2.27 (exact solution)
 
 Convergence condition: A must be diagonally dominant
 |a_ii| > Σ(j≠i) |a_ij| for all i
@@ -520,21 +521,14 @@ Divided difference table:
 x  | f(x) | f[,] | f[,,]
 0  | 1    |      |
    |      | 3    |
-1  | 4    |      | -4
+1  | 4    |      | -3
    |      | -3   |
 2  | 1    |      |
 
-P(x) = 1 + 3(x-0) + (-4)(x-0)(x-1)
-     = 1 + 3x - 4x(x-1)
-     = 1 + 3x - 4x² + 4x
-     = -4x² + 7x + 1
+f[x₀,x₁,x₂] = (f[x₁,x₂] - f[x₀,x₁])/(x₂ - x₀) = (-3-3)/(2-0) = -3
 
-Wait - different from Lagrange? Let me recalculate...
-Actually: P(x) = 1 + 3x - 4x² + 4x = -4x² + 7x + 1
-This doesn't match our points. Error in calculation.
-
-Correct: f[x₀,x₁,x₂] = (f[x₁,x₂] - f[x₀,x₁])/(x₂ - x₀) = (-3-3)/(2-0) = -3
-P(x) = 1 + 3x - 3x(x-1) = 1 + 3x - 3x² + 3x = -3x² + 6x + 1
+P(x) = 1 + 3(x-0) - 3(x-0)(x-1)
+     = -3x² + 6x + 1
 
 This matches the Lagrange result!
 ```
@@ -582,14 +576,14 @@ a Σᵢ xᵢ² + b Σᵢ xᵢ = Σᵢ xᵢyᵢ
 a Σᵢ xᵢ + bn = Σᵢ yᵢ
 
 Example: Data points (1,2), (2,3), (3,3), (4,6)
-n = 4, Σx = 10, Σy = 14, Σx² = 30, Σxy = 39
+n = 4, Σx = 10, Σy = 14, Σx² = 30, Σxy = 41
 
 Normal equations:
-30a + 10b = 39
+30a + 10b = 41
 10a + 4b = 14
 
-Solving: a = 1.1, b = 0.5
-Best fit line: y = 1.1x + 0.5
+Solving: a = 1.2, b = 0.5
+Best fit line: y = 1.2x + 0.5
 
 Polynomial least squares extends to higher-degree polynomials
 Matrix form: A^T A c = A^T b where c contains coefficients
@@ -645,7 +639,7 @@ y₁ = 1 + (0.2 + 0.28)/2 = 1.24
 
 Much better than Euler's y₁ = 1.2!
 
-Second-order accuracy: O(h²) local error, O(h²) global error
+Second-order accuracy: O(h³) local error, O(h²) global error
 ```
 
 #### Fourth-Order Runge-Kutta (RK4)
@@ -667,11 +661,11 @@ k₂ = 0.2(0.1 + 1.1) = 0.24
 k₃ = 0.2(0.1 + 1.12) = 0.244  
 k₄ = 0.2(0.2 + 1.244) = 0.2888
 
-y₁ = 1 + (0.2 + 2(0.24) + 2(0.244) + 0.2888)/6 = 1.2427
+y₁ = 1 + (0.2 + 2(0.24) + 2(0.244) + 0.2888)/6 = 1.2428
 
 Very close to exact value!
 
-Fourth-order accuracy: O(h⁴) local error, O(h⁴) global error
+Fourth-order accuracy: O(h⁵) local error, O(h⁴) global error
 Excellent balance of accuracy and computational cost
 ```
 
@@ -702,7 +696,7 @@ Drawbacks:
 ```
 Equations where solution components have very different time scales
 
-Example: y' = -100y + 100t, y(0) = 1
+Example: y' = -100y + 100t + 1, y(0) = 1
 Solution: y = t + e^(-100t)
 
 After small time, e^(-100t) term decays rapidly
@@ -782,7 +776,7 @@ Find minimum of unimodal function on interval [a,b]
 Uses golden ratio φ = (1+√5)/2 ≈ 1.618
 
 Algorithm:
-1. Choose interior points: x₁ = a + (3-φ)(b-a), x₂ = a + (φ-1)(b-a)
+1. Choose interior points: x₁ = a + (2-φ)(b-a), x₂ = a + (φ-1)(b-a)
 2. Evaluate f(x₁) and f(x₂)
 3. If f(x₁) > f(x₂), new interval is [x₁,b]
 4. If f(x₁) < f(x₂), new interval is [a,x₂]
@@ -940,7 +934,7 @@ Other languages:
 
 ### Linear Systems
 ```
-1) Solution: x = 2, y = 3, z = 1
+1) Solution: x = 0.45, y = 1.95, z = 4.25
 
 2) Jacobi converges to x = y = z = 1
    (System is diagonally dominant, ensuring convergence)
@@ -951,8 +945,8 @@ Other languages:
 1) Exact solution: y = 3e^x - 2x - 2
 
 At x = 1:
-a) Euler h=0.2: y ≈ 4.67 (exact: 6.15, significant error)
-b) RK4 h=0.2: y ≈ 6.14 (very close to exact)
+a) Euler h=0.2: y ≈ 3.46 (exact: 4.155, significant error)
+b) RK4 h=0.2: y ≈ 4.1548 (very close to exact)
 
 2) Exact: y₁ = cos(x), y₂ = -sin(x)
    RK4 maintains circular motion very well

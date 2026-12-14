@@ -1,6 +1,7 @@
 ---
 title: "C++"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Modern C++ programming language reference covering syntax, STL, object-oriented programming, and best practices."
 categories: ["programming"]
@@ -61,8 +62,8 @@ g++ -g -o program program.cpp
 # With optimization
 g++ -O2 -o program program.cpp
 
-# C++ standard version
-g++ -std=c++17 -o program program.cpp
+# C++ standard version (c++17, c++20, c++23)
+g++ -std=c++23 -o program program.cpp
 ```
 
 ## Data Types
@@ -699,6 +700,54 @@ auto process(T value) {
 }
 ```
 
+### C++20 and C++23 Features
+
+Build these with `-std=c++23` and a recent compiler (`<print>` needs GCC 14 or newer).
+
+```cpp
+#include <algorithm>
+#include <charconv>
+#include <concepts>
+#include <expected>   // C++23
+#include <format>
+#include <print>      // C++23
+#include <ranges>
+#include <span>
+
+// Concepts: say what a template type must be
+template<std::integral T>
+T twice(T value) { return value * 2; }
+
+// Ranges and views: filter and transform without temporary containers
+std::vector<int> v = {5, 2, 4, 1, 3};
+std::ranges::sort(v);
+auto even_squares = v
+    | std::views::filter([](int x) { return x % 2 == 0; })
+    | std::views::transform([](int x) { return x * x; });
+
+// Type-safe formatting and printing
+std::string label = std::format("{} items", v.size());
+std::println("{}", label);                      // C++23
+
+// std::span: a view of any contiguous array
+int sum(std::span<const int> values);
+
+// Three-way comparison and designated initializers
+struct Point {
+    int x, y;
+    auto operator<=>(const Point&) const = default;
+};
+Point p{.x = 1, .y = 2};
+
+// std::expected: a value or an error, without exceptions (C++23)
+std::expected<int, std::string> parse(const std::string& text) {
+    int value = 0;
+    auto [end, ec] = std::from_chars(text.data(), text.data() + text.size(), value);
+    if (ec != std::errc{}) return std::unexpected("not a number");
+    return value;
+}
+```
+
 ## File I/O
 
 ### Reading Files
@@ -776,14 +825,11 @@ std::unique_ptr<int> ptr = std::make_unique<int>(42);
 ```cpp
 class Singleton {
 private:
-    static Singleton* instance;
     Singleton() = default;
     
 public:
-    static Singleton* getInstance() {
-        if (!instance) {
-            instance = new Singleton();
-        }
+    static Singleton& getInstance() {
+        static Singleton instance;   // made once, thread-safe since C++11
         return instance;
     }
     
@@ -821,22 +867,24 @@ public:
 ### CMake
 ```cmake
 # CMakeLists.txt
-cmake_minimum_required(VERSION 3.10)
-project(MyProject)
+cmake_minimum_required(VERSION 3.20)
+project(MyProject CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(Threads REQUIRED)
 
 add_executable(myapp main.cpp utils.cpp)
 
 # Link libraries
-target_link_libraries(myapp pthread)
+target_link_libraries(myapp PRIVATE Threads::Threads)
 ```
 
 ### Makefile
 ```makefile
 # Makefile
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -g
+CXXFLAGS = -std=c++23 -Wall -Wextra -g
 TARGET = myapp
 SOURCES = main.cpp utils.cpp
 

@@ -1,6 +1,7 @@
 ---
 title: "Curl"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Command-line tool for transferring data with URLs, essential for API testing, web scraping, and HTTP requests."
 categories: ["tools"]
@@ -226,8 +227,8 @@ curl -X POST \
 # Save response to file
 curl -o response.json https://api.example.com
 
-# Append to file
-curl -o response.json https://api.example.com
+# Append to file (-o would overwrite it)
+curl https://api.example.com >> response.json
 
 # Silent mode (no progress bar)
 curl -s https://api.example.com
@@ -257,7 +258,7 @@ curl -w "%{time_total}\n" -o /dev/null -s https://api.example.com
 curl -s https://api.example.com | jq '.'
 
 # Format JSON with Python
-curl -s https://api.example.com | python -m json.tool
+curl -s https://api.example.com | python3 -m json.tool
 
 # Save formatted JSON
 curl -s https://api.example.com | jq '.' > formatted.json
@@ -482,8 +483,8 @@ show-error
 
 ### Environment Variables
 ```bash
-# Set proxy
-export HTTP_PROXY=http://proxy.example.com:8080
+# Set proxy (http_proxy must be lowercase: curl ignores HTTP_PROXY)
+export http_proxy=http://proxy.example.com:8080
 export HTTPS_PROXY=http://proxy.example.com:8080
 
 # Set CA certificate path
@@ -544,8 +545,8 @@ curl -v https://api.example.com
 # Debug with trace
 curl --trace-ascii debug.txt https://api.example.com
 
-# Debug SSL
-curl -v --trace-ascii ssl-debug.txt https://api.example.com
+# Debug the TLS handshake with timestamps (--trace-ascii replaces -v)
+curl --trace-ascii ssl-debug.txt --trace-time https://api.example.com
 ```
 
 ## See Also

@@ -1,6 +1,7 @@
 ---
 title: "KiCad"
 date: 2025-09-03T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "A free and open-source software suite for electronic design automation (EDA)."
 categories: ["tools"]
@@ -14,10 +15,13 @@ KiCad is a cross-platform and open-source Electronic Design Automation (EDA) sui
 ## Installation
 
 ```bash
-# Ubuntu/Debian
-sudo add-apt-repository --yes ppa:kicad/kicad-6.0-releases
+# Ubuntu (KiCad 10, from the KiCad team's repository)
+sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
 sudo apt update
 sudo apt install --install-recommends kicad
+
+# Debian (the version your release ships)
+sudo apt install kicad
 
 # macOS
 brew install --cask kicad
@@ -112,7 +116,7 @@ brew install --cask kicad
 
 ## Tips and Tricks
 
-- **Use Projects:** Always start with a project file (`.pro`) to keep your schematic and PCB files linked.
+- **Use Projects:** Always start with a project file (`.kicad_pro`) to keep your schematic and PCB files linked.
 - **Libraries:** KiCad comes with a large library of symbols and footprints. You can also add your own or download them from the internet.
 - **Design Rules:** Set up your design rules in the PCB editor to ensure your board can be manufactured.
 - **3D Viewer:** Use the 3D viewer to check for mechanical conflicts and to get a realistic view of your board.

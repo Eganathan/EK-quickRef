@@ -1,6 +1,7 @@
 ---
 title: "Bash"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Bash shell scripting and command line reference for Linux and Unix systems."
 categories: ["programming"]
@@ -9,7 +10,7 @@ tags: ["programming", "shell", "scripting", "linux", "unix"]
 
 ## Overview
 
-Bash (Bourne Again SHell) is a Unix shell and command language. It's the default shell on most Linux systems and macOS, and is widely used for system administration and automation.
+Bash (Bourne Again SHell) is a Unix shell and command language. It's the default shell on most Linux systems, and is widely used for system administration and automation. macOS has used zsh by default since Catalina (2019) and still ships the old Bash 3.2; `brew install bash` gets a current one.
 
 ## Variables
 
@@ -85,7 +86,7 @@ fi
 
 ```bash
 # File tests
-[ -f file ]              # File exists
+[ -f file ]              # Exists and is a regular file
 [ -d directory ]         # Directory exists
 [ -r file ]              # File is readable
 [ -w file ]              # File is writable
@@ -263,11 +264,11 @@ file_count=$(ls | wc -l)
 ### Parameter Expansion
 
 ```bash
-# Default values
-${variable:-default}      # Use default if variable is unset
-${variable:=default}      # Set variable to default if unset
-${variable:+alternate}    # Use alternate if variable is set
-${variable:?error}        # Exit with error if variable is unset
+# Default values (without the colon, an empty value counts as set)
+${variable:-default}      # Use default if variable is unset or empty
+${variable:=default}      # Set variable to default if unset or empty
+${variable:+alternate}    # Use alternate if variable is set and not empty
+${variable:?error}        # Exit with error if variable is unset or empty
 ```
 
 ### Arithmetic
@@ -280,6 +281,10 @@ result=$((variable * 2))
 # Increment/decrement
 ((counter++))
 ((counter--))
+
+# Under set -e, ((counter++)) stops the script when counter is 0
+# (the expression is 0, so its status is 1). This form is safe:
+counter=$((counter + 1))
 ```
 
 ## Best Practices

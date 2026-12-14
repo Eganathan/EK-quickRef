@@ -1,6 +1,7 @@
 ---
 title: "Python"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Python programming language reference covering syntax, data structures, libraries, and best practices."
 categories: ["programming"]
@@ -31,6 +32,9 @@ pip3 --version
 
 ### Package Management
 ```bash
+# Recent macOS and Linux refuse pip on the system Python
+# ("externally-managed-environment"): make a virtual environment first
+
 # Install package
 pip install package_name
 
@@ -424,6 +428,8 @@ evens = list(filter(lambda x: x % 2 == 0, numbers))
 
 ### Decorators
 ```python
+import time
+
 # Simple decorator
 def my_decorator(func):
     def wrapper():
@@ -439,7 +445,6 @@ def say_hello():
 
 # Decorator with arguments
 def timing_decorator(func):
-    import time
     def wrapper(*args, **kwargs):
         start = time.time()
         result = func(*args, **kwargs)
@@ -737,7 +742,8 @@ future = now + timedelta(days=7)
 import random
 random_int = random.randint(1, 10)
 random_choice = random.choice(['apple', 'banana', 'orange'])
-random.shuffle(my_list)
+my_list = [1, 2, 3]
+random.shuffle(my_list)     # shuffles in place
 
 # collections - Specialized container datatypes
 from collections import Counter, defaultdict, deque
@@ -830,11 +836,11 @@ with FileManager('test.txt', 'w') as f:
     f.write('Hello, World!')
 
 # Using contextlib
+import time
 from contextlib import contextmanager
 
 @contextmanager
 def timer():
-    import time
     start = time.time()
     yield
     end = time.time()
@@ -869,6 +875,60 @@ for num in counter:
     print(num)  # 1, 2, 3
 ```
 
+## Modern Python
+
+Features added in Python 3.8 and later, each marked with the release that brought it.
+
+```python
+import asyncio
+from dataclasses import dataclass
+from pathlib import Path
+
+# Type hints; X | None needs 3.10
+def total(prices: list[float], tax: float | None = None) -> float:
+    return sum(prices) * (1 + (tax or 0))
+
+# Data classes write __init__, __repr__ and __eq__ for you
+@dataclass(frozen=True)
+class Point:
+    x: float
+    y: float
+
+# Structural pattern matching (3.10)
+def describe(value):
+    match value:
+        case Point(x=0, y=0):
+            return "origin"
+        case Point(x=x, y=y):
+            return f"at {x}, {y}"
+        case [first, *rest]:
+            return f"starts with {first}"
+        case {"type": kind}:
+            return kind
+        case _:
+            return "unknown"
+
+# Assignment inside an expression (3.8)
+if (n := len("hello")) > 3:
+    print(n)
+
+# Generic functions without TypeVar (3.12)
+def first_item[T](items: list[T]) -> T:
+    return items[0]
+
+# Paths and files
+text = Path("file.txt").read_text(encoding="utf-8")
+
+# Run tasks together; a failure cancels the others (3.11)
+async def main():
+    async with asyncio.TaskGroup() as tg:
+        a = tg.create_task(asyncio.sleep(1, "a"))
+        b = tg.create_task(asyncio.sleep(1, "b"))
+    print(a.result(), b.result())
+
+asyncio.run(main())
+```
+
 ## Popular Libraries
 
 ### NumPy
@@ -899,7 +959,7 @@ df = pd.DataFrame({
 
 # DataFrame operations
 filtered = df[df['age'] > 25]
-grouped = df.groupby('city').mean()
+grouped = df.groupby('city').mean(numeric_only=True)
 ```
 
 ### Requests
@@ -1162,7 +1222,7 @@ l.count(item)     # Count occurrences
 ## See Also
 
 - [Python Documentation](https://docs.python.org/3/) - Official documentation
-- [PEP 8](https://www.python.org/dev/peps/pep-0008/) - Style guide
+- [PEP 8](https://peps.python.org/pep-0008/) - Style guide
 - [Real Python](https://realpython.com/) - Tutorials and articles
 - [Python Package Index (PyPI)](https://pypi.org/) - Package repository
 - `python -m pdb script.py` - Python debugger

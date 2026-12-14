@@ -1,6 +1,7 @@
 ---
 title: "jq"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Lightweight and flexible command-line JSON processor for parsing, filtering, and transforming JSON data."
 categories: ["tools"]
@@ -24,7 +25,7 @@ brew install jq
 sudo yum install jq
 
 # Windows
-# Download from https://stedolan.github.io/jq/download/
+# Download from https://jqlang.org/download/
 ```
 
 ## Basic Usage
@@ -65,7 +66,7 @@ echo '[1,2,3,4,5]' | jq '.[-2:]'  # Last 2 elements
 echo '{"name":"John","age":30,"city":"NYC"}' | jq 'keys'
 
 # Get all values
-echo '{"name":"John","age":30,"city":"NYC"}' | jq 'values'
+echo '{"name":"John","age":30,"city":"NYC"}' | jq '[.[]]'
 
 # Check if key exists
 echo '{"name":"John","age":30}' | jq 'has("name")'
@@ -152,7 +153,7 @@ echo '{"name":"John","age":30}' | jq '"Name: \(.name), Age: \(.age)"'
 # String manipulation
 echo '{"name":"john doe"}' | jq '.name | ascii_upcase'
 echo '{"name":"John Doe"}' | jq '.name | ascii_downcase'
-echo '{"text":"  hello  "}' | jq '.text | ltrimstr(" ") | rtrimstr(" ")'
+echo '{"text":"  hello  "}' | jq '.text | trim'   # jq 1.8 or newer
 
 # Split and join
 echo '{"path":"/home/user/file.txt"}' | jq '.path | split("/") | join("-")'
@@ -345,8 +346,8 @@ echo '[]' | jq 'if length > 0 then .[0] else "empty" end'
 # Handle null values
 echo '{"name":null}' | jq '.name | if . == null then "N/A" else . end'
 
-# Compact output (remove nulls)
-echo '{"a":1,"b":null,"c":3}' | jq 'compact'
+# Remove null values
+echo '{"a":1,"b":null,"c":3}' | jq 'with_entries(select(.value != null))'
 ```
 
 ## Command-line Options
@@ -374,8 +375,8 @@ jq -s '.[0] + .[1]' file1.json file2.json
 
 ### Output Control
 ```bash
-# Tab output
-jq -t '.'
+# Indent with tabs
+jq --tab '.'
 
 # Null input
 jq -n '{name: "John", age: 30}'
@@ -470,7 +471,7 @@ jq -c '.[]' large.json | head -100
 ```bash
 length          # Get length
 keys            # Get keys
-values          # Get values
+.[]             # Get values
 type            # Get type
 empty           # Empty value
 map(expr)       # Transform array
@@ -519,21 +520,18 @@ echo '{"name":"John"}' | jq '.name + 1'
 
 ### Debugging
 ```bash
-# Debug mode
-jq --debug '.'
+# Print a value to stderr on the way through
+jq 'debug | .name'
 
-# Verbose output
-jq -v '.'
-
-# Show parse tree
-jq --debug '.' 2>&1 | head -20
+# Check the version (some functions are newer than your jq)
+jq --version
 ```
 
 ## See Also
 
 - `man jq` - Manual page
-- [jq Manual](https://stedolan.github.io/jq/manual/) - Official documentation
-- [jq Cookbook](https://github.com/stedolan/jq/wiki/Cookbook) - Examples
+- [jq Manual](https://jqlang.org/manual/) - Official documentation
+- [jq Cookbook](https://github.com/jqlang/jq/wiki/Cookbook) - Examples
 - `yq` - YAML processor using jq syntax
 - `jid` - Interactive jq
 - `fx` - Interactive JSON viewer

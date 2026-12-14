@@ -1,6 +1,7 @@
 ---
 title: "C"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "C programming language reference covering syntax, memory management, system programming, and best practices."
 categories: ["programming"]
@@ -61,8 +62,8 @@ gcc -g -o program program.c
 # With warnings
 gcc -Wall -Wextra -o program program.c
 
-# C standard version
-gcc -std=c99 -o program program.c
+# C standard version (c99, c11, c17, c23)
+gcc -std=c23 -o program program.c
 ```
 
 ## Data Types
@@ -152,7 +153,7 @@ int a = 1, b = 2, c = 3;
 auto int local_var = 10;        // Default for local variables
 static int static_var = 20;     // Retains value between calls
 extern int global_var;          // Declared elsewhere
-register int fast_var = 30;     // Hint for compiler optimization
+register int fast_var = 30;     // Old hint; modern compilers ignore it
 ```
 
 ### Scope
@@ -356,7 +357,7 @@ printf("You entered: %s", buffer);
 // Convert to uppercase
 void to_upper(char *str) {
     while (*str) {
-        *str = toupper(*str);
+        *str = toupper((unsigned char)*str);
         str++;
     }
 }
@@ -368,10 +369,11 @@ char *find_substr(char *haystack, char *needle) {
 
 // Split string
 void split_string(char *str, char delimiter) {
-    char *token = strtok(str, &delimiter);
+    char delims[] = {delimiter, '\0'};   // strtok needs a string, not a char
+    char *token = strtok(str, delims);
     while (token != NULL) {
         printf("%s\n", token);
-        token = strtok(NULL, &delimiter);
+        token = strtok(NULL, delims);
     }
 }
 ```
@@ -465,8 +467,14 @@ for (int i = 0; i < 5; i++) {
 // calloc - allocate and initialize to zero
 int *arr = (int*)calloc(5, sizeof(int));
 
-// realloc - resize memory
-ptr = (int*)realloc(ptr, 10 * sizeof(int));
+// realloc - resize memory (keep the old pointer until it succeeds)
+int *bigger = realloc(ptr, 10 * sizeof(int));
+if (bigger == NULL) {
+    free(ptr);
+    free(arr);
+    return 1;
+}
+ptr = bigger;
 
 // free - deallocate memory
 free(ptr);
@@ -624,7 +632,7 @@ FILE *file = fopen("input.txt", "r");
 char name[50];
 int age;
 float salary;
-fscanf(file, "Name: %s, Age: %d, Salary: %f", name, &age, &salary);
+fscanf(file, "Name: %49[^,], Age: %d, Salary: %f", name, &age, &salary);
 fclose(file);
 ```
 
@@ -650,7 +658,7 @@ fclose(file);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SWAP(a, b) do { \
-    typeof(a) temp = a; \
+    __typeof__(a) temp = a; \
     a = b; \
     b = temp; \
 } while(0)
@@ -736,6 +744,25 @@ void process_array(int *arr, int size) {
     
     // Process array...
 }
+```
+
+## C11, C17 and C23
+
+C99 is not the newest standard. C23 is the current one; GCC 15 uses it by default (as `gnu23`), and `-std=c23` selects it on recent compilers. C17 only fixes defects in C11.
+
+```c
+// C11
+_Static_assert(sizeof(int) >= 4, "int is too small");
+
+// C23
+bool ready = true;              // bool, true and false are keywords
+int *p = nullptr;               // a typed null pointer
+constexpr int limit = 100;      // a real compile-time constant
+auto total = 0;                 // type inferred from the value (int)
+typeof(total) other = 1;        // standard typeof
+static_assert(limit > 0);       // no message needed
+int mask = 0b1010'1010;         // binary literals and digit separators
+[[nodiscard]] int open_port(void);   // warn if the result is ignored
 ```
 
 ## Standard Library
@@ -950,11 +977,7 @@ if (safe_divide(10, 2, &result) != 0) {
 // Use appropriate data types
 uint8_t small_number = 255;  // Instead of int for small values
 
-// Use register hint for frequently used variables
-register int i;
-for (i = 0; i < 1000000; i++) {
-    // Loop body
-}
+// Turn on the optimiser rather than hinting by hand: gcc -O2
 
 // Minimize function calls in loops
 int len = strlen(str);

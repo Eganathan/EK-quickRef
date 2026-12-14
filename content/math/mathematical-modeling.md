@@ -1,6 +1,7 @@
 ---
 title: "Mathematical Modeling"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Comprehensive guide to mathematical modeling covering model construction, analysis, validation, and applications across science, engineering, and economics."
 categories: ["math"]
@@ -317,8 +318,8 @@ r = 0.5 day⁻¹, K = 1000, P₀ = 10
 P(t) = 1000/(1 + 99e^(-0.5t))
 
 At t = 0: P = 10
-At t = 5: P ≈ 76
-At t = 10: P ≈ 607  
+At t = 5: P ≈ 110
+At t = 10: P ≈ 600  
 At t = 15: P ≈ 950
 As t → ∞: P → 1000
 ```
@@ -368,8 +369,8 @@ dy/dt = cxy - dy
 Adds carrying capacity K for prey
 
 Functional Response:
-dx/dt = ax - (bxy)/(1 + bx/h) 
-dy/dt = c(bxy)/(1 + bx/h) - dy
+dx/dt = ax - (bxy)/(1 + bhx) 
+dy/dt = c(bxy)/(1 + bhx) - dy
 
 Saturating predation rate (Holling Type II)
 h = handling time per prey item
@@ -600,7 +601,7 @@ Where:
 Boundary conditions:
 • Prescribed temperature: u(0,t) = T₁, u(L,t) = T₂
 • Insulated end: ∂u/∂x = 0
-• Convective cooling: ∂u/∂x = h(u - T_ambient)
+• Convective cooling at x = L: -k ∂u/∂x = h(u - T_ambient)
 
 Solution methods:
 • Separation of variables
@@ -981,8 +982,8 @@ With greenhouse gases: T ≈ 288 K (15°C)
 Greenhouse effect: ΔT ≈ 33 K
 
 Enhanced greenhouse effect from CO₂:
-ΔT = λ Δln(CO₂)
-Where λ ≈ 3 K per CO₂ doubling (including feedbacks)
+ΔT ≈ S × log₂(C/C₀)
+Where S ≈ 3 K per CO₂ doubling (including feedbacks)
 
 Feedbacks:
 • Water vapor (positive): warmer air holds more moisture
@@ -1479,7 +1480,7 @@ Regulatory Acceptance:
    c) 10,000 = 100 × 2^(2t) → t = log₂(100)/2 ≈ 3.32 hours
 
 2. a) dP/dt = 0.1 × 200 × (1 - 200/1000) = 16/year
-   b) Solve 500 = 1000/(1 + Ae^(-0.1t)), get t ≈ 10.99 years
+   b) Solve 500 = 1000/(1 + Ae^(-0.1t)), get t ≈ 13.86 years
    c) Max at P = K/2 = 500, rate = rK/4 = 25/year
 
 3. a) Equilibrium: (1, 1)
@@ -1491,7 +1492,7 @@ Regulatory Acceptance:
 ```
 1. a) dT/dt = -0.05(T - 20), T(0) = 95
    b) T(10) = 20 + 75e^(-0.5) ≈ 65.5°C
-   c) 40 = 20 + 75e^(-0.05t) → t = 20 ln(3.75) ≈ 26.1 min
+   c) 40 = 20 + 75e^(-0.05t) → t = 20 ln(3.75) ≈ 26.4 min
 
 2. a) Discriminant = 4 - 20 = -16 < 0, underdamped
    b) x(t) = e^(-t)[cos(2t) + 0.5sin(2t)]
@@ -1499,18 +1500,18 @@ Regulatory Acceptance:
 
 3. a) u(x,t) = Σ An sin(nπx)e^(-n²π²t)
    b) u(x,t) = sin(πx)e^(-π²t) (n=1 term only)  
-   c) u(0.5, 0.1) = sin(π/2)e^(-π²×0.1) = e^(-π²/10) ≈ 0.00005
+   c) u(0.5, 0.1) = sin(π/2)e^(-π²×0.1) = e^(-π²/10) ≈ 0.37
 ```
 
 ### Economics/Biology
 ```
 1. a) 2p = 10 - p → p* = 10/3, Q* = 20/3
-   b) At p = $2: shortage of 6 units (Qd = 8, Qs = 4)
+   b) At p = $2: shortage of 4 units (Qd = 8, Qs = 4)
    c) CS = ½×(20/3)×(10-10/3) = 200/9, PS = ½×(20/3)×(10/3) = 100/9
 
 2. a) R₀ = β/γ = 0.3/0.1 = 3
    b) Yes, since R₀ > 1
-   c) Final size equation gives S(∞) ≈ 25, so ~975 infected total
+   c) Final size equation gives S(∞) ≈ 59, so ~941 infected total
 
 3. a) Half-life = ln(2)/0.5 = 1.39 hours
    b) C(4) = 100e^(-2) ≈ 13.5 mg/L

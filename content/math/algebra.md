@@ -1,6 +1,7 @@
 ---
 title: "Algebra"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Comprehensive guide to algebra covering variables, equations, functions, graphing, and algebraic problem-solving techniques."
 categories: ["math"]
@@ -233,18 +234,18 @@ Solution: (2, 1)
 ### Word Problems with Systems
 ```
 Problem: Concert tickets cost $15 for adults and $8 for children. 
-120 tickets were sold for $1350 total. How many of each type?
+120 tickets were sold for $1380 total. How many of each type?
 
 Let: a = adult tickets, c = child tickets
 
 Equations:
 a + c = 120        (total tickets)
-15a + 8c = 1350   (total money)
+15a + 8c = 1380   (total money)
 
 From first equation: c = 120 - a
-Substitute: 15a + 8(120 - a) = 1350
-15a + 960 - 8a = 1350
-7a = 390
+Substitute: 15a + 8(120 - a) = 1380
+15a + 960 - 8a = 1380
+7a = 420
 a = 60
 
 Therefore: c = 120 - 60 = 60
@@ -729,7 +730,7 @@ x = 2
 ### Systems of Equations
 ```
 1. x + y = 5, 2x - y = 1 → (2, 3)
-2. 3x + 2y = 12, x - y = 1 → (2, 3)
+2. 3x + 2y = 12, x - y = 1 → (14/5, 9/5)
 3. Two numbers: 12 and 8
 ```
 

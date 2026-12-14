@@ -1,6 +1,7 @@
 ---
 title: "Grep"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Text search and pattern matching utility for searching plain-text data sets for lines that match a regular expression."
 categories: ["tools"]
@@ -73,8 +74,8 @@ grep -C 3 "pattern" file
 - `[^abc]` - Not a, b, c
 - `[a-z]` - Any lowercase
 - `[0-9]` - Any digit
-- `\d` - Digit (with -P)
-- `\w` - Word character (with -P)
+- `\d` - Digit (with `-P`, which GNU grep has and macOS grep does not; `[0-9]` works everywhere)
+- `\w` - Word character (GNU grep; `[[:alnum:]_]` works everywhere)
 
 ## Practical Examples
 
@@ -160,11 +161,9 @@ grep -E "error|warning|critical" /var/log/system.log
 - Use `grep --help` for complete option list
 - Combine with other tools: `ps aux | grep process_name`
 - Use aliases for common patterns: `alias finderr='grep -r "error" .'`
-- For complex patterns, consider using `egrep` (equivalent to `grep -E`)
+- Write `grep -E` and `grep -F`: the old names `egrep` and `fgrep` are obsolescent, and some versions warn when you use them
 
 ## See Also
 
-- `egrep` - Extended grep
-- `fgrep` - Fixed string grep
 - `rg` (ripgrep) - Faster alternative
 - `ag` (the silver searcher) - Another fast alternative

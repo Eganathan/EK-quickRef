@@ -1,6 +1,7 @@
 ---
 title: "Maestro"
 date: 2026-12-07T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Maestro CLI and YAML flow cheatsheet: commands, selectors, property assertions, conditionals, loops, scripts, and debugging."
 categories: ["tools"]
@@ -17,8 +18,8 @@ tags: ["maestro", "testing", "e2e", "android", "yaml", "cli"]
 # Requires JDK 17+
 curl -fsSL "https://get.maestro.mobile.dev" | bash
 
-# Pin a specific version
-MAESTRO_VERSION="1.39.0" curl -Ls "https://get.maestro.mobile.dev" | bash
+# Pin a specific version (the variable goes on bash, not on curl)
+curl -fsSL "https://get.maestro.mobile.dev" | MAESTRO_VERSION="2.13.0" bash
 
 # Verify installation
 maestro --version
@@ -50,7 +51,7 @@ maestro --device emulator-5554 studio
 maestro --device emulator-5554 hierarchy
 ```
 
-Shell variables prefixed with `MAESTRO_` (for example `export MAESTRO_TEST_EMAIL="qa@example.com"`) are automatically passed to flows as `${TEST_EMAIL}`.
+Shell variables prefixed with `MAESTRO_` (for example `export MAESTRO_TEST_EMAIL="qa@example.com"`) are automatically available in flows under their full name, as `${MAESTRO_TEST_EMAIL}`.
 
 ## Flow Structure and Hooks
 

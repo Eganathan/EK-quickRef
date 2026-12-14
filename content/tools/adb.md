@@ -1,6 +1,7 @@
 ---
 title: "ADB (Android Debug Bridge)"
 date: 2023-01-01T00:00:00Z
+lastmod: 2026-12-14T00:00:00Z
 draft: false
 description: "Command-line tool for interacting with Android devices, essential for multi-device debugging, app installs, and testing."
 categories: ["tools"]
@@ -24,7 +25,7 @@ brew install --cask android-platform-tools
 sudo yum install android-tools
 
 # Windows
-# Download from https://developer.android.com/studio/releases/platform-tools
+# Download from https://developer.android.com/tools/releases/platform-tools
 ```
 
 ## Device Discovery & Targeting
@@ -188,8 +189,8 @@ adb logcat --pid=$(adb shell pidof -s com.example.app)
 # Filter by tag (silence everything else)
 adb logcat -s "MyTag:D" "*:S"
 
-# Show only Error logs across the device
-adb logcat *:E
+# Show only Error logs across the device (quotes stop the shell expanding *)
+adb logcat "*:E"
 
 # Clear log buffer and stream with timestamps to a file
 adb logcat -c
@@ -274,5 +275,5 @@ adb reboot bootloader
 
 ## See Also
 
-- [Official ADB Documentation](https://developer.android.com/studio/command-line/adb)
+- [Official ADB Documentation](https://developer.android.com/tools/adb)
 - [Android Developer Documentation](https://developer.android.com/)
