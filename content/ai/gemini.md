@@ -1,9 +1,9 @@
 ---
-title: "Antigravity CLI (was Gemini CLI)"
+title: "Gemini CLI (now Antigravity CLI)"
 date: 2025-08-18T00:00:00Z
 lastmod: 2026-12-14T00:00:00Z
 draft: false
-description: "A quick reference for Google's Antigravity CLI (agy), which replaced Gemini CLI for personal accounts: install, sign in, commands, settings, permissions, hooks, MCP, skills and migration."
+description: "Gemini CLI is now Antigravity CLI (agy) for personal Google accounts. Quick reference: install, sign in, commands, settings, permissions, hooks, MCP, skills and migration."
 categories: ["ai"]
 tags: ["gemini", "antigravity", "agy", "cli", "ai", "google", "hooks"]
 ---
