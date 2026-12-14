@@ -2,132 +2,145 @@
 title: "Choosing an AI Tool and Model"
 date: 2026-12-14T00:00:00Z
 draft: false
-description: "Which AI coding tool and model to use for what, with prices, independent benchmark scores and charts. Checked 14 December 2026."
+description: "What each AI model and coding agent is good at, where it is weak, and which to pick for a job. Based on independent tests, checked 14 December 2026."
 categories: ["ai"]
-tags: ["ai", "llm", "coding-agents", "comparison", "claude", "gpt"]
+tags: ["ai", "llm", "coding-agents", "comparison", "claude", "gpt", "gemini"]
 ---
 
 ## Overview
 
-This page helps you pick an AI **model** (the thing that thinks, such as Claude Sonnet 5.5) and a **coding agent** (the program that lets a model read and change your files, such as Claude Code). The two are separate choices.
+Each AI model has an edge at some jobs and a weak spot at others. This page shows which is which, so you can pick by what you are doing.
 
-Figures were checked on **14 December 2026**. Models and prices change about monthly, so open the linked sources before you spend money.
+A **model** is the thing that thinks, such as Claude Sonnet 5.5. A **coding agent** is the program that lets a model read and change your files, such as Claude Code. You choose them separately.
 
-## The Short Answer
+Results were checked on **14 December 2026** and come from independent testers. They change about monthly. A gap of one or two points means nothing.
 
-No model wins at everything. The scores below are close at the top, so price and the plan you already pay for often decide.
+## Who Has the Edge
 
-| If you want | Start with | Why |
-|---|---|---|
-| The strongest result on terminal coding tasks | GPT-6.3 Astra | First on Terminal-Bench 4.1: 71.7%, at $5.53 a test |
-| The highest general intelligence score | Claude Fable 5.2 | 65 on the Artificial Analysis index, one point above Astra, at about four times the cost per task |
-| The most for your money | GPT-6.2 Sol | Scores 57 for about $1 a task |
-| To start for free | Antigravity (Gemini 4 Hydrogen) or Codex (GPT-6 Luna) | Both have a free tier |
-| Thousands of small jobs through an API | GPT-6 Luna or Claude Haiku 5.5 | $0.10 in and $0.50 out per million tokens |
-| Open weights you can host yourself | Kimi K3.1 Pro | 64.1% on Terminal-Bench 4.1, level with much dearer closed models |
+| Your job | Pick | Also strong | What the test showed |
+|---|---|---|---|
+| Web pages and front ends | GPT-6.3 Astra | Claude Opus 5.5, Claude Fable 5.2 | [People's votes](https://arena.ai/leaderboard/code/webdev): Astra is far ahead, 1,951 against 1,818 |
+| Building a whole app | GPT-6.3 Astra | Claude Fable 5.2, Claude Sonnet 5.5 | [Vibe Code Bench](https://www.vals.ai/benchmarks/vibe-code-v1-1-1): 85%, 84%, 81% |
+| Terminal and command-line work | GPT-6.3 Astra | Claude Fable 5.2 | [Terminal-Bench 4.1](https://www.vals.ai/benchmarks/terminal-bench-4-1): 72%, then 66% |
+| Fixing a bug shown in a screenshot | Claude Opus 5.5 | Claude Fable 5.2 | [SWE-bench Multimodal](https://www.vals.ai/benchmarks/swebench-multimodal): 70%, then 62%. Gemini 4 is not listed |
+| Hard science and reasoning | Claude Fable 5.2 | GPT-6.3 Astra | [Humanity's Last Exam](https://artificialanalysis.ai/evaluations/humanitys-last-exam): 74% |
+| Recalling facts | Claude Fable 5.2 | - | [AA-Omniscience](https://artificialanalysis.ai/evaluations/omniscience): 79% of answers right |
+| Not making things up | Gemini 4 Carbon | - | Same test: guessed wrong 4% of the time when unsure. Fable 59%, Astra 64% |
+| Office and professional work | Claude Opus 5.5 | Kimi K3.1 Pro, Claude Sonnet 5.5 | [GDPval-AA](https://artificialanalysis.ai/evaluations/gdpval-aa): all very close |
+| Legal research | Gemini 4 Carbon or Neon | Gemini 4 Hydrogen | [Legal Research Bench](https://www.vals.ai/benchmarks/legal_research): 64% and 63%. Others 61% or less |
+| Tax questions | Gemini 4 Neon | Gemini 4 Hydrogen, Carbon | [Tax Agent Bench](https://www.vals.ai/benchmarks/tax_agent_bench): 55%. Fable and Astra about 31% |
+| Financial research | A near tie | Claude Fable 5.2, Gemini 4 Neon, Claude Opus 5.5 | [Finance Agent](https://www.vals.ai/benchmarks/fabv2-1): 69%, 69%, 68% |
+| Creative writing | A near tie | Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon | [People's votes](https://arena.ai/leaderboard/text/creative-writing): within a few points |
+| Questions about your documents | Claude | - | [People's votes](https://arena.ai/leaderboard/document): the top six were Claude, before the newest models were added |
+| Video or audio as input | Gemini | GPT-6.3 Astra takes audio | Claude takes text and images only |
+| Making and editing images | GPT-Image | Gemini Nano Banana | [People's votes](https://arena.ai/leaderboard/text-to-image) |
+| Making video | Gemini Omni | Kling, Grok Imagine | [People's votes](https://arena.ai/leaderboard/text-to-video) |
 
-"Coding" and "scripting" are not separate skills in any of the tests used here. For short scripts, a cheaper model is usually enough.
+## What Each One Is Good At
+
+**Focus** is what the maker says the model is built for. **Edge** and **weak spot** come from the tests above.
+
+### Claude (Anthropic)
+
+- **Focus:** long coding jobs, knowledge work and demanding reasoning.
+- **Edge:** facts and hard reasoning, bugs shown in screenshots, office work, working from documents.
+- **Weak spot:** takes text and images only, and makes no images, audio or video. Weak on tax questions.
+- **Within the family:** Fable 5.2 for the hardest problems, Opus 5.5 for long coding and knowledge work, Sonnet 5.5 for a balance of speed and ability, Haiku 5.5 for sorting and extracting at volume.
+
+### GPT (OpenAI)
+
+- **Focus:** the hardest projects: complex coding, visual design and research.
+- **Edge:** web front ends, terminal work, building apps, images. Astra is also quicker than other models near the top.
+- **Weak spot:** more likely to guess than to say it does not know. Weak on tax questions.
+- **Within the family:** Astra for the hardest work, Sol for everyday work, Terra for working from screens and controlling a computer, Luna for small focused jobs.
+
+### Gemini (Google)
+
+- **Focus:** software engineering, work across text, pictures, audio and video, and science.
+- **Edge:** law and tax, admitting what it does not know, video and audio input, video generation.
+- **Weak spot:** behind GPT and Claude on web front ends, and behind Astra on terminal work.
+- **Within the family:** Carbon for the strongest reasoning, Neon for general top-level work, Hydrogen for everyday use.
+
+### Kimi (Moonshot)
+
+- **Focus:** coding, 3D creation and financial research. You can download it and run it yourself.
+- **Edge:** office work, very long documents, terminal work (level with Gemini).
+- **Weak spot:** law and tax. Its maker says not to rely on its web search yet.
+
+### DeepSeek
+
+- **Focus:** fast general work, with web search, file and scanned-page reading.
+- **Edge:** very long answers, and it builds apps reasonably well for a small model.
+- **Weak spot:** terminal work (30%, far behind). It led none of the tests here.
+
+### Grok (xAI)
+
+- **Focus:** coding, agent tasks and knowledge work.
+- **Edge:** its older 4.3 and 4.20 models lead a test of [following instructions](https://artificialanalysis.ai/evaluations/ifbench).
+- **Weak spot:** it led none of the other tests here.
+
+## Compare Them Yourself
+
+The same five tests, run by one tester (Vals AI) on the newest models. Each score is a percentage. Higher is better.
+
+| Model | Building apps | Terminal work | Finance | Legal | Tax |
+|---|---|---|---|---|---|
+| Claude Fable 5.2 | 84 | 66 | **69** | 50 | 32 |
+| Claude Opus 5.5 | 78 | 62 | 68 | 57 | 45 |
+| Claude Sonnet 5.5 | 81 | 64 | 67 | 55 | 42 |
+| GPT-6.3 Astra | **85** | **72** | 66 | 58 | 31 |
+| GPT-6.2 Sol | 79 | 58 | 59 | 43 | 25 |
+| Gemini 4 Neon | 80 | 64 | **69** | 63 | **55** |
+| Gemini 4 Carbon | 76 | 64 | 67 | **64** | 52 |
+| Gemini 4 Hydrogen | 76 | 54 | 65 | 61 | 52 |
+| Kimi K3.1 Pro | 71 | 64 | 61 | 43 | 25 |
+| DeepSeek V4.1 Flash | 75 | 30 | 63 | 51 | 44 |
+
+The leaders cross over: one is ahead on one job and behind on the next.
+
+{{< tool name="line-chart" title="Where the leaders differ" >}}
+Test | Claude Fable 5.2 | GPT-6.3 Astra | Gemini 4 Neon
+Apps | 84 | 85 | 80
+Terminal | 66 | 72 | 64
+Finance | 69 | 66 | 69
+Legal | 50 | 58 | 63
+Tax | 32 | 31 | 55
+{{< /tool >}}
+
+The matrix below ranks the models with building apps and terminal work counted three times over. To rank them for your own work, press **Open in Tools** and change the weights. Both charts come from [tools.eknath.dev](https://tools.eknath.dev/).
+
+{{< tool name="decision-matrix" title="Which model suits your work?" scale="100" criteria="Apps 3, Terminal 3, Finance 1, Legal 1, Tax 1" >}}
+Claude Fable 5.2: 84, 66, 69, 50, 32
+Claude Opus 5.5: 78, 62, 68, 57, 45
+Claude Sonnet 5.5: 81, 64, 67, 55, 42
+GPT-6.3 Astra: 85, 72, 66, 58, 31
+GPT-6.2 Sol: 79, 58, 59, 43, 25
+Gemini 4 Neon: 80, 64, 69, 63, 55
+Gemini 4 Carbon: 76, 64, 67, 64, 52
+Gemini 4 Hydrogen: 76, 54, 65, 61, 52
+Kimi K3.1 Pro: 71, 64, 61, 43, 25
+DeepSeek V4.1 Flash: 75, 30, 63, 51, 44
+{{< /tool >}}
 
 ## Coding Agents
 
-No independent test compares these programs while holding the model the same, so this table compares what you get, not which is cleverer.
+| Agent | Models | Its edge | Pick it when |
+|---|---|---|---|
+| [Claude Code](https://code.claude.com/docs/en/overview) | Claude | Several agents at once, tasks on a schedule, remote control, runs in CI | You want long jobs done in your own repository |
+| [Codex](https://learn.chatgpt.com/docs/cli) | GPT | Reviews your changes before you commit, runs in a sandbox, cloud tasks that carry on while your computer sleeps | You want to hand off a task and check the result |
+| [Antigravity](https://antigravity.google/docs) | Gemini and partner models | Tests your interface in a browser, shows its plan and changes for review, teams of agents | You build user interfaces |
+| [GitHub Copilot](https://docs.github.com/en/copilot/get-started/what-is-github-copilot) | Several makers | Takes a GitHub issue through to a pull request | Your team works on GitHub |
+| [Grok Build](https://grok.com/pricing) | Grok and others | An editor with cloud agents, automations and code review | You want the agent inside an editor. This is Cursor, [renamed](https://en.wikipedia.org/wiki/Cursor_(company)) |
 
-| Agent | Models | Free use | Cheapest paid | Good | Watch out |
-|---|---|---|---|---|---|
-| [Claude Code](https://claude.com/pricing) | Claude | No | Pro, $20 a month ($17 billed yearly) | Fine control of effort; terminal and editor | No free tier |
-| [Codex](https://learn.chatgpt.com/docs/pricing) | GPT | Yes: GPT-6 Luna | Go $8 (Luna), Plus $20 (top models) | Publishes its message limits | Plus allows 18 to 150 messages per 5 hours on GPT-6.3 Astra |
-| [Antigravity](https://antigravity.google/docs/plans) | Gemini, partner models on paid plans | Yes: Gemini 4 Hydrogen | Google AI Pro, about $20 | A generous way to start | Limits depend on capacity and are not given as numbers |
-| [GitHub Copilot](https://github.com/features/copilot/plans) | Several makers | Yes: 2,000 completions a month | Pro, $10 ($15 of credits) | Models from several makers for little money; inside GitHub | Opus models need Pro+ at $39; chat and agent work use up credits |
-| [Grok Build](https://grok.com/pricing) | Grok; others billed separately | Limited | Grok Plus, $8 | An editor with agents | This is Cursor, [renamed on 30 November 2026](https://en.wikipedia.org/wiki/Cursor_(company)), with new plans |
+Some of these features need a paid plan.
 
-Heavy use usually means a $100 or $200 plan (Claude Max or Ultra, ChatGPT Pro, Google AI Ultra, Copilot Max).
-
-## Models, Side by Side
-
-**Price** is per million tokens (input / output); a token is about three quarters of an English word. **Intelligence** is the [Artificial Analysis index](https://artificialanalysis.ai/leaderboards/models) at each model's highest effort. **Terminal coding** is [Terminal-Bench 4.1](https://www.vals.ai/benchmarks/terminal-bench-4-1) as run by Vals AI, with the same simple agent for every model. A dash means the model was not listed.
-
-| Model | Price | Intelligence | Terminal coding | Cost per test | Cost per task |
-|---|---|---|---|---|---|
-| Claude Fable 5.2 | $8 / $40 | 65 | 66.2% | $14.56 | $26.54 |
-| GPT-6.3 Astra | $8 / $40 | 64 | 71.7% | $5.53 | $6.13 |
-| Gemini 4 Neon | $3 / $15 | 62 | 63.6% | $6.42 | $6.44 |
-| Gemini 4 Carbon | $4 / $20 | 60 | 64.1% | $7.45 | $7.76 |
-| Claude Opus 5.5 | $4 / $20 | 59 | 62.1% | $13.48 | $10.04 |
-| GPT-6.2 Sol | $2 / $10 | 57 | 58.1% | $1.13 | $1.01 |
-| Claude Sonnet 5.5 | $2 / $10 | 55 | 63.6% | $10.75 | $10.02 |
-| Gemini 4 Hydrogen | $1.50 / $7.50 | 54 | 53.5% | $7.56 | $3.16 |
-| GPT-6.1 Terra | $1 / $5 | 51 | 51.0% | $2.16 | $0.96 |
-| Kimi K3.1 Pro | $2 / $10 (third-party figure) | 47 | 64.1% | $4.57 | $3.68 |
-| Claude Haiku 5.5 | $0.10 / $0.50 | 37 | 35.9% | $3.12 | $1.87 |
-| DeepSeek V4.1 Flash | $0.30 / $1.20 | 32 | 30.3% | $0.54 | $0.60 |
-| GPT-6 Luna | $0.10 / $0.50 | - | - | - | - |
-
-Cost per test comes from Vals AI and cost per task from Artificial Analysis. Each is what that site spent to run its own benchmark.
-
-**A low price per token does not mean a low cost per job.** At the highest effort, Sonnet 5.5 cost about the same per task as Opus 5.5 ($10.02 and $10.04), although its tokens cost half as much. It used more of them.
-
-Some prices have conditions:
-
-- **GPT models:** prompts over 272,000 tokens cost more.
-- **Claude Haiku 5.5:** prompts over 100,000 tokens cost $0.50 / $2.50.
-- **DeepSeek:** the price shown is the peak rate; [off-peak is half](https://api-docs.deepseek.com/quick_start/pricing).
-- **Gemini 3.8 Flash** (not in the table): $0.75 / $3.75 with a free tier, rising to $1.50 / $7.50 on 1 January 2027.
-
-## Charts
-
-The same figures, drawn with [tools.eknath.dev](https://tools.eknath.dev/).
-
-{{< tool name="bar-chart" title="Intelligence index (higher is better)" >}}
-Claude Fable 5.2=65
-GPT-6.3 Astra=64
-Gemini 4 Neon=62
-Gemini 4 Carbon=60
-Claude Opus 5.5=59
-GPT-6.2 Sol=57
-Claude Sonnet 5.5=55
-Gemini 4 Hydrogen=54
-GPT-6.1 Terra=51
-Kimi K3.1 Pro=47
-Claude Haiku 5.5=37
-DeepSeek V4.1 Flash=32
-{{< /tool >}}
-
-{{< tool name="bar-chart" title="Cost per Terminal-Bench test, in US dollars (lower is better)" >}}
-Claude Fable 5.2=14.56
-Claude Opus 5.5=13.48
-Claude Sonnet 5.5=10.75
-Gemini 4 Hydrogen=7.56
-Gemini 4 Carbon=7.45
-Gemini 4 Neon=6.42
-GPT-6.3 Astra=5.53
-Kimi K3.1 Pro=4.57
-Claude Haiku 5.5=3.12
-GPT-6.1 Terra=2.16
-GPT-6.2 Sol=1.13
-DeepSeek V4.1 Flash=0.54
-{{< /tool >}}
-
-### Weigh It Yourself
-
-The matrix below ranks nine models on three things. Each score is out of 100, scaled from the table: quality is the intelligence index, and cost and time are the Artificial Analysis figures per task, where lower is better. Change the weights to match what you care about. All three assume the highest effort.
-
-{{< tool name="decision-matrix" title="Pick a model by what matters to you" scale="100" criteria="Quality 5, -Cost 3, -Time 2" >}}
-Claude Fable 5.2: 100, 100, 100
-GPT-6.3 Astra: 98, 23, 29
-Gemini 4 Neon: 95, 24, 49
-Gemini 4 Carbon: 92, 29, 61
-Claude Opus 5.5: 91, 38, 59
-GPT-6.2 Sol: 88, 4, 24
-Claude Sonnet 5.5: 85, 38, 74
-Gemini 4 Hydrogen: 83, 12, 31
-Kimi K3.1 Pro: 72, 14, 100
-{{< /tool >}}
+The [Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents) scores an agent and a model together: Antigravity with Gemini 4 Neon scored 59, Claude Code with Claude Fable 5.2 58, and Codex with GPT-6.3 Astra 55. Because the models differ, this does not say which program is better on its own.
 
 ## Effort
 
-**Effort** is a setting for how long a model thinks before and while it acts. More effort gives better answers, takes longer and uses more tokens. In Claude Code, `/effort` changes it, and `medium` is the [default for Sonnet 5.5 and Opus 5.5](https://code.claude.com/docs/en/model-config).
+**Effort** is a setting for how long a model thinks before and while it acts. In Claude Code, `/effort` changes it, and `medium` is the [default for Sonnet 5.5 and Opus 5.5](https://code.claude.com/docs/en/model-config).
 
-Scores from Artificial Analysis, with the time each task took:
+[Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) scores, with the time each task took:
 
 | Effort | Sonnet 5.5 | Opus 5.5 |
 |---|---|---|
@@ -137,16 +150,7 @@ Scores from Artificial Analysis, with the time each task took:
 | xhigh | 50 in 14.0 min | 58 in 15.3 min |
 | max | 55 in 31.1 min | 59 in 25.1 min |
 
-{{< tool name="line-chart" title="Intelligence index by effort level" >}}
-Effort | Sonnet 5.5 | Opus 5.5
-low | 26 | 35
-medium | 31 | 48
-high | 41 | 52
-xhigh | 50 | 58
-max | 55 | 59
-{{< /tool >}}
-
-On these tests Opus 5.5 gets more done in the same time: at `low` it beats Sonnet 5.5 at `medium`, and finishes sooner. Sonnet's tokens cost half as much, which matters on a plan with limits. The tests are not your code, and cost per task is not published below `max`, so try both on real work.
+On these tests Opus 5.5 at `low` beats Sonnet 5.5 at `medium` and finishes sooner. Opus tokens cost twice as much and these tests are not your code, so try both on real work.
 
 ### What I Use
 
@@ -156,19 +160,13 @@ I use **Claude Sonnet 5.5 at medium effort**. My work runs long, and this has wo
 
 - **Try it on your own work.** Give two models the same real task and compare what you have to fix.
 - **Check what happens to your data.** Each maker has its own rules for keeping and training on what you send.
-- **Count the whole cost.** A cheaper model that needs two attempts is not cheaper.
-
-## How This Was Put Together
-
-Plan and token prices come from each maker's own pages, linked above and listed below, with two exceptions: the Kimi price and Google's $20 figure come from third-party reports. Scores come from two independent testers. Benchmark names and model names move quickly; if a row here disagrees with its source, the source is right.
+- **Check the date.** A new model can change any row on this page.
 
 ## See Also
 
-- [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing) - token prices for Claude models
-- [OpenAI API pricing](https://developers.openai.com/api/docs/pricing) - token prices for GPT models
-- [Gemini API pricing](https://aistudio.google.com/docs/pricing) - token prices and free tiers for Gemini
-- [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing) - peak and off-peak rates
-- [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) - the intelligence index, cost and speed
-- [Terminal-Bench 4.1 on Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1) - the terminal coding scores
+- [Artificial Analysis](https://artificialanalysis.ai/) - tests of knowledge, reasoning, office work and agents
+- [Vals AI](https://www.vals.ai/benchmarks) - tests of coding, finance, law and tax
+- [Arena](https://arena.ai/leaderboard/text) - rankings from people's votes
+- Model pages: [Claude](https://platform.claude.com/docs/en/about-claude/models/overview), [OpenAI](https://developers.openai.com/api/docs/models), [Gemini](https://aistudio.google.com/docs/models), [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), [Kimi](https://platform.kimi.ai), [Grok](https://docs.grok.com/docs/models)
 - [Claude CLI](/ai/claude/) and [Gemini CLI](/ai/gemini/) - how to use two of these agents
 - [Prompt Engineering](/ai/prompt-engineering/) - getting more from whichever model you pick
