@@ -11,7 +11,7 @@ tags: ["keel", "cli", "ai-agents", "mcp", "claude-code", "workflow", "telegram"]
 
 Keel keeps a project's working state in a hidden `.keel/` folder: todos, root cause analyses, releases, a changelog and a docs index. Each item is one JSON file, so Git shows what changed. People use the `keel` command; AI agents use the same commands or an MCP server. Moves between states follow workflows that refuse a move that breaks a rule and say which rule.
 
-Keel is alpha (see `keel --version`). Every command takes `--json` for machine-readable output and `-w PATH` to name a workspace; otherwise it finds `.keel/` from the current folder upward.
+Keel is alpha (see `keel --version`). This page describes the version on PyPI (0.1.0a7 on 14 December 2026). Every command takes `--json` for machine-readable output and `-w PATH` to name a workspace; otherwise it finds `.keel/` from the current folder upward.
 
 ## Installation
 
@@ -40,8 +40,11 @@ keel setup --guided                 # the questions that are yours (Telegram, pe
 keel permissions                    # the permission rules Keel's features need, and where each stands (add: allow them)
 keel docs                           # missing and stale docs, with the prompt to refresh them
 keel init-agent --write all         # AGENTS.md block and skills for agents (--write hooks | mcp as well)
+keel capture off                    # stop the Stop hook recording finished work (on undoes it)
 keel doctor                         # check the workspace files; --fix repairs safely, --undo reverts
 ```
+
+With the hooks installed, an agent that stops with changed files and nothing recorded gets one todo and one changelog row written for it.
 
 ## Read
 
@@ -70,6 +73,8 @@ keel move todos fix-login testing --through         # walk the allowed moves one
 keel note todos fix-login "tried X, next try Y"     # a dated note for the next session
 keel start todos fix-login --branch fix/login       # claim it, move it into work
 keel done todos fix-login                           # changelog row, final state, release the claim
+keel update todos old-idea --field drop_reason="not needed"
+keel move todos old-idea dropped                    # give up on it (an older workspace: keel upgrade first)
 keel claim todos fix-login                          # keep two sessions off the same item
 keel release todos fix-login
 keel batch ops.jsonl                                # many operations, all or nothing
@@ -84,23 +89,71 @@ keel confirm --version 9.1          # a version's rows, and its release goes liv
 keel confirm --all --dry-run        # say what would change, change nothing
 ```
 
-## Actions (saved scripts you approve)
+## Actions (saved scripts)
 
-An action is a Markdown file plus a script in `.keel/actions/`. It does nothing until a person approves the exact files, and changing either file switches it off.
+An action is a Markdown file plus a script in `.keel/actions/`. One your agent saves is ready at once. One you add or edit by hand waits until you approve the exact files.
 
 ```bash
 keel actions new tidy                 # a small action that already passes check
 keel actions list                     # each action and where it stands
 keel actions show tidy                # what an approval would cover
-keel actions approve tidy             # at a terminal: you read it, then type the id
+keel actions approve tidy             # prints the files it covers, then approves them
 keel actions check tidy               # files and syntax, and its own tests once approved
 keel actions run tidy --arg name=x    # or: keel run tidy
-keel actions revoke tidy              # switch it off
+keel actions revoke tidy              # withdraw the approval (to switch off, see below)
 keel actions remove tidy              # delete its files, approval and count
 keel actions sync                     # write a slash command for each approved action
 ```
 
 An approved action that does not listen to events becomes a Claude Code slash command, `/tidy`. An action can also listen: `on: before_move`, `match: collection=todos, to=in-progress`, `mode: block`.
+
+## Run actions without an agent
+
+Run a saved action yourself, from a terminal or the **Controls** page of `keel ui`, keep a local server running, and switch things off.
+
+A **background action** is one that keeps running, such as a local server. This is a whole one, `.keel/actions/preview.md`, with a hint for its argument and a list to pick from:
+
+```yaml
+---
+title: Preview a site
+description: Run one site locally with drafts, until stopped.
+tier: read
+run: preview.sh
+args: site
+arg.site: Which site to run
+choices.site: blog, docs
+background: true
+---
+Stop it when you are done.
+```
+
+The script beside it, `.keel/actions/preview.sh`, reads each argument as `KEEL_ARG_<NAME>`, so wrapping a script you already have is one line:
+
+```bash
+exec bash scripts/serve.sh "$KEEL_ARG_SITE"
+```
+
+Approve a file you wrote by hand, then start it, watch it and stop it:
+
+```bash
+keel actions approve preview
+keel run preview --arg site=blog      # prints the state and any local address
+keel actions running                  # what is running, and how earlier runs ended
+keel actions log preview              # what it printed
+keel stop preview                     # every copy; --arg site=blog for one
+```
+
+Switches turn an action or a project skill off without deleting it:
+
+```bash
+keel actions off preview              # cannot run or listen; running copies stop
+keel actions on preview
+keel skills                           # the skills in .claude/skills and their state
+keel skills off release               # restart a Claude Code session that is already running
+keel skills on release
+```
+
+What you switch off, your agent cannot switch back on. A switch is not a security lock: a program that can edit files can get around it. Skills are switched with Claude Code's [`skillOverrides`](https://code.claude.com/docs/en/skills) setting. Background actions need macOS or Linux.
 
 ## Telegram for Claude Code (set up once, every project)
 
@@ -144,6 +197,8 @@ keel registry list                    # what is remembered and when it was fetch
 
 An agent calls `find_tool` with the task in plain words ("confirm that work is live") and gets the three to five best Keel tools and saved actions, plus the registry's tools as suggestions. It searches only what the server offers and never goes online.
 
+An agent's client is shown 14 everyday tools plus `use_tool`, which runs any other one by name. Set `KEEL_TOOLS=all` to list them all.
+
 ## When something looks wrong
 
 ```bash
@@ -169,6 +224,9 @@ keel ui                               # the local web page
 | Finish work | `keel done todos id` |
 | Confirm testing work | `keel confirm "keyword"` |
 | Run a saved script | `keel run id` |
+| Stop a running one | `keel stop id` |
+| What is running | `keel actions running` |
+| Switch an action or skill off | `keel actions off id`, `keel skills off name` |
 | Check health | `keel doctor` |
 | One-sitting setup | `keel setup --guided` |
 | Phone pings and replies | `keel extensions add telegram` |
