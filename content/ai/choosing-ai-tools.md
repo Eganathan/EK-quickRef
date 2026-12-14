@@ -175,5 +175,5 @@ If Claude is your daily driver too, the tests above point elsewhere for these jo
 - [Vals AI](https://www.vals.ai/benchmarks) - tests of coding, finance, law and tax
 - [Arena](https://arena.ai/leaderboard/text) - rankings from people's votes
 - Model pages: [Claude](https://platform.claude.com/docs/en/about-claude/models/overview), [OpenAI](https://developers.openai.com/api/docs/models), [Gemini](https://aistudio.google.com/docs/models), [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), [Kimi](https://platform.kimi.ai), [Grok](https://docs.grok.com/docs/models)
-- [Claude CLI](/ai/claude/) and [Gemini CLI](/ai/gemini/) - how to use two of these agents
+- [Claude CLI](/ai/claude/) and [Antigravity CLI](/ai/gemini/), formerly Gemini CLI - how to use two of these agents
 - [Prompt Engineering](/ai/prompt-engineering/) - getting more from whichever model you pick
