@@ -79,6 +79,13 @@ async function fetchData(url) {
 - **ESLint**: [Code linting](https://eslint.org)
 - **Prettier**: [Code formatting](https://prettier.io)
 
+## Quick Reference Pages
+
+- [HTTP Status Codes](/tools/http-status-codes/) - what each code means and which to choose
+- [MIME Types](/tools/mime-types/) - the `Content-Type` for a file extension
+- [Port Numbers](/tools/port-numbers/) - what usually listens where
+- [Regex](/tools/regex/) - patterns, groups and lookarounds
+
 ## Key Points
 
 - Use semantic HTML for accessibility
