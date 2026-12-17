@@ -152,11 +152,9 @@ The [Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents) sco
 
 On these tests Opus 5.5 at `low` beats Sonnet 5.5 at `medium` and finishes sooner. Opus tokens cost twice as much and these tests are not your code, so try both on real work.
 
-## What I Use
+## If Claude Is Your Daily Driver
 
-**Claude** is my daily driver: **Sonnet 5.5 at medium effort**. My work runs long, and this has worked best for me. That is a personal preference, not a benchmark result.
-
-If Claude is your daily driver too, the tests above point elsewhere for these jobs:
+It is mine. Which model I use right now is on [my stack page](https://eknath.dev/uses/), with my other tools. The tests above point elsewhere for these jobs:
 
 - **Images and video:** GPT-Image for pictures, Gemini Omni for video. Claude makes neither.
 - **Video or audio as input:** Gemini.
