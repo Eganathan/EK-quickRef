@@ -184,6 +184,6 @@ The commands you will use most:
 ## See Also
 
 - [Aliasly website](https://aliasly.eknath.dev/) - Install and overview
-- [How Aliasly is built](https://projects.eknath.dev/projects/aliasly/) - The design
+- [How Aliasly is built](https://projects.eknath.dev/aliasly/) - The design
 - [Aliasly on GitHub](https://github.com/Eganathan/aliasly) - Source and releases
 - [Bash](/programming/bash/) and [Git](/tools/git/) - What aliases usually wrap

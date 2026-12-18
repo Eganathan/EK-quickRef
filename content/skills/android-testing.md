@@ -8,7 +8,7 @@ description: "Run end-to-end Android tests on an emulator with Maestro: boot, si
 skill_description: "Run end-to-end user journeys on an Android app with Maestro and an emulator. Use when testing an Android build before a release, verifying a risky change, rerunning failed flows, or setting up Maestro in a project: pick the build, start an emulator, verify test-account state and session budget, run flows by tag in one session, read the result and debug logs, rerun only failures together, and review a dry-run report before sharing. Never run on a personal device or put real user data in reports."
 categories: ["skills"]
 tags: ["skill", "android", "testing", "maestro", "emulator", "e2e"]
-tool_embed: "https://tools.eknath.dev/tools/flow/#steps=0+Pick+the+build+-%3E+1+Start+the+emulator+-%3E+2+Check+the+account+-%3E+3+Run+by+tag+-%3E+4+Read+the+result+-%3E+5+Rerun+failures+-%3E+6+Report&title=Android+testing+run&mode=present"
+tool_embed: "https://tools.eknath.dev/flow/#steps=0+Pick+the+build+-%3E+1+Start+the+emulator+-%3E+2+Check+the+account+-%3E+3+Run+by+tag+-%3E+4+Read+the+result+-%3E+5+Rerun+failures+-%3E+6+Report&title=Android+testing+run&mode=present"
 tool_embed_title: "Android testing run, in order"
 ---
 

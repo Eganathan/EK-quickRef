@@ -11,7 +11,7 @@ categories: ["specs"]
 
 A guide for designing the **tables** of any new project or service, and for writing the design down so it can be reviewed and checked. A table says what exists, what is allowed and what can be asked. An API only exposes it, which is why this spec comes before the [REST API Spec](/specs/rest-api/).
 
-It is not the spec of any one product. It gives you the principles, the decisions you have to make, and a skeleton to fill in for your own service. [NoCodeREST](https://projects.eknath.dev/projects/nocoderest/) is shown at the end as one worked example, not as the standard.
+It is not the spec of any one product. It gives you the principles, the decisions you have to make, and a skeleton to fill in for your own service. [NoCodeREST](https://projects.eknath.dev/nocoderest/) is shown at the end as one worked example, not as the standard.
 
 **How to use it.**
 
@@ -334,7 +334,7 @@ Where a rule comes from, so you can check it and disagree with it.
 - **RFC 3339**: *Date and Time on the Internet: Timestamps*, the format used for time (T-8).
 - **Haerder and Reuter, "Principles of Transaction-Oriented Database Recovery"** (ACM Computing Surveys, 1983): where the word ACID comes from, behind the guarantees (T-34 to T-40).
 - **OWASP Application Security Verification Standard (ASVS)**: a long, numbered list of security requirements, useful next to T-15, T-26 and T-27. https://owasp.org/www-project-application-security-verification-standard/
-- **NoCodeREST** (archived, with its OpenAPI contract): the source of the principles and of the example in Appendix D. https://projects.eknath.dev/projects/nocoderest/
+- **NoCodeREST** (archived, with its OpenAPI contract): the source of the principles and of the example in Appendix D. https://projects.eknath.dev/nocoderest/
 
 Where a spec departs from a standard it says so, in its decisions table. Standards change, so check the current version before you rely on one.
 

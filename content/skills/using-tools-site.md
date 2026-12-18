@@ -82,7 +82,7 @@ The steps, in order: 0 Decide, 1 Pick the tool, 2 Write the input, 3 Check it, 4
 
 *What does the person open?*
 
-- Address: `https://tools.eknath.dev/tools/<id>/#name=value&name=value`. Everything after `#` stays in the person's browser and is never sent to a server. The link opens the tool with the input loaded, ready to edit.
+- Address: `https://tools.eknath.dev/<id>/#name=value&name=value`. Everything after `#` stays in the person's browser and is never sent to a server. The link opens the tool with the input loaded, ready to edit.
 - Add `&mode=present` to show **only the result**, large (good for a screenshot or a report). Add `&mode=edit` to show only the tool, for someone who should change the values.
 - Add `&credit=off` to leave out the small "Made with tools.eknath.dev" line, where that suits the context.
 - **Encode carefully.** A new line is `%0A`, a space `%20`, `=` inside a value `%3D`, `&` `%26`, `#` `%23`, `%` `%25`, and a literal `+` must be `%2B` (a bare `+` means a space). Most broken links come from here. You can build a correct link with `node cli.mjs link <tool> name=value … [--present|--edit]`.

@@ -8,7 +8,7 @@ description: "How to design an automation, integration or small system before yo
 skill_description: "Design an automation flow, an integration between tools, a data pipeline or a small system at a high level before building it. Use when the user asks how to design, architect or plan such a thing, or to compare approaches: state requirements with numbers, prove who can call whom, estimate capacity, shape the flow, define states and idempotent contracts, walk the failure modes, security and operations, and record the decision. Every step has an output to write down and a guard to pass before moving on."
 categories: ["skills"]
 tags: ["skill", "hld", "architecture", "automation", "integration", "design"]
-tool_embed: "https://tools.eknath.dev/tools/journey/#preset=hld&mode=present"
+tool_embed: "https://tools.eknath.dev/journey/#preset=hld&mode=present"
 tool_embed_title: "Walk through High-Level Design, one step at a time"
 ---
 
@@ -28,7 +28,7 @@ The steps, in order: 0 Frame, 1 Requirements, 2 Constraints and reach, 3 Actors 
 
 Two steps are where designs most often go wrong: **Constraints and reach** (can the parts really talk to each other?) and **Failure modes** (what happens when something goes wrong?).
 
-You can also walk through these steps one at a time with the [guided journey](https://tools.eknath.dev/tools/journey/#preset=hld).
+You can also walk through these steps one at a time with the [guided journey](https://tools.eknath.dev/journey/#preset=hld).
 
 ## Before You Begin
 
@@ -78,7 +78,7 @@ Probe the environment **before** you design on it.
 **Output:** a reach matrix: caller, callee, possible (yes, no, unproven), how.
 **Guard:** a design that needs a connection you have not proven is a guess. Prove it with the smallest real call, then continue. If it is impossible, redesign now.
 
-**Tool:** the [reach matrix](https://tools.eknath.dev/tools/reach-matrix/) draws this table from your list of parts and links, and shows which links are still unproven.
+**Tool:** the [reach matrix](https://tools.eknath.dev/reach-matrix/) draws this table from your list of parts and links, and shows which links are still unproven.
 
 ### 3. Actors, triggers and data
 
@@ -103,7 +103,7 @@ Probe the environment **before** you design on it.
 **Output:** the numbers and the comparison.
 **Guard:** peak above a quota means you need a queue, batching or a different path: back to step 5.
 
-**Tool:** the [capacity calculator](https://tools.eknath.dev/tools/capacity-calculator/) works out requests per second, bandwidth and storage, and shows the formula for every line.
+**Tool:** the [capacity calculator](https://tools.eknath.dev/capacity-calculator/) works out requests per second, bandwidth and storage, and shows the formula for every line.
 
 ### 5. Options and shape
 
@@ -118,7 +118,7 @@ Probe the environment **before** you design on it.
 **Output:** a diagram and the candidates.
 **Guard:** if the simplest option is missing, add it. If an existing tool already does this, say why you would still build.
 
-**Tool:** the [decision matrix](https://tools.eknath.dev/tools/decision-matrix/) ranks your options against weighted criteria and shows the arithmetic.
+**Tool:** the [decision matrix](https://tools.eknath.dev/decision-matrix/) ranks your options against weighted criteria and shows the arithmetic.
 
 ### 6. State and contracts
 
@@ -147,7 +147,7 @@ Walk every edge of the diagram and ask: down, slow, duplicate, out of order, par
 **Output:** a failure table: what breaks, what happens, how you see it, who acts.
 **Guard:** no edge without a timeout and an owner for its failure.
 
-**Tool:** the [failure table](https://tools.eknath.dev/tools/failure-table/) lists each failure and flags the ones with no handling yet.
+**Tool:** the [failure table](https://tools.eknath.dev/failure-table/) lists each failure and flags the ones with no handling yet.
 
 ### 8. Security and privacy
 
@@ -183,7 +183,7 @@ Walk every edge of the diagram and ask: down, slow, duplicate, out of order, par
 **Output:** a decision record and the first slice.
 **Guard:** no decision without stating what would reverse it.
 
-**Tool:** the [decision matrix](https://tools.eknath.dev/tools/decision-matrix/) keeps the reasoning for the choice on one page.
+**Tool:** the [decision matrix](https://tools.eknath.dev/decision-matrix/) keeps the reasoning for the choice on one page.
 
 ## Integration Styles
 

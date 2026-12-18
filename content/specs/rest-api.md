@@ -11,7 +11,7 @@ categories: ["specs"]
 
 A guide for designing the **REST API** of any new project or service, and for writing the design down so it can be reviewed and checked. **It builds on the [Table Spec](/specs/table-spec/):** the tables, types, constraints, abilities and versions are defined there. This spec says how a caller reaches them over HTTP. Define the tables first.
 
-It is not the spec of any one product. It gives you the principles, the decisions you have to make, and a skeleton to fill in for your own service. [NoCodeREST](https://projects.eknath.dev/projects/nocoderest/) is shown at the end as one worked example, not as the standard.
+It is not the spec of any one product. It gives you the principles, the decisions you have to make, and a skeleton to fill in for your own service. [NoCodeREST](https://projects.eknath.dev/nocoderest/) is shown at the end as one worked example, not as the standard.
 
 **How to use it.**
 
@@ -363,7 +363,7 @@ Where a rule comes from, so you can check it and disagree with it.
 - **OpenAPI Specification 3.1**: the machine-readable description (R-44). https://spec.openapis.org/oas/v3.1.0.html
 - **OWASP API Security Top 10 (2023)**: the common ways APIs are attacked, useful next to R-33 to R-37 and R-41. https://owasp.org/API-Security/editions/2023/en/0x00-header/
 - **RFC 2119 and RFC 8174**: MUST, SHOULD and MAY.
-- **NoCodeREST** (archived, with its OpenAPI contract): the source of the principles and of the example in Appendix D. https://projects.eknath.dev/projects/nocoderest/
+- **NoCodeREST** (archived, with its OpenAPI contract): the source of the principles and of the example in Appendix D. https://projects.eknath.dev/nocoderest/
 
 Where a spec departs from a standard it says so, in its decisions table. Standards change, so check the current version before you rely on one.
 

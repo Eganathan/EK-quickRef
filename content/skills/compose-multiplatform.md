@@ -8,7 +8,7 @@ description: "Build and ship a Compose Multiplatform app: start the project, sha
 skill_description: "Build, test and ship a Compose Multiplatform (Kotlin Multiplatform) app for Android, iPhone, desktop and the web. Use when the user starts a CMP project, adds a platform, shares UI or data code across platforms, writes platform-specific code, chooses libraries, sets up tests, or wants installable apps for every platform from one git tag on GitHub (signed Android APK and Play bundle, unsigned iPhone IPA, Mac, Windows and Linux installers) before or alongside the app stores. Covers matching versions, entry points, expect and actual, one version for every platform, keeping signing keys out of the repository in a GitHub environment only tags may use, trying a release with a pre-release tag, and failures seen on real runs. Never commit a key or print a secret."
 categories: ["skills"]
 tags: ["skill", "compose", "cmp", "kotlin", "multiplatform", "android", "ios", "desktop", "web", "release", "github-actions"]
-tool_embed: "https://tools.eknath.dev/tools/flow/#steps=0+Targets+-%3E+1+Start+-%3E+2+Shared+UI+-%3E+3+Platform+code+-%3E+4+Libraries+-%3E+5+Tests+-%3E+6+One+version+-%3E+7+Keys+-%3E+8+Release+workflow+-%3E+9+Pre-release+-%3E+10+Release&title=Compose+Multiplatform&mode=present"
+tool_embed: "https://tools.eknath.dev/flow/#steps=0+Targets+-%3E+1+Start+-%3E+2+Shared+UI+-%3E+3+Platform+code+-%3E+4+Libraries+-%3E+5+Tests+-%3E+6+One+version+-%3E+7+Keys+-%3E+8+Release+workflow+-%3E+9+Pre-release+-%3E+10+Release&title=Compose+Multiplatform&mode=present"
 tool_embed_title: "A Compose Multiplatform app, from start to release"
 ---
 
