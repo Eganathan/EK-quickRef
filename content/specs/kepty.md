@@ -1,15 +1,17 @@
 ---
 title: "Kepty Spec"
-description: "Kepty: how an app keeps a local copy of remote data it can trust, without juggling: principles, the decisions every data layer makes, numbered rules, a checklist and a skeleton to fill in. For any client app, on any platform."
+description: "Kepty: how an app orchestrates its data across channels (memory, storage, one or more remotes) and says how far each answer can be trusted: principles, the decisions every data layer makes, numbered rules, a checklist and a skeleton to fill in. For any client app, on any platform."
 date: 2026-12-09
 weight: 3
-spec_version: "0.1"
+spec_version: "0.2"
 spec_status: "draft"
 tags: ["repository", "cache", "offline-first", "sync", "data-layer", "spec", "principles"]
 categories: ["specs"]
 ---
 
-A guide for the part of an app that sits between a **remote service** and a **local database**. Most apps that show server data grow the same bugs one screen at a time: old data, an empty list that was never fetched, the same request sent three times, a list that does not change after a save, and one account seeing another's data after a switch. This spec describes one small pattern that prevents them, and how to check that a design follows it.
+**Kepty orchestrates data across channels, and every answer carries how far it can be trusted.** The channels are memory, local storage, one or more remote services, and changes waiting to be sent. Kepty decides which channel answers, when the channels catch up with each other, what a change makes stale, and which version wins when two disagree.
+
+A guide for the part of an app that sits between **remote services** and a **local database**. Most apps that show server data grow the same bugs one screen at a time: old data, an empty list that was never fetched, the same request sent three times, a list that does not change after a save, and one account seeing another's data after a switch. This spec describes one small pattern that prevents them, and how to check that a design follows it.
 
 It is not tied to a language, a framework or a platform. It applies to a phone app, a desktop app, a web app, or a shared codebase for several. Examples use an invented notes service.
 
@@ -49,6 +51,9 @@ Each one holds whatever the app is. When a rule is unclear, the principle decide
 | DP10 | **Failure is typed, cancellation is not failure** | A failure carries a cause the caller can act on. Being cancelled is never turned into one. | "Something went wrong" is not something a screen can handle. |
 | DP11 | **Empty is an answer only after a fetch** | An empty list is a result only once the remote has said so. | Otherwise a screen flashes "nothing here" before it loads. |
 | DP12 | **The contract is tested as tables** | The decisions are small tables of conditions and outcomes, and each row has a test. | The bugs hide in the rows nobody tried. |
+| DP13 | **One channel holds the truth** | For each kind of data, either the remote or the device is the source of truth, and the layer is told which. The other channels hold copies. | Who wins, and which way changes flow, follow from that one choice. |
+| DP14 | **The record says what newer means** | Each kind of record compares two of its versions and, when neither is newer, may merge them. The layer never assumes a clock. | Servers order versions by time, counters, revisions or tags. Only the record knows which. |
+| DP15 | **Trust is data** | Every answer carries where it came from, whether the truth has confirmed it, how old that confirmation is, what waits to be sent, and whether channels disagree. | A screen can show "not saved yet" or refuse to act on a disputed value, instead of guessing. |
 
 ## 2. Decisions to make
 
@@ -69,6 +74,10 @@ Every data layer decides these, on purpose or by accident. Decide them on purpos
 | **Sessions** | Every call bound to the session, and a session number checked inside the storage transaction | Wait for running work to finish, with a timeout, which is not airtight. |
 | **Lists** | Cursor paging in order, a refresh replaces the stored list | Offset paging, for small stable lists. |
 | **Memory tier** | Off | On for a few hot keys, with immutable values. |
+| **Source of truth** | The remote | The device, for an app that works without the remote and syncs a copy (then storage is written first, P-78 to P-87). |
+| **What newer means** | The record's own version: a time, a counter or a revision, compared by the record | A tag that only says same or different: every difference is then "neither is newer". |
+| **When neither version is newer** | Ask the person: keep both and mark the answer disputed | Merge in the record: fill unknown fields from the other version, or keep a time per field. |
+| **Trust a screen needs** | Where it came from and whether it waits to be sent | The full trust value (P-97), for data a person acts on, such as money or permissions. |
 | **Result type** | A result of success or failure for calls, and a separate observed state with loading | One type for both, simpler but it mixes jobs. |
 | **Failure causes** | Offline, timed out, not allowed, not found, refused, server, unknown outcome | A shorter list, if the app never reacts differently. |
 | **Validation** | The layer validates stored data (freshness, page size, the shape of an answer). Input checks stay in the screen or domain layer. | Also validate input in the layer, only where one data layer serves several screens that must agree. |
@@ -366,6 +375,42 @@ For an app whose screens save locally and never wait for the remote, such as a p
 - **P-86.** A sync SHOULD compare counts and totals with the remote before it says "in sync", and fetch everything once when they differ.
 - **P-87.** Clearing a device or restoring a backup MUST let go of the remote first, so that it never clears the remote.
 
+**Channels and the truth**
+
+- **P-88.** A kind of data MUST name its channels: an optional memory tier, its storage, one or more remotes, and, when storage is written first, the changes waiting to be sent. Only the shared callers move data between channels.
+- **P-89.** A kind of data MUST name the channel that holds the truth: a remote, or the device. A read, a write and a conflict follow from it: a remote truth is written first and wins; a device truth is written to storage first (P-78) and its remotes receive copies.
+- **P-90.** With more than one remote, each MUST be named and kept apart in the trackers and the waiting marks, so that one remote being in step says nothing about another.
+
+**Records: what newer means, and merging**
+
+Every kind of record implements one interface. Only `compare` is required. Shown in Kotlin; any language has the same four parts:
+
+```kotlin
+interface Record<Self : Record<Self>> {
+    val id: String                       // the same on every channel (P-79)
+    val deleted: Boolean                 // kept as a mark until every channel has it (P-81)
+    fun compare(other: Self): Order      // Newer, Older, Same or Concurrent: the record says what newer means
+    fun merge(other: Self): Self? = null // only for Concurrent; null asks the person
+}
+
+// A time, a counter or a revision:  Order.of(updatedAt, other.updatedAt)
+// A tag that only says same or not: if (etag == other.etag) Order.Same else Order.Concurrent
+```
+
+- **P-91.** The layer MUST NOT decide which of two versions is newer. It MUST ask the record, which answers Newer, Older, Same, or Concurrent when neither came from the other.
+- **P-92.** On Newer or Older the newer version MUST be kept whole. On Same nothing changes, so a version that arrives twice does no harm. Only Concurrent reaches `merge`.
+- **P-93.** When `merge` gives no result, both versions MUST be kept and the answer marked disputed until a person chooses. A conflict MUST NOT be settled silently by arrival order.
+- **P-94.** A merge that fills fields from the other version MUST tell a field that is unknown (left out of a partial answer) from a field that was cleared on purpose. Otherwise a cleared value comes back.
+- **P-95.** `compare` and `merge` MUST obey three laws: opposite answers both ways round (if a is newer than b, b is older than a); the same result in either order (a merged with b equals b merged with a); and no change from merging a version with itself. Each record's `compare` and `merge` MUST be tested against these laws with many generated pairs.
+- **P-96.** A deletion is a version like any other: it MUST be compared and can lose to a newer change, unless the record says a deletion always wins.
+
+**Trust**
+
+- **P-97.** Every answer MUST carry a trust value: the channel it came from; whether the truth has confirmed this version; when it last did; how many changes wait to be sent; whether channels disagree; and whether an integrity check failed.
+- **P-98.** The trust value MUST be folded into one level a screen can act on: **Verified** (confirmed by the truth within its time limit), **Fresh** (from storage within its time limit), **Unconfirmed** (changed here, not yet confirmed), **Stale** (past its time limit or a fallback after a failure), **Disputed** (channels disagree and no merge settled it).
+- **P-99.** Where a channel can be changed by hand or damaged, such as a shared sheet or a file, a record SHOULD carry a check (a hash or a stamp) that the layer verifies on reading. A record that fails it MUST NOT be trusted as Verified, and MUST NOT be deleted or overwritten without asking.
+- **P-100.** Trust MUST be computed by the layer, in one place, from the trackers and the waiting marks. A screen MUST NOT work it out from parts.
+
 ## 5. Conformance checklist
 
 Test a data layer against these. A box left unticked is a gap, not necessarily a failure: write down why.
@@ -403,6 +448,13 @@ Test a data layer against these. A box left unticked is a gap, not necessarily a
 - [ ] C-31 A push message or outside change marks its key dirty, under the key's lock
 - [ ] C-32 A write refused for invalid fields returns the detail per field
 - [ ] C-33 If storage is written first: a lost answer, an offline device and a changed clock lose nothing, and two devices end up the same (P-78 to P-87)
+- [ ] C-34 Each kind of data names its channels and which one holds the truth
+- [ ] C-35 Every record implements `compare`, and the layer never compares versions itself
+- [ ] C-36 `compare` and `merge` pass the three laws on generated pairs
+- [ ] C-37 Two versions where neither is newer are merged or shown as disputed, never settled by arrival order
+- [ ] C-38 A field cleared on purpose stays cleared after a merge
+- [ ] C-39 Every answer carries a trust level, computed by the layer
+- [ ] C-40 A record that fails its integrity check is never shown as verified, and never deleted without asking
 
 ## 6. The skeleton: your own data-layer spec
 
@@ -424,6 +476,10 @@ Concurrency (shared call, per-key version):
 Sessions (what ends one, how a stale write is refused):
 Lists (paging style, refresh behaviour):
 Memory tier (off or on, which keys):
+Channels per kind of data, and which one holds the truth:
+What newer means for each record (time, counter, revision, tag):
+When neither version is newer (merge how, or ask):
+Trust a screen needs (origin and waiting, or the full value):
 Result types (call result, observed state):
 Failure causes:
 Validation (what the layer checks, what stays outside):
@@ -557,6 +613,7 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
+| 0.2 (draft) | 2026-12-18 | Kepty now orchestrates data across channels, with a trust value on every answer. Added principles DP13 to DP15; decisions for the source of truth, what newer means, conflicts and trust; rules P-88 to P-100 (channels and the truth, records with `compare` and `merge` and their three laws, trust); checklist C-34 to C-40; and their lines in the skeleton. No earlier rule changed. |
 | 0.1 (draft) | 2026-12-18 | Added writes that wait (an outbox): P-78 to P-87 and C-33, from building sync with a Google Sheet in Dhanika. No other rule changed. |
 | 0.1 (draft) | 2026-12-12 | Sections reordered to follow the Spec Format (F-5): the skeleton comes before the appendices. No rule was changed or renumbered. |
 | 0.1 (draft) | 2026-12-09 | First draft. Working title. Added the operations (single get, write, delete, command, observe, bulk get and the two pagers), pagination, validation and the shared helpers. |
