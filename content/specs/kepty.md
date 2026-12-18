@@ -76,7 +76,8 @@ Every data layer decides these, on purpose or by accident. Decide them on purpos
 | **Memory tier** | Off | On for a few hot keys, with immutable values. |
 | **Source of truth** | The remote | The device, for an app that works without the remote and syncs a copy (then storage is written first, P-78 to P-87). |
 | **What newer means** | The record's own version: a time, a counter or a revision, compared by the record | A tag that only says same or different: every difference is then "neither is newer". |
-| **When neither version is newer** | Ask the person: keep both and mark the answer disputed | Merge in the record: fill unknown fields from the other version, or keep a time per field. |
+| **When neither version is newer** | The channel that holds the truth wins | Merge in the record (fill unknown fields from the other version), or ask the person, where a lost change would hurt. |
+| **Integrity key from the server** | Use it when the server gives one (a revision, an ETag, a hash): send it with every write | Without one, the last writer wins, and concurrent edits on two devices can lose one of them. Say so. |
 | **Trust a screen needs** | Where it came from and whether it waits to be sent | The full trust value (P-97), for data a person acts on, such as money or permissions. |
 | **Result type** | A result of success or failure for calls, and a separate observed state with loading | One type for both, simpler but it mixes jobs. |
 | **Failure causes** | Offline, timed out, not allowed, not found, refused, server, unknown outcome | A shorter list, if the app never reacts differently. |
@@ -399,16 +400,16 @@ interface Record<Id, Self : Record<Id, Self>> {
 
 - **P-91.** The layer MUST NOT decide which of two versions is newer. It MUST ask the record, which answers Newer, Older, Same, or Concurrent when neither came from the other.
 - **P-92.** On Newer or Older the newer version MUST be kept whole. On Same nothing changes, so a version that arrives twice does no harm. Only Concurrent reaches `merge`.
-- **P-93.** When `merge` gives no result, both versions MUST be kept and the answer marked disputed until a person chooses. A conflict MUST NOT be settled silently by arrival order.
-- **P-94.** A merge that fills fields from the other version MUST tell a field that is unknown (left out of a partial answer) from a field that was cleared on purpose. Otherwise a cleared value comes back.
-- **P-95.** `compare` and `merge` MUST obey three laws: opposite answers both ways round (if a is newer than b, b is older than a); the same result in either order (a merged with b equals b merged with a); and no change from merging a version with itself. Each record's `compare` and `merge` MUST be tested against these laws with many generated pairs.
+- **P-93.** When neither version is newer and `merge` gives no result, the channel that holds the truth MUST win, unless the record's policy asks the person. The goal is less work for the app, not settling every conflict: servers have the same limits.
+- **P-94.** A merge that fills fields from the other version SHOULD tell a field that is unknown (left out of a partial answer) from a field that was cleared on purpose. Otherwise a cleared value comes back.
+- **P-95.** `compare` SHOULD give opposite answers both ways round (if a is newer than b, b is older than a), and `merge` SHOULD give the same result in either order. A test of a few pairs per record is enough.
 - **P-96.** A deletion is a version like any other: it MUST be compared and can lose to a newer change, unless the record says a deletion always wins.
 
 **Trust**
 
 - **P-97.** Every answer MUST carry a trust value: the channel it came from; whether the truth has confirmed this version; when it last did; how many changes wait to be sent; whether channels disagree; and whether an integrity check failed.
 - **P-98.** The trust value MUST be folded into one level a screen can act on: **Verified** (confirmed by the truth within its time limit), **Fresh** (from storage within its time limit), **Unconfirmed** (changed here, not yet confirmed), **Stale** (past its time limit or a fallback after a failure), **Disputed** (channels disagree and no merge settled it).
-- **P-99.** Where a channel can be changed by hand or damaged, such as a shared sheet or a file, a record SHOULD carry a check (a hash or a stamp) that the layer verifies on reading. A record that fails it MUST NOT be trusted as Verified, and MUST NOT be deleted or overwritten without asking.
+- **P-99.** When the server gives an integrity key for a record (a revision, an ETag, a hash), the layer MUST keep it with the record and send it with a write. The server's answer decides: accepted, ours stands; refused because the record changed, the record's policy takes theirs or asks. A record whose key does not match MUST NOT be shown as Verified.
 - **P-100.** Trust MUST be computed by the layer, in one place, from the trackers and the waiting marks. A screen MUST NOT work it out from parts.
 
 ## 5. Conformance checklist
@@ -450,11 +451,9 @@ Test a data layer against these. A box left unticked is a gap, not necessarily a
 - [ ] C-33 If storage is written first: a lost answer, an offline device and a changed clock lose nothing, and two devices end up the same (P-78 to P-87)
 - [ ] C-34 Each kind of data names its channels and which one holds the truth
 - [ ] C-35 Every record implements `compare`, and the layer never compares versions itself
-- [ ] C-36 `compare` and `merge` pass the three laws on generated pairs
-- [ ] C-37 Two versions where neither is newer are merged or shown as disputed, never settled by arrival order
-- [ ] C-38 A field cleared on purpose stays cleared after a merge
-- [ ] C-39 Every answer carries a trust level, computed by the layer
-- [ ] C-40 A record that fails its integrity check is never shown as verified, and never deleted without asking
+- [ ] C-36 When neither version is newer, the truth wins unless the record's policy merges or asks
+- [ ] C-37 A server's integrity key is kept with the record and sent with each write; a refusal follows the record's policy
+- [ ] C-38 Every answer carries a trust level, computed by the layer
 
 ## 6. The skeleton: your own data-layer spec
 
@@ -478,7 +477,8 @@ Lists (paging style, refresh behaviour):
 Memory tier (off or on, which keys):
 Channels per kind of data, and which one holds the truth:
 What newer means for each record (time, counter, revision, tag):
-When neither version is newer (merge how, or ask):
+When neither version is newer (the truth wins, merge, or ask):
+Integrity key from the server (revision, ETag, hash, or none):
 Trust a screen needs (origin and waiting, or the full value):
 Result types (call result, observed state):
 Failure causes:
@@ -613,7 +613,7 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.2 (draft) | 2026-12-18 | Kepty now orchestrates data across channels, with a trust value on every answer. Added principles DP13 to DP15; decisions for the source of truth, what newer means, conflicts and trust; rules P-88 to P-100 (channels and the truth, records with `compare` and `merge` and their three laws, trust); checklist C-34 to C-40; and their lines in the skeleton. No earlier rule changed. |
+| 0.2 (draft) | 2026-12-18 | Kepty now orchestrates data across channels, with a trust value on every answer. Added principles DP13 to DP15; decisions for the source of truth, what newer means, conflicts and trust; rules P-88 to P-100 (channels and the truth, records with `compare` and `merge`, the server's integrity key, trust); checklist C-34 to C-38; and their lines in the skeleton. No earlier rule changed. |
 | 0.1 (draft) | 2026-12-18 | Added writes that wait (an outbox): P-78 to P-87 and C-33, from building sync with a Google Sheet in Dhanika. No other rule changed. |
 | 0.1 (draft) | 2026-12-12 | Sections reordered to follow the Spec Format (F-5): the skeleton comes before the appendices. No rule was changed or renumbered. |
 | 0.1 (draft) | 2026-12-09 | First draft. Working title. Added the operations (single get, write, delete, command, observe, bulk get and the two pagers), pagination, validation and the shared helpers. |
