@@ -18,7 +18,7 @@ This guide takes a **Compose Multiplatform** app from an empty folder to install
 
 **Use it** when you start a CMP app, add a platform to one, or want to ship it. **Use the [Compose Multiplatform](/programming/compose-multiplatform/) cheatsheet instead** to look up an entry point, a resource call or a known error.
 
-**Status: a draft.** It comes from building [Dhanika](https://github.com/Eganathan/Dhanika-CMP) (Android, iPhone, desktop and web, one codebase) in December 2026. The release steps passed on GitHub on 18 December 2026 for every platform. Not yet checked: installing each file on a real device, and an app store submission. The full story of that release, with the workflow file, is in the blog post [One Git Tag, Every Platform](https://md.eknath.dev/posts/cmp/release-a-compose-multiplatform-app-from-one-tag/).
+**Status: a draft.** It comes from building [Dhanika](https://github.com/Eganathan/Dhanika-CMP) (Android, iPhone, desktop and web, one codebase) in December 2026. The release steps passed on GitHub on 18 December 2026 for every platform. Not yet checked: installing each file on a real device, and an app store submission. The full story of that release, with the workflow file, is in the blog post [Compose Multiplatform Release with GitHub Actions](https://md.eknath.dev/posts/cmp/compose-multiplatform-release-github-actions/).
 
 Every step has three parts:
 
@@ -179,7 +179,7 @@ gh secret set ANDROID_KEY_PASSWORD --env release -R $R
 - Give the Android job the environment only for a tag, so a hand-run from a branch builds without the key: `environment: ${{ github.ref_type == 'tag' && 'release' || '' }}`.
 - Run Gradle through a retry (three tries, a minute apart): jobs starting together can get `429 Too Many Requests` from Maven Central.
 - Give only the release job `contents: write`. Write `RELEASES.md` with each file and the warning people will see; it becomes the release text.
-- A working file to copy is in the [blog post](https://md.eknath.dev/posts/cmp/release-a-compose-multiplatform-app-from-one-tag/) and in [Dhanika's repository](https://github.com/Eganathan/Dhanika-CMP/tree/master/.github).
+- A working file to copy is in the [blog post](https://md.eknath.dev/posts/cmp/compose-multiplatform-release-github-actions/) and in [Dhanika's repository](https://github.com/Eganathan/Dhanika-CMP/tree/master/.github).
 
 **Output:** the workflow, the retry script and `RELEASES.md`, committed.
 **Guard:** `actionlint .github/workflows/release.yml` prints nothing.
@@ -253,7 +253,7 @@ This section is written for AI agents. People can skip it.
 ## See Also
 
 - [Compose Multiplatform](/programming/compose-multiplatform/) and [Kotlin Multiplatform](/programming/kotlin-multiplatform/) - the cheatsheets
-- [One Git Tag, Every Platform](https://md.eknath.dev/posts/cmp/release-a-compose-multiplatform-app-from-one-tag/) - the first release of Dhanika, with the workflow file and what broke
+- [Compose Multiplatform Release with GitHub Actions](https://md.eknath.dev/posts/cmp/compose-multiplatform-release-github-actions/) - the first release of Dhanika, with the workflow file and what broke
 - [Delivery and Release](/skills/delivery-and-release/) - deciding what goes into a release and when
 - [Packaging a native distribution](https://kotlinlang.org/docs/multiplatform/compose-native-distribution.html) - desktop installers, formats and modules
 - [Sign your app](https://developer.android.com/studio/publish/app-signing) and [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756)
