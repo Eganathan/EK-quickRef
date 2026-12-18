@@ -1,7 +1,7 @@
 ---
 title: "Compose Multiplatform (CMP)"
 date: 2026-12-05T00:00:00Z
-lastmod: 2026-12-14T00:00:00Z
+lastmod: 2026-12-18T00:00:00Z
 draft: false
 description: "Compose Multiplatform reference: setup, entry points per platform, resources, navigation, and the Calf library for adaptive UI, file picker and permissions."
 categories: ["programming"]
@@ -303,6 +303,7 @@ Wraps `WebView` on Android, `WKWebView` on iOS, JavaFX `WebView` on desktop and 
 | A Ktor POST to Google Apps Script gets an empty answer or a 302 | Apps Script answers a POST with a redirect, which Ktor doesn't follow after a POST | Set `followRedirects = false` and send a GET to the `Location` header yourself |
 | The same Ktor call works on desktop but fails in the browser | In wasmJs, `followRedirects = false` makes `fetch` return an opaque redirect: status 0 and no body | In the browser keep `followRedirects = true`; `fetch` follows it. Post as `text/plain` so no preflight is sent |
 | `kotlinWasmStoreYarnLock` fails after adding a library | The library brings npm packages that aren't in `kotlin-js-store` yet | Run `./gradlew kotlinWasmUpgradeYarnLock` and commit the lock file |
+| A release run fails with `429 Too Many Requests` from Maven Central | Several CI jobs downloaded at the same moment | Retry Gradle after a minute; see the [Compose Multiplatform skill](/skills/compose-multiplatform/#troubleshooting) |
 | Skottie animations stop working after 1.13 | Skottie left the Skiko core binary | Add `org.jetbrains.skiko:skiko-skottie` to `commonMain` |
 
 ## Quick Reference
@@ -316,9 +317,11 @@ Wraps `WebView` on Android, `WKWebView` on iOS, JavaFX `WebView` on desktop and 
 | Web entry | `ComposeViewport(document.body!!) { App() }` |
 | Resources | `Res.string.x`, `Res.drawable.x` in `composeResources` |
 | Calf group id | `com.mohamedrejeb.calf` |
+| Release every platform | Push a tag `v1.0.0`; see the [Compose Multiplatform skill](/skills/compose-multiplatform/#8-release-workflow) |
 
 ## See Also
 
+- [Compose Multiplatform skill](/skills/compose-multiplatform/) - from a new project to a release of every platform from one git tag
 - [Get started with Compose Multiplatform](https://kotlinlang.org/docs/multiplatform/compose-multiplatform.html) - Official documentation start page
 - [Native application entry points](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-entry-points.html) and [fully shared code tutorial](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-new-project.html)
 - [klibs.io](https://klibs.io/) - Find Kotlin Multiplatform libraries
