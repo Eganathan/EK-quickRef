@@ -62,7 +62,7 @@ Every data layer decides these, on purpose or by accident. Decide them on purpos
 | **Connectivity** | A hint that skips the remote when it says offline. When it says online, the attempt has a time budget. | Trust it fully, only where the platform gives a validated signal. |
 | **Key** | Account, tenant, every parameter that changes the content, built by one function per kind of resource and encoded | Plain joined strings, only for a single-account app. |
 | **What a tracker stores** | Key, launch mark, dirty flag, fetched time if a time limit is used, and for lists the page size and two cursors | More fields only when a rule reads them. |
-| **Write order** | The remote first, then storage | Optimistic local write with an outbox, which is out of scope in this version. |
+| **Write order** | The remote first, then storage | Storage first, with the change marked to be sent (an outbox), for an app that must work offline or whose remote is slow. Follow P-78 to P-87. |
 | **After a write** | Mark the item fresh only if the response is complete, otherwise store it and mark it dirty | Always mark dirty, the simplest and safest. |
 | **Invalidation** | Declared keys, marked dirty in the same step as the write | Add a coarse "has anything changed on the server" check, for changes made by others. |
 | **Concurrency** | One shared call per key, and a per-key version so an old response cannot mark a key fresh after a write | A plain lock held across the call, simpler but it blocks writers. |
@@ -351,6 +351,21 @@ Stored copy exists? -> Return the failure: no
 - **P-76.** A caught failure that is not returned to the caller MUST be reported.
 - **P-77.** The pattern assumes one process owns the storage. Where several do, marks and locks MUST be shared or the data kept apart. Background work that touches the data MUST run inside the session.
 
+**Writes that wait (if storage is written first)**
+
+For an app whose screens save locally and never wait for the remote, such as a personal app that syncs with a sheet or another device. Read P-78 to P-87 instead of the write rules above for those writes.
+
+- **P-78.** A write MUST land in storage first, and storage MUST mark the record as waiting in the same transaction. The mark SHOULD be made by storage itself, such as a trigger, so that no code path can forget it.
+- **P-79.** Every record MUST have an ID that is the same on every device and never changes, apart from any local row number. A backup MUST keep it, or a restored device sends everything again.
+- **P-80.** A change MUST carry a time that is later than the version it replaces, even when the clock was set back: the larger of now and that version's time plus one.
+- **P-81.** A deletion MUST be kept as a mark (a tombstone) until the remote has it. Deleting the row alone loses the deletion.
+- **P-82.** A waiting mark MUST be cleared only for the version that was sent, and only after an answer says it arrived. A change made while it was on its way stays waiting. Sending the same change twice MUST do no harm.
+- **P-83.** The remote MUST order changes by when they arrived, and a device asks for everything after the last one it has. Asking for "changed after" a device's time misses what an offline device sends late.
+- **P-84.** An answer in parts MUST be stored in one transaction once all parts are there, as a part can name a record from a later one.
+- **P-85.** One sync MUST run at a time. Changes SHOULD be sent a few seconds after the last one, and when the app opens, comes back or is left. A person MUST be able to sync by hand and see how much waits.
+- **P-86.** A sync SHOULD compare counts and totals with the remote before it says "in sync", and fetch everything once when they differ.
+- **P-87.** Clearing a device or restoring a backup MUST let go of the remote first, so that it never clears the remote.
+
 ## 5. Conformance checklist
 
 Test a data layer against these. A box left unticked is a gap, not necessarily a failure: write down why.
@@ -387,6 +402,7 @@ Test a data layer against these. A box left unticked is a gap, not necessarily a
 - [ ] C-30 A list only the server has shows a moved row once
 - [ ] C-31 A push message or outside change marks its key dirty, under the key's lock
 - [ ] C-32 A write refused for invalid fields returns the detail per field
+- [ ] C-33 If storage is written first: a lost answer, an offline device and a changed clock lose nothing, and two devices end up the same (P-78 to P-87)
 
 ## 6. The skeleton: your own data-layer spec
 
@@ -541,5 +557,6 @@ Where a spec departs from a standard it says so, in its decisions table. Standar
 
 | Version | Date | What changed |
 |---|---|---|
+| 0.1 (draft) | 2026-12-18 | Added writes that wait (an outbox): P-78 to P-87 and C-33, from building sync with a Google Sheet in Dhanika. No other rule changed. |
 | 0.1 (draft) | 2026-12-12 | Sections reordered to follow the Spec Format (F-5): the skeleton comes before the appendices. No rule was changed or renumbered. |
 | 0.1 (draft) | 2026-12-09 | First draft. Working title. Added the operations (single get, write, delete, command, observe, bulk get and the two pagers), pagination, validation and the shared helpers. |

@@ -300,6 +300,9 @@ Wraps `WebView` on Android, `WKWebView` on iOS, JavaFX `WebView` on desktop and 
 | App Store rejects the iOS build for permissions | Linked permission frameworks the app never uses | Use per-permission Calf modules, not the umbrella module |
 | Permission always denied on iOS | Missing `Info.plist` usage description | Add the usage string for that permission |
 | `evaluateJavaScript` does nothing | JavaScript is disabled in the WebView | Set `state.settings.javaScriptEnabled = true` |
+| A Ktor POST to Google Apps Script gets an empty answer or a 302 | Apps Script answers a POST with a redirect, which Ktor doesn't follow after a POST | Set `followRedirects = false` and send a GET to the `Location` header yourself |
+| The same Ktor call works on desktop but fails in the browser | In wasmJs, `followRedirects = false` makes `fetch` return an opaque redirect: status 0 and no body | In the browser keep `followRedirects = true`; `fetch` follows it. Post as `text/plain` so no preflight is sent |
+| `kotlinWasmStoreYarnLock` fails after adding a library | The library brings npm packages that aren't in `kotlin-js-store` yet | Run `./gradlew kotlinWasmUpgradeYarnLock` and commit the lock file |
 | Skottie animations stop working after 1.13 | Skottie left the Skiko core binary | Add `org.jetbrains.skiko:skiko-skottie` to `commonMain` |
 
 ## Quick Reference
