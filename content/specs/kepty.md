@@ -386,8 +386,8 @@ For an app whose screens save locally and never wait for the remote, such as a p
 Every kind of record implements one interface. Only `compare` is required. Shown in Kotlin; any language has the same four parts:
 
 ```kotlin
-interface Record<Self : Record<Self>> {
-    val id: String                       // the same on every channel (P-79)
+interface Record<Id, Self : Record<Id, Self>> {
+    val id: Id                           // any type the app uses; the same on every channel (P-79)
     val deleted: Boolean                 // kept as a mark until every channel has it (P-81)
     fun compare(other: Self): Order      // Newer, Older, Same or Concurrent: the record says what newer means
     fun merge(other: Self): Self? = null // only for Concurrent; null asks the person
