@@ -231,7 +231,7 @@ gh secret set PLAY_SERVICE_ACCOUNT_JSON --env release -R $R < service-account.js
 
 - **Add a job** after the Android one that downloads the bundle and sends it with [r0adkll/upload-google-play](https://github.com/r0adkll/upload-google-play), pinned to a commit: `track: internal`, `status: draft` (Google only accepts drafts until the app has passed its first review), and `whatsNewDirectory: distribution/whatsnew` with a file per language, such as `whatsnew-en-US`, 500 characters at most. Skip it with a warning when the secret is empty.
 - **Make the version code go up by itself:** read `-PversionCode=${{ github.run_number }}` in Gradle, falling back to the version file. Play refuses a version code it has seen.
-- **Put the native symbols in the bundle**, or Play warns about debug symbols for any library with native code (SQLite, for one): `ndk.debugSymbolLevel = "SYMBOL_TABLE"` in the release build type. Without an NDK on the machine the build leaves them out without a word, so check the bundle for `BUNDLE-METADATA/com.android.tools.build.debugsymbols/`.
+- **Native debug symbols are optional.** Play warns about them when a library ships native code (SQLite, for one). `ndk.debugSymbolLevel = "SYMBOL_TABLE"` asks for them, but the build only extracts them with the exact NDK version the Android Gradle plugin expects (`ndkVersion`, installed on the build machine); otherwise it prints "Unable to strip" and leaves them out without failing. If you add them, check the bundle for `BUNDLE-METADATA/com.android.tools.build.debugsymbols/`.
 - Promote from internal testing to closed testing and production by hand. A personal developer account made after 13 November 2023 needs a closed test with **12 testers for 14 days in a row** before production.
 
 **Output:** each `v*` tag puts the bundle on Play's internal testing track, with its release notes, as a draft.
@@ -249,7 +249,7 @@ gh secret set PLAY_SERVICE_ACCOUNT_JSON --env release -R $R < service-account.js
 | The push warns of a 50 MB `mapping.txt` | Android Studio's `androidApp/release/` was committed | `git rm -r --cached` it and add it to `.gitignore` |
 | Play: "The caller does not have permission" | The service account's Play rights aren't active yet, or no bundle was uploaded by hand | Wait up to a day after the invite; upload the first bundle in the Play Console (step 11) |
 | Play: "Version code 1 has already been used" | The version code didn't go up | Take it from the run number (step 11) |
-| Play warns that native debug symbols are missing | The bundle has none | `ndk.debugSymbolLevel`, and check the bundle (step 11) |
+| Play warns that native debug symbols are missing | A library ships native code, and the bundle has no symbols | Optional. Set `ndk.debugSymbolLevel` and `ndkVersion`, install that NDK in CI, and check the bundle (step 11) |
 | More errors | | The [cheatsheet's troubleshooting table](/programming/compose-multiplatform/#troubleshooting) |
 
 ## If an AI Agent Runs This Skill
