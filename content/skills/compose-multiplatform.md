@@ -217,13 +217,17 @@ gh run watch -R owner/repo
 *Does every release reach Play without anyone uploading it?*
 
 - **Upload the first bundle by hand.** Google's API can't create an app, so the first `.aab` goes through the Play Console (Testing → Internal testing → Create new release). This also turns on Play App Signing.
-- **Make a service account.** In the Google Cloud console: enable the **Google Play Android Developer API**, create a service account (it needs no Cloud roles), and download a **JSON** key for it. The key is a password.
+- **Turn on the API.** Google Cloud console → APIs & Services → Library → **Google Play Android Developer API** → Enable.
+- **Make a service account.** APIs & Services → Credentials → Create credentials → **Service account** (not an API key or OAuth client). Give it a name and no Cloud roles. Copy its email.
+- **Download its key.** The service account → Keys → Add key → Create new key → **JSON**. The file is a password.
 - **Give it rights in Play.** Play Console → Users and permissions → Invite new users → the service account's email → your app → **Release to testing tracks**. Google can take up to a day to accept it.
 - **Give the key to GitHub**, in the same `release` environment, then delete the file:
 
 ```bash
 gh secret set PLAY_SERVICE_ACCOUNT_JSON --env release -R $R < service-account.json
 ```
+
+- More on secrets, variables and environments: the [GitHub CLI](/tools/github-cli/) cheatsheet.
 
 - **Add a job** after the Android one that downloads the bundle and sends it with [r0adkll/upload-google-play](https://github.com/r0adkll/upload-google-play), pinned to a commit: `track: internal`, `status: draft` (Google only accepts drafts until the app has passed its first review), and `whatsNewDirectory: distribution/whatsnew` with a file per language, such as `whatsnew-en-US`, 500 characters at most. Skip it with a warning when the secret is empty.
 - **Make the version code go up by itself:** read `-PversionCode=${{ github.run_number }}` in Gradle, falling back to the version file. Play refuses a version code it has seen.
@@ -281,6 +285,7 @@ This section is written for AI agents. People can skip it.
 
 - [Compose Multiplatform](/programming/compose-multiplatform/) and [Kotlin Multiplatform](/programming/kotlin-multiplatform/) - the cheatsheets
 - [Compose Multiplatform Release with GitHub Actions](https://md.eknath.dev/posts/cmp/cmp-release-github-actions/) - the first release of Dhanika, with the workflow file and what broke
+- [GitHub CLI](/tools/github-cli/) - secrets, environments, runs and releases from the terminal
 - [Delivery and Release](/skills/delivery-and-release/) - deciding what goes into a release and when
 - [Packaging a native distribution](https://kotlinlang.org/docs/multiplatform/compose-native-distribution.html) - desktop installers, formats and modules
 - [Use a service account](https://developers.google.com/android-publisher/getting_started) - the Google Play Developer API from CI

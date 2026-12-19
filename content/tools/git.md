@@ -757,6 +757,7 @@ git config --global alias.br branch
 
 ## See Also
 
+- [GitHub CLI (gh)](/tools/github-cli/) - pull requests, Actions runs, releases and secrets from the terminal
 - `man git` - Complete manual
 - `git help <command>` - Help for specific command
 - [Git Documentation](https://git-scm.com/doc) - Official documentation
