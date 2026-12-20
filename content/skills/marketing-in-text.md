@@ -152,3 +152,12 @@ First post on Threads, 2026-12-20:
 > Glad to meet you.
 
 Slow intro first. The excerpts come after.
+
+## Pattern notes
+
+- 2026-12-20: The angle post went up the same morning as the intro, in one
+  shot rather than a stretched series: belief, a personal proof from that
+  morning, then the journey. A brochure-like draft was rejected for not
+  looking personal; the version with "this morning, from my phone" in it
+  was approved. Rule learned: personal proof beats polished claims, and one
+  dense post beats three stretched ones.
