@@ -7,6 +7,8 @@ spec_version: "0.1"
 spec_status: "draft"
 tags: ["byob", "google-sheets", "apps-script", "sync", "privacy", "local-first", "spec"]
 categories: ["specs"]
+tool_embed: "https://tools.eknath.dev/flow/#steps=Copy+the+template+Sheet+-%3E+Deploy+the+script+as+yourself+-%3E+Paste+URL+and+token+-%3E+Encrypt+on+device+-%3E+Append+to+the+log+-%3E+Delta+sync+by+cursor+-%3E+Compact+and+archive&title=BYOB+sync%2C+end+to+end&mode=present"
+tool_embed_title: "BYOB sync, end to end"
 ---
 
 **BYOB: bring your own backend.** An app that is local-first by default may
