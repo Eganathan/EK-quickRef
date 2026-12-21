@@ -6,7 +6,7 @@ date: 2026-12-20T00:00:00Z
 lastmod: 2026-12-20T00:00:00Z
 draft: false
 description: "How to market your work where text is prominent: a slow social intro, excerpts from your own site, a rotation of sources, and approval before anything posts."
-skill_description: "Plan and run text-first marketing on Threads, X and similar places for a builder with a website, blog, tools or projects. Use when the user wants to post about their work, automate excerpts from their site, or organise a social presence: start with a slow human intro, choose source pillars (articles, tools, references, project updates, stories), turn each source into an excerpt with a hook and a link, keep a queue so nothing repeats, post at a sustainable cadence, keep a human approval tap before publishing, and review what earned replies. Every step has an output to write down and a guard to pass before moving on."
+skill_description: "Plan and run text-first marketing on Threads, X and similar places for a builder with a website, blog, tools or projects. Use when the user wants to post about their work, automate excerpts from their site, or organise a social presence: start with a slow human intro, choose source pillars (articles, tools, references, project updates, stories), turn each source into an excerpt with a hook and a link, keep a queue so nothing repeats, post at a sustainable cadence, pass a value test and proof-check before a human approval tap, and review what earned replies. Posts must not be gloats: personal proof is evidence, never the point. Every step has an output to write down and a guard to pass before moving on."
 categories: ["skills"]
 tags: ["skill", "marketing", "threads", "social-media", "writing", "build-in-public"]
 ---
@@ -22,6 +22,14 @@ The core idea: **the work introduces itself.** You do not need a persona, a
 content calendar full of opinions, or growth hacks. You need a slow intro, a
 rotation of real sources, one sharp excerpt at a time, and a human approval
 tap before anything posts.
+
+**The value test comes first.** Posts must not be gloats. Talking about
+yourself with no value for others feels selfish; if a draft has no value
+for the reader, best not to post it. Personal proof is the evidence, never
+the point. Every post gives the reader something: a lesson, a technique, a
+tool they can use, a question worth answering, or permission to try — "you
+too can". If a draft cannot pass this test, skip it or reframe it until it
+does.
 
 **Use it** when you are starting or organising a text-first presence for your
 own work. Skip it for paid ads, video-first platforms, and launch-day
@@ -77,7 +85,8 @@ article's cover image when it has one.
 
 **Guard**: If the post could be about anyone's article, it is a summary, not
 an excerpt. Find the line only you would have written, or the reason only
-you would share it today.
+you would share it today. Then run the value test: name, in one line, what
+the reader gets. If you cannot, it is a gloat — skip or reframe it.
 
 ## Step 3: Queue
 
@@ -112,10 +121,32 @@ fill the queue and prepare each post, but every post is approved by you, in
 one tap, with the exact text visible. This is both a platform safety rule on
 some services and a quality rule everywhere: your name is on it.
 
-**Output**: The approval path, tested end to end with one real post.
+Before a draft is presented for approval, run the **proof-check** — the
+human should approve, not correct:
+
+1. **Time truth**: "today / tonight / yesterday" matches when the post will
+   publish, not when it was drafted. Yesterday's event in a 9am post is
+   "yesterday", never "today … by tonight".
+2. **Status truth**: private/public, shipped/planned, merged/open, counts
+   and prices verified against the actual repo or site that day, never from
+   memory. Aspiration is written as a plan ("the plan: open source it"),
+   never as fact ("building it open source") while a repo is private.
+3. **Lineage credited**: name the idea, project or article the work grows
+   out of, in the post or a planned reply.
+4. **Proof link**: at least one live URL under the claim — self-footing —
+   verified returning 200 that day. Prefer the article, spec or tool page
+   that proves it.
+5. **Pattern**: personal proof first, one dense post, belief or hook first,
+   under the platform limit including the link.
+
+**Output**: The approval path, tested end to end with one real post; each
+draft presented with its exact text, character count, verified proof link,
+and one line on the value it gives the reader.
 
 **Guard**: If a post could go live without you seeing its exact text, the
-automation has gone one step too far. Pull it back.
+automation has gone one step too far. Pull it back. If a draft fails the
+value test or any proof-check item, it is not presented as ready — fix it,
+reframe it, or propose skipping that day.
 
 ## Step 6: Review
 
@@ -135,8 +166,12 @@ knowing a joke.
 - [ ] Intro post published, human and short
 - [ ] Three to five pillars, each already existing on my site
 - [ ] Every draft is an excerpt with a hook and a link, under the limit
+- [ ] Value test passed: the reader gets a lesson, technique, tool,
+      question, or permission to try — not a gloat
 - [ ] Queue holds two weeks of drafts, nothing repeats
 - [ ] Cadence I can hold on a bad week
+- [ ] Proof-check passed: time truth, status truth verified today, lineage
+      credited, proof link live, pattern held
 - [ ] Nothing publishes without my approval tap
 - [ ] Monthly review looks at replies, not likes
 
@@ -153,6 +188,21 @@ First post on Threads, 2026-12-20:
 
 Slow intro first. The excerpts come after.
 
+A value-first post, drafted 2026-12-20 for the next morning:
+
+> You don't need a cloud bill to own a backend. Yesterday I bought a server
+> for $18 a year; by night it had a domain, TLS, and base code for Setu —
+> webhooks, cron, database, one small binary. It grows out of my NoCodeREST
+> question: why write backends from scratch?
+> md.eknath.dev/posts/software-development/why-are-we-still-writing-backends-from-scratch/
+
+Same facts as the first draft, reframed for the reader: permission and a
+technique, not a gloat. The corrections that produced it are why the
+proof-check exists — the first draft said "today … by tonight" for a 9am
+post (time truth), claimed "building it open source" while the repo was
+still private (status truth), and omitted the NoCodeREST lineage and the
+article link that proves it (lineage, proof link).
+
 ## Pattern notes
 
 - 2026-12-20: The angle post went up the same morning as the intro, in one
@@ -161,3 +211,11 @@ Slow intro first. The excerpts come after.
   looking personal; the version with "this morning, from my phone" in it
   was approved. Rule learned: personal proof beats polished claims, and one
   dense post beats three stretched ones.
+- 2026-12-20 (late evening): The angle refined — posts must not be gloats.
+  Talking about himself with no value for others feels selfish; if it has
+  no value for others, best not to post. The value test and the five-point
+  proof-check (time truth, status truth, lineage, live proof link, pattern)
+  were built into the daily Threads drafting job that night, so the system
+  runs the check automatically and the human approves instead of correcting.
+  The Setu post above is the worked example; the value-first reframe was
+  confirmed as the angle to go towards.
