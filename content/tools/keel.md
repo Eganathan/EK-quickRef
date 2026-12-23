@@ -11,7 +11,7 @@ tags: ["keel", "cli", "ai-agents", "mcp", "claude-code", "workflow", "telegram"]
 
 Keel keeps a project's working state in a hidden `.keel/` folder: todos, root cause analyses, releases, a changelog and a docs index. Each item is one JSON file, so Git shows what changed. People use the `keel` command; AI agents use the same commands or an MCP server. Moves between states follow workflows that refuse a move that breaks a rule and say which rule.
 
-Keel is alpha (see `keel --version`). This page describes the version on PyPI (0.1.0a7 on 14 December 2026). Every command takes `--json` for machine-readable output and `-w PATH` to name a workspace; otherwise it finds `.keel/` from the current folder upward.
+Keel is alpha (see `keel --version`). This page describes the version on PyPI (0.1.0a8 on 23 December 2026). Every command takes `--json` for machine-readable output and `-w PATH` to name a workspace; otherwise it finds `.keel/` from the current folder upward.
 
 ## Installation
 
@@ -78,6 +78,57 @@ keel move todos old-idea dropped                    # give up on it (an older wo
 keel claim todos fix-login                          # keep two sessions off the same item
 keel release todos fix-login
 keel batch ops.jsonl                                # many operations, all or nothing
+```
+
+## Hand a job to a project's agent
+
+```bash
+keel ask @website add an export button     # a todo for that project, queued for the crew
+keel ask @website fix the header --run     # and start now
+keel crew add fix-login                    # queue a todo you already have
+keel crew run --watch                      # headless agents, one per project, in parallel
+keel crew status                           # ready, waiting for you, held and why
+keel crew answer fix-login "keep the old URL"
+```
+
+A job runs only where `keel guard install` was done and nothing is uncommitted. The agent commits, cannot push, and leaves the todo in testing. Questions reach you on Telegram if it is linked.
+
+## Rules enforced by code
+
+```bash
+keel guard install              # git hooks: no AI attribution, the right author, no push without a yes
+keel guard install --claude     # also stop Claude Code going around them
+keel guard approve              # your yes for one push of this repository
+keel guard status               # what is installed, and which settings apply
+```
+
+## Keep `.keel/` out of a public repository
+
+```bash
+keel private                    # hide it from the project's Git, in its own repository
+keel private --keep             # or keep it in the project, and stop asking
+keel private --clone <address>  # a new machine
+keel save -m "notes"            # commit the workspace locally
+keel sync --dry-run             # see what would come in and go out
+keel sync                       # merge after your yes, then send
+```
+
+## Your memory in the briefing (Smriti)
+
+Put the address and key of your [Smriti](https://projects.eknath.dev/smriti/) in `~/.smriti.env`, readable by you only:
+
+```bash
+export SMRITI=https://your-server.example/api/v1/smriti
+export SMRITI_KEY=your-key
+```
+
+`keel briefing` and crew agents then include your preferences, goals, to-dos and notes. In 0.1.0a8 this can fail with a certificate error on some Macs; the fix is in the repository and not yet released.
+
+## See what agents cost
+
+```bash
+keel usage collect      # count new Claude Code sessions (a session hook does this)
+keel usage report       # one month, per project, and what stands out
 ```
 
 ## Testing to live
