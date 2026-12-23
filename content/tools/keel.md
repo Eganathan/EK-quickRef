@@ -11,7 +11,7 @@ tags: ["keel", "cli", "ai-agents", "mcp", "claude-code", "workflow", "telegram"]
 
 Keel keeps a project's working state in a hidden `.keel/` folder: todos, root cause analyses, releases, a changelog and a docs index. Each item is one JSON file, so Git shows what changed. People use the `keel` command; AI agents use the same commands or an MCP server. Moves between states follow workflows that refuse a move that breaks a rule and say which rule.
 
-Keel is alpha (see `keel --version`). This page describes the version on PyPI (0.1.0a8 on 23 December 2026). Every command takes `--json` for machine-readable output and `-w PATH` to name a workspace; otherwise it finds `.keel/` from the current folder upward.
+Keel is alpha (see `keel --version`). This page describes the version on PyPI (0.1.0a9 on 23 December 2026). Every command takes `--json` for machine-readable output and `-w PATH` to name a workspace; otherwise it finds `.keel/` from the current folder upward.
 
 ## Installation
 
@@ -93,6 +93,24 @@ keel crew answer fix-login "keep the old URL"
 
 A job runs only where `keel guard install` was done and nothing is uncommitted. The agent commits, cannot push, and leaves the todo in testing. Questions reach you on Telegram if it is linked.
 
+A flow is the team that works a job. Choose one with `--flow`, or leave it on `auto` and a project manager picks:
+
+```bash
+keel ask @website why is the build slow --flow research   # a question; nothing changes
+keel ask @website draft the release post --flow write     # a draft; nothing is published
+keel ask @website fix the footer link --flow quick        # a worker, then QA
+keel ask @website add search --flow full                  # a plan for your yes, then build and QA
+keel ask @website redesign the header --flow ui           # as full, with a designer
+```
+
+The web page (`keel ui`) adds what the terminal does not have:
+
+- **Watch and answer:** each role's turn on one timeline, with approve and stop.
+- **Try it and Ship:** serve the finished project on your computer, then check and push it on your click.
+- **Library:** skills (how to do one kind of work), specs (a standard to meet) and resources (things to read). Name one in a job with `@skill:name`, `@spec:name` or `@resource:name`.
+
+A workspace's `crew/config.json` may name its own check or preview command. Keel shows it and runs it only after you allow it on your computer.
+
 ## Rules enforced by code
 
 ```bash
@@ -122,7 +140,7 @@ export SMRITI=https://your-server.example/api/v1/smriti
 export SMRITI_KEY=your-key
 ```
 
-`keel briefing` and crew agents then include your preferences, goals, to-dos and notes. In 0.1.0a8 this can fail with a certificate error on some Macs; the fix is in the repository and not yet released.
+`keel briefing` and crew agents then include your preferences, goals, to-dos and notes. If 0.1.0a8 failed here with a certificate error on a Mac, update to 0.1.0a9.
 
 ## See what agents cost
 
@@ -273,6 +291,10 @@ keel ui                               # the local web page
 | Move it | `keel move todos id testing` |
 | Record a note | `keel note todos id "text"` |
 | Finish work | `keel done todos id` |
+| Open the web page | `keel ui` |
+| Crew jobs | `keel crew status` |
+| Archive old finished items (preview, then move) | `keel compact`, `keel compact --apply` |
+| Picture of a local page | `keel shot http://localhost:1313/ --name home` |
 | Confirm testing work | `keel confirm "keyword"` |
 | Run a saved script | `keel run id` |
 | Stop a running one | `keel stop id` |
