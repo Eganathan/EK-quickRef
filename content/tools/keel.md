@@ -11,7 +11,7 @@ tags: ["keel", "cli", "ai-agents", "mcp", "claude-code", "workflow", "telegram"]
 
 Keel keeps a project's working state in a hidden `.keel/` folder: todos, root cause analyses, releases, a changelog and a docs index. Each item is one JSON file, so Git shows what changed. People use the `keel` command; AI agents use the same commands or an MCP server. Moves between states follow workflows that refuse a move that breaks a rule and say which rule.
 
-Keel is alpha (see `keel --version`). This page describes the version on PyPI (0.1.0a11 on 25 December 2026). Every command takes `--json` for machine-readable output and `-w PATH` to name a workspace; otherwise it finds `.keel/` from the current folder upward.
+Keel is alpha (see `keel --version`). This page describes Keel as of 25 December 2026. If a command is missing, update Keel. Every command takes `--json` for machine-readable output and `-w PATH` to name a workspace; otherwise it finds `.keel/` from the current folder upward.
 
 ## Installation
 
@@ -93,6 +93,7 @@ keel crew ls                               # the jobs, newest first (--all adds 
 keel crew show fix-login                   # one job: its steps, cost and documents
 keel crew platform                         # what each project is built for, and the specs its agents get
 keel crew allow website                    # let Keel run that project's own check command here
+keel crew plan website "sell gift cards"   # one goal, split into jobs you approve once
 ```
 
 A job runs only where `keel guard install` was done and nothing is uncommitted. The agent commits, cannot push, and leaves the todo in testing. Questions reach you on Telegram if it is linked.
