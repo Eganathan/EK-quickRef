@@ -116,10 +116,10 @@ To hand work to another project instead of doing it here, use `keel ask @project
 - List what exists first: `keel actions list` (or the `list_actions` tool). An approved action may already do it.
 - If not, write one: `keel actions new <id>` makes a small action that passes its own check, or use the `draft_action` tool with a title, a description of when to use it, the script and its tests.
 - An action saved with `draft_action` is ready at once. The user can run it without you, so put the steps in the script, not only in the instructions.
-- For a local server, a poller or a long job, set `background: true` instead of starting it loose from a shell. It runs until `keel stop <id>` (the `stop_action` tool), and the user sees it on the **Controls** page of `keel ui`.
+- For a local server, a poller or a long job, set `background: true` instead of starting it loose from a shell. It runs until `keel stop <id>` (the `stop_action` tool), and the user sees it on the **Actions** page of `keel ui`.
 - Turn an action or a skill off with `keel actions off <id>` or `keel skills off <name>` (the `set_switch` tool) when the user asks. What the user switched off, only the user switches on: ask them.
 
-**Output:** an action that runs with `keel run <id>`, as the slash command `/<id>`, or from the Controls page.
+**Output:** an action that runs with `keel run <id>`, as the slash command `/<id>`, or from the Actions page.
 **Guard:** an action added or edited by hand waits for approval: show the user the files and let them decide. If `keel actions check <id>` fails, fix the action before using it.
 
 ### 7. When something is refused or stuck

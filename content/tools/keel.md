@@ -11,7 +11,7 @@ tags: ["keel", "cli", "ai-agents", "mcp", "claude-code", "workflow", "telegram"]
 
 Keel keeps a project's working state in a hidden `.keel/` folder: todos, root cause analyses, releases, a changelog and a docs index. Each item is one JSON file, so Git shows what changed. People use the `keel` command; AI agents use the same commands or an MCP server. Moves between states follow workflows that refuse a move that breaks a rule and say which rule.
 
-Keel is alpha (see `keel --version`). This page describes the version on PyPI (0.1.0a9 on 23 December 2026). Every command takes `--json` for machine-readable output and `-w PATH` to name a workspace; otherwise it finds `.keel/` from the current folder upward.
+Keel is alpha (see `keel --version`). This page describes the version on PyPI (0.1.0a11 on 25 December 2026). Every command takes `--json` for machine-readable output and `-w PATH` to name a workspace; otherwise it finds `.keel/` from the current folder upward.
 
 ## Installation
 
@@ -89,6 +89,10 @@ keel crew add fix-login                    # queue a todo you already have
 keel crew run --watch                      # headless agents, one per project, in parallel
 keel crew status                           # ready, waiting for you, held and why
 keel crew answer fix-login "keep the old URL"
+keel crew ls                               # the jobs, newest first (--all adds finished ones, --project P)
+keel crew show fix-login                   # one job: its steps, cost and documents
+keel crew platform                         # what each project is built for, and the specs its agents get
+keel crew allow website                    # let Keel run that project's own check command here
 ```
 
 A job runs only where `keel guard install` was done and nothing is uncommitted. The agent commits, cannot push, and leaves the todo in testing. Questions reach you on Telegram if it is linked.
@@ -110,6 +114,28 @@ The web page (`keel ui`) adds what the terminal does not have:
 - **Library:** skills (how to do one kind of work), specs (a standard to meet) and resources (things to read). Name one in a job with `@skill:name`, `@spec:name` or `@resource:name`.
 
 A workspace's `crew/config.json` may name its own check or preview command. Keel shows it and runs it only after you allow it on your computer.
+
+## Connect GitHub, a chat or a memory
+
+An add-on is a small program that connects Keel to another service. Each one is off until you switch it on.
+
+```bash
+keel addons                     # what there is, and what is on
+keel addons on github           # issues and pull requests
+keel addons check github        # does it work, and what is missing
+keel issues                     # open issues of your projects' repositories (--refresh asks again now)
+```
+
+The page under Settings, Add-ons shows the steps and the exact permissions a token needs. [How to write an add-on](https://github.com/Eganathan/keel/blob/main/docs/addons.md) covers bringing your own.
+
+## Open the page from a server or a phone
+
+```bash
+keel ui                         # over SSH it prints the command to run on your own computer
+tailscale serve --bg 8765       # once, for a phone; then Settings, Phone
+```
+
+The phone route needs [Tailscale](https://tailscale.com/download) on both devices, or another private https address. I have not tried it with a real phone yet.
 
 ## Rules enforced by code
 
@@ -147,6 +173,9 @@ export SMRITI_KEY=your-key
 ```bash
 keel usage collect      # count new Claude Code sessions (a session hook does this)
 keel usage report       # one month, per project, and what stands out
+keel improve            # the crew's cost by role and job, failures and questions
+keel improve look       # ask Claude once what could be better (a paid call, 1 US dollar at most)
+keel eval report        # tasks done in two or more ways, compared
 ```
 
 ## Testing to live
@@ -178,7 +207,7 @@ An approved action that does not listen to events becomes a Claude Code slash co
 
 ## Run actions without an agent
 
-Run a saved action yourself, from a terminal or the **Controls** page of `keel ui`, keep a local server running, and switch things off.
+Run a saved action yourself, from a terminal or the **Actions** page of `keel ui` (under Settings), keep a local server running, and switch things off.
 
 A **background action** is one that keeps running, such as a local server. This is a whole one, `.keel/actions/preview.md`, with a hint for its argument and a list to pick from:
 
